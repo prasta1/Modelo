@@ -20,9 +20,9 @@ struct PersonasManagerView: View {
                     .foregroundStyle(Theme.textFaint)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.bottom, 12)
+                    .padding(.bottom, Theme.Space.m)
                 ScrollView {
-                    VStack(spacing: 4) {
+                    VStack(spacing: Theme.Space.xs) {
                         ForEach(personas) { persona in
                             PersonaListRow(
                                 persona: persona,
@@ -45,7 +45,7 @@ struct PersonasManagerView: View {
                 addPersonaButton
                     .padding(.top, 10)
             }
-            .padding(16)
+            .padding(Theme.Space.l)
             .frame(width: 240)
 
             Divider().overlay(Theme.line)
@@ -79,7 +79,7 @@ struct PersonasManagerView: View {
 
     private var addPersonaButton: some View {
         Button(action: addPersona) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 Image(systemName: "plus")
                     .font(.system(size: 11, weight: .semibold))
                 Text("Add Persona")
@@ -142,7 +142,7 @@ private struct PersonaListRow: View {
             .opacity(isSelected ? 1 : 0)
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 8)
+        .padding(.vertical, Theme.Space.s)
         .background(
             isSelected ? Theme.amber.opacity(0.12) : Color.clear,
             in: RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -179,10 +179,10 @@ private struct IconPickerGrid: View {
         "cloud", "sun.max", "moon", "wind", "drop"
     ]
 
-    private let columns = Array(repeating: GridItem(.fixed(36), spacing: 4), count: 8)
+    private let columns = Array(repeating: GridItem(.fixed(36), spacing: Theme.Space.xs), count: 8)
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 4) {
+        LazyVGrid(columns: columns, spacing: Theme.Space.xs) {
             ForEach(Self.icons, id: \.self) { sym in
                 Button {
                     selected = sym
@@ -219,7 +219,7 @@ private struct PersonaEditPane: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 12) {
+            HStack(spacing: Theme.Space.m) {
                 FieldGroup(caption: "Name") {
                     TextField("Name", text: $persona.name)
                         .textFieldStyle(.plain)
@@ -268,7 +268,7 @@ private struct PersonaEditPane: View {
                     .focused($focus, equals: .prompt)
                     .frame(maxHeight: .infinity)
                     .padding(.horizontal, 11)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Theme.Space.s)
                     .background(Theme.windowBG,
                                 in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(

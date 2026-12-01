@@ -148,7 +148,7 @@ struct MenuBarChatView: View {
                 Text(err)
                     .font(Theme.metric(11))
                     .foregroundStyle(Theme.Palette.alert)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, Theme.Space.m)
                     .padding(.vertical, 5)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Theme.Palette.panel)
@@ -222,7 +222,7 @@ private struct QuickChatToolbar: View {
     let onRefreshModels: () async -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.s) {
             if discovered.isEmpty {
                 Text("no servers online")
                     .font(Theme.metric(10))
@@ -260,7 +260,7 @@ private struct QuickChatToolbar: View {
             .buttonStyle(.plain)
             .help("Open Modelo")
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Theme.Space.m)
         .padding(.vertical, 9)
         .background(Theme.Palette.panel)
     }
@@ -288,7 +288,7 @@ private struct QuickChatMessageList: View {
                         if streamingText.isEmpty {
                             BlinkingCursor()
                                 .padding(.horizontal, 40)
-                                .padding(.vertical, 8)
+                                .padding(.vertical, Theme.Space.s)
                         } else {
                             QuickMessageRow(msg: QuickMessage(role: .assistant, content: streamingText))
                         }
@@ -334,14 +334,14 @@ private struct QuickChatComposer: View {
     let onStop: () -> Void
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 8) {
+        HStack(alignment: .bottom, spacing: Theme.Space.s) {
             TextField("Message…", text: $draft, axis: .vertical)
                 .textFieldStyle(.plain)
                 .font(.system(size: 13 * textScale))
                 .foregroundStyle(Theme.Palette.ink)
                 .lineLimit(1...5)
                 .padding(.horizontal, 10)
-                .padding(.vertical, 8)
+                .padding(.vertical, Theme.Space.s)
                 .background(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .fill(Theme.Palette.bg.opacity(0.6))
@@ -384,7 +384,7 @@ private struct QuickChatComposer: View {
             .disabled(!canSend && !isStreaming)
             .help(isStreaming ? "Stop generating" : "Send message")
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Theme.Space.m)
         .padding(.vertical, 10)
         .background(Theme.Palette.panel)
     }
@@ -401,7 +401,7 @@ private struct QuickMessageRow: View {
     private var textScale: CGFloat { messageFontSize / 15 }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
             if msg.role == .assistant {
                 Image(systemName: "cpu")
                     .font(.system(size: 8, weight: .semibold))
@@ -430,7 +430,7 @@ private struct QuickMessageRow: View {
                     .padding(.top, 1)
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Theme.Space.m)
         .padding(.vertical, 5)
     }
 }

@@ -54,7 +54,7 @@ struct MessageRow: View {
     private var userTurn: some View {
         HStack(spacing: 0) {
             Spacer(minLength: 48)
-            VStack(alignment: .trailing, spacing: 4) {
+            VStack(alignment: .trailing, spacing: Theme.Space.xs) {
                 userBubble
                 hoverBar
             }
@@ -63,14 +63,14 @@ struct MessageRow: View {
 
     private var userBubble: some View {
         let imageAtts = message.attachmentsJSON.flatMap { MessageAttachment.decodeList($0) } ?? []
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Theme.Space.s) {
             if !imageAtts.isEmpty { attachmentThumbs(imageAtts) }
             // Skill turns show which skill ran; its instructions stay out of the bubble (§3.7).
             if let skill = message.skillName {
                 Label(skill, systemImage: "sparkles")
                     .font(Theme.metric(10))
                     .foregroundStyle(Theme.amber)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, Theme.Space.s)
                     .padding(.vertical, 3)
                     .background(Theme.amber.opacity(0.12), in: Capsule())
             }
@@ -82,8 +82,8 @@ struct MessageRow: View {
                     .textSelection(.enabled)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Theme.Space.l)
+        .padding(.vertical, Theme.Space.m)
         .frame(maxWidth: 520, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
         .background(Theme.fill, in: userBubbleShape)
@@ -107,7 +107,7 @@ struct MessageRow: View {
         let calls = message.toolCallsJSON.flatMap { ToolCall.decodeList($0) } ?? []
         let imageAtts = message.attachmentsJSON.flatMap { MessageAttachment.decodeList($0) } ?? []
         return VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 ModeloMark(size: 13)
                 Text(modelName.isEmpty ? "Assistant" : modelName)
                     .font(.system(size: 12.5, weight: .semibold))
@@ -208,7 +208,7 @@ struct MessageRow: View {
     }
 
     private func attachmentThumbs(_ atts: [MessageAttachment]) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Theme.Space.xs) {
             ForEach(atts) { att in
                 if let img = NSImage(data: att.data) {
                     Image(nsImage: img)
@@ -224,7 +224,7 @@ struct MessageRow: View {
     // MARK: Assistant metrics footer (always shown once the turn has content)
 
     private var metricsRow: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: Theme.Space.l) {
             if let tps = message.tokensPerSecond {
                 Text(String(format: "%.0f tok/s", tps))
                     .help("Decode speed: tokens ÷ time from the first token to the end")
@@ -263,7 +263,7 @@ struct MessageRow: View {
                 .buttonStyle(.plain)
                 .help("Share")
             }
-            .padding(.horizontal, 4)
+            .padding(.horizontal, Theme.Space.xs)
             .padding(.vertical, 3)
             .background(Theme.fillHi, in: Capsule())
             .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 0.5))
@@ -313,7 +313,7 @@ struct MessageRow: View {
     // MARK: User hover row — actions + telemetry
 
     private var hoverBar: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.s) {
             Text(metaLine)
                 .font(.mono(9))
                 .monospacedDigit()
@@ -344,7 +344,7 @@ struct MessageRow: View {
                 iconButton("arrow.uturn.up", help: "Edit & resend") { onReuse(message) }
             }
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Theme.Space.xs)
         .padding(.vertical, 3)
         .background(Theme.fillHi, in: Capsule())
         .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 0.5))
@@ -450,7 +450,7 @@ private struct ToolCard: View {
                 .font(Theme.code(10))
                 .foregroundStyle(Theme.textDim)
         }
-        .padding(8)
+        .padding(Theme.Space.s)
         .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).stroke(Theme.line))
     }
@@ -470,11 +470,11 @@ private struct ArtifactDraftBox: View {
     private var lines: [Substring] { code.isEmpty ? [] : code.split(separator: "\n", omittingEmptySubsequences: false) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
             Button {
                 withAnimation(.easeOut(duration: 0.15)) { collapsed.toggle() }
             } label: {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Space.s) {
                     ProgressView().controlSize(.mini)
                     Image(systemName: kind.icon)
                         .font(.system(size: 10))

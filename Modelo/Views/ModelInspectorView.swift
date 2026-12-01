@@ -98,7 +98,7 @@ private struct DetailPanel: View {
                     }
 
                     // Capability chips
-                    HStack(spacing: 4) {
+                    HStack(spacing: Theme.Space.xs) {
                         if m.isFree           { Chip(text: "free",   tint: Theme.green) }
                         if m.supportsToolUse {
                             Chip(text: m.toolUseVerified ? "tools" : "tools?", tint: Theme.amber)
@@ -112,11 +112,11 @@ private struct DetailPanel: View {
                     .padding(.bottom, 14)
 
                     specRows.padding(.bottom, 14)
-                    historyBlock.padding(.bottom, 12)
+                    historyBlock.padding(.bottom, Theme.Space.m)
 
                     if let prev = compareCandidate {
                         compareAffordance(prev: prev)
-                            .padding(.bottom, 12)
+                            .padding(.bottom, Theme.Space.m)
                     }
                 }
                 .padding(18)
@@ -180,7 +180,7 @@ private struct DetailPanel: View {
     // MARK: History block
 
     @ViewBuilder private var historyBlock: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Rectangle().fill(Theme.line).frame(height: 1).padding(.bottom, 10)
 
             let count = vm.usageCount(for: model.id) ?? 0
@@ -192,7 +192,7 @@ private struct DetailPanel: View {
             Text("chats · last used \(vm.lastUsedLabel(for: model.id) ?? "never")")
                 .font(Theme.metric(8))
                 .foregroundStyle(Theme.textFaint)
-                .padding(.bottom, 8)
+                .padding(.bottom, Theme.Space.s)
 
             let bars = vm.histogram(for: model.id)
             let maxBar = bars.max() ?? 1
@@ -254,7 +254,7 @@ private struct DetailPanel: View {
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(Color(hex: 0x0F0F13))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                .padding(.vertical, Theme.Space.s)
                 .background(Theme.amber, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             }
             .buttonStyle(.plain)
@@ -265,7 +265,7 @@ private struct DetailPanel: View {
                 Text(rotation.isPinned(m.id) ? "Unpin" : "Pin")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Theme.textMid)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Theme.Space.s)
                     .padding(.horizontal, 14)
                     .background(Theme.fill, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(
@@ -305,7 +305,7 @@ private struct SpecRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Space.xs) {
                 Text(label.uppercased())
                     .font(Theme.label(7.5))
                     .tracking(0.5)
@@ -469,7 +469,7 @@ private struct ComparePanel: View {
 
 private struct InspectorPlaceholder: View {
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Theme.Space.s) {
             Text("Select a model")
                 .font(Theme.metric(13))
                 .foregroundStyle(Theme.textFaint)

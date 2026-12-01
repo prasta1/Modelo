@@ -217,8 +217,8 @@ private struct TableColumnHeader: View {
         // Asymmetric on purpose: the 1pt rule below is an overlay, so it draws
         // inside these bounds. A symmetric inset leaves the labels sitting almost
         // on the line while the group header underneath gets 11pt of air.
-        .padding(.top, 4)
-        .padding(.bottom, 8)
+        .padding(.top, Theme.Space.xs)
+        .padding(.bottom, Theme.Space.s)
         .background(Theme.windowBG)
         .overlay(alignment: .bottom) {
             Rectangle().fill(Theme.line).frame(height: 1)
@@ -362,11 +362,11 @@ private struct VendorGroupHeader: View {
                 Rectangle()
                     .fill(Theme.line)
                     .frame(height: 1)
-                    .padding(.leading, 4)
+                    .padding(.leading, Theme.Space.xs)
             }
             // More air above than below, so the header binds to the rows it heads.
             .padding(.top, 10)
-            .padding(.bottom, 4)
+            .padding(.bottom, Theme.Space.xs)
             .background(hovering ? Theme.fillHi : .clear)
             .contentShape(Rectangle())
         }
@@ -461,7 +461,7 @@ struct ModelTableRow: View {
             .frame(maxWidth: Col.nameMax, alignment: .leading)
 
             // Capabilities
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 if model.isFree           { capIcon("gift",                    "Free",      Theme.green) }
                 // Neutral, not accent: nearly every model has tools, and a column
                 // of accent glyphs read as 30 controls (One Signal Rule).

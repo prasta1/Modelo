@@ -56,7 +56,7 @@ struct TableWindowView: View {
     }
 
     private var header: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.s) {
             Text("\(payload.columnCount) × \(payload.rowCount)")
                 .font(Theme.code(10))
                 .foregroundStyle(Theme.textFaint)
@@ -67,7 +67,7 @@ struct TableWindowView: View {
                 .foregroundStyle(copied ? Theme.green : Theme.textDim)
                 .buttonStyle(.plain)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Theme.Space.l)
         .padding(.vertical, 9)
         .background(Theme.fillHi)
     }

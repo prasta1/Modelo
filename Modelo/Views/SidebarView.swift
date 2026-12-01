@@ -48,7 +48,7 @@ struct SidebarView: View {
                 header
 
                 newChatButton
-                    .padding(.bottom, 8)
+                    .padding(.bottom, Theme.Space.s)
 
                 VStack(spacing: 2) {
                     navRow("Models",   icon: "square.grid.2x2",           to: .launcher)
@@ -63,7 +63,7 @@ struct SidebarView: View {
                 projectsSection
                 conversationsSection
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Theme.Space.l)
             .padding(.vertical, 22)
             .hideScrollIndicators()
         }
@@ -111,14 +111,14 @@ struct SidebarView: View {
         .buttonStyle(.plain)
         .help("Go to launcher")
         .padding(.horizontal, 6)
-        .padding(.bottom, 24)
+        .padding(.bottom, Theme.Space.xl)
     }
 
     // MARK: - New chat
 
     private var newChatButton: some View {
         Button(action: onNewChat) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 Image(systemName: "square.and.pencil")
                     .font(.system(size: 12, weight: .medium))
                 Text("New Chat")
@@ -150,7 +150,7 @@ struct SidebarView: View {
         }
         .foregroundStyle(active ? Theme.textHi : Theme.textMute)
         .padding(.horizontal, 11)
-        .padding(.vertical, 8)
+        .padding(.vertical, Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(active ? Theme.fillHi : .clear,
                     in: RoundedRectangle(cornerRadius: Theme.Radius.control))
@@ -189,8 +189,8 @@ struct SidebarView: View {
                 .buttonStyle(.plain)
                 .help("Add project directory")
             }
-            .padding(.horizontal, 8)
-            .padding(.top, 24)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.top, Theme.Space.xl)
             .padding(.bottom, 10)
 
             if expanded {
@@ -226,7 +226,7 @@ struct SidebarView: View {
                 .lineLimit(1)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Theme.Space.s)
         .padding(.vertical, 7)
         .background(active ? Theme.fill : .clear,
                     in: RoundedRectangle(cornerRadius: 7))
@@ -268,8 +268,8 @@ struct SidebarView: View {
                 .buttonStyle(.plain)
                 .help("New folder")
             }
-            .padding(.horizontal, 8)
-            .padding(.top, 24)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.top, Theme.Space.xl)
             .padding(.bottom, 10)
 
             if expanded {
@@ -348,7 +348,7 @@ struct SidebarView: View {
         }
         .buttonStyle(.plain)
         .help(sectionExpanded(id) ? "Collapse section" : "Expand section")
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Theme.Space.s)
         .padding(.top, 14)
         .padding(.bottom, 6)
     }
@@ -413,7 +413,7 @@ struct SidebarView: View {
                     .font(.mono(9.5))
                     .foregroundStyle(Theme.textFaint)
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Theme.Space.s)
             .padding(.vertical, 7)
             // The chat you're in: a clearly lighter solid fill (the theme's title colour,
             // so it reads in light and dark themes) with a bold title.
@@ -489,7 +489,7 @@ struct SidebarView: View {
             }
         }
         .padding(.horizontal, 11)
-        .padding(.vertical, 8)
+        .padding(.vertical, Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control)
@@ -500,7 +500,7 @@ struct SidebarView: View {
         Text(text)
             .font(.mono(11))
             .foregroundStyle(Theme.textFaint)
-            .padding(.horizontal, 8)
+            .padding(.horizontal, Theme.Space.s)
             .padding(.vertical, 6)
     }
 

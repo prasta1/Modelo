@@ -9,7 +9,7 @@ struct LoadedTilesView: View {
 
     var body: some View {
         if !vm.loadedModels.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
                 Eyebrow("Loaded", color: Theme.textFaint, size: 9)
                     .padding(.horizontal, Theme.gutter)
 
@@ -28,7 +28,7 @@ struct LoadedTilesView: View {
                     .padding(.horizontal, Theme.gutter)
                 }
             }
-            .padding(.top, 24)
+            .padding(.top, Theme.Space.xl)
             .padding(.bottom, 10)
         }
     }
@@ -49,7 +49,7 @@ private struct LoadedTile: View {
     private var name: String { item.model.shortName }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 6) {
                     Circle()
@@ -96,7 +96,7 @@ private struct LoadedTile: View {
                 .accessibilityLabel("Unload \(name)")
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Theme.Space.m)
         .padding(.vertical, 11)
         .frame(width: 200, height: 60)
         .background(

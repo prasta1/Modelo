@@ -22,7 +22,7 @@ struct SnapshotPreviewView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: 700)
-                        .padding(16)
+                        .padding(Theme.Space.l)
                         .frame(maxWidth: .infinity)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -43,8 +43,8 @@ struct SnapshotPreviewView: View {
                 }
                 .buttonStyle(.borderedProminent)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, Theme.Space.l)
+            .padding(.vertical, Theme.Space.m)
         }
         .frame(minWidth: 500, idealWidth: 720, minHeight: 400)
         .background(Theme.windowBG)

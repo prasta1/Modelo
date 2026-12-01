@@ -51,7 +51,7 @@ struct ModelFilterChipsView: View {
                 vm.activeFilters.insert(chip.id)
             }
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Theme.Space.xs) {
                 // Icon keeps its tint even when inactive — that's what makes the
                 // row readable as a legend for the table's colored glyphs.
                 if let symbol = chip.symbol {

@@ -20,7 +20,7 @@ struct MemoryManagerView: View {
                                    onDeleted: { reload(selecting: nil) })
                         .id(selected.name)
                 } else {
-                    VStack(spacing: 8) {
+                    VStack(spacing: Theme.Space.s) {
                         Image(systemName: "brain")
                             .font(.system(size: 26, weight: .light))
                             .foregroundStyle(Theme.textFaint)
@@ -41,7 +41,7 @@ struct MemoryManagerView: View {
             // Right: side menu
             VStack(spacing: 0) {
                 ScrollView {
-                    VStack(spacing: 4) {
+                    VStack(spacing: Theme.Space.xs) {
                         ForEach(memories) { memory in
                             MemoryListRow(memory: memory,
                                           isSelected: memory.name == selectedName,
@@ -53,7 +53,7 @@ struct MemoryManagerView: View {
                 .frame(maxHeight: .infinity)
 
                 Button(action: addMemory) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Theme.Space.s) {
                         Image(systemName: "plus")
                             .font(.system(size: 11, weight: .semibold))
                         Text("Add Memory")
@@ -72,9 +72,9 @@ struct MemoryManagerView: View {
                     .font(Theme.metric(10))
                     .foregroundStyle(Theme.textFaint)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 8)
+                    .padding(.top, Theme.Space.s)
             }
-            .padding(16)
+            .padding(Theme.Space.l)
             .frame(width: 240)
         }
         .onAppear { reload(selecting: selectedName) }
@@ -259,7 +259,7 @@ private struct MemoryListRow: View {
             Spacer(minLength: 4)
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 8)
+        .padding(.vertical, Theme.Space.s)
         .background(
             isSelected ? Theme.amber.opacity(0.12) : Color.clear,
             in: RoundedRectangle(cornerRadius: 8, style: .continuous)

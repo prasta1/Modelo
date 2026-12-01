@@ -103,7 +103,7 @@ struct ArtifactPanel: View {
             ScrollView {
                 MarkdownText(content: fencedSource, fontSize: 12.5 * textScale)
                     .textSelection(.enabled)
-                    .padding(12)
+                    .padding(Theme.Space.m)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .hideScrollIndicators()
             }
@@ -276,7 +276,7 @@ struct ArtifactCard: View {
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.textMute)
             }
-            .padding(.horizontal, 12).padding(.vertical, 10)
+            .padding(.horizontal, Theme.Space.m).padding(.vertical, 10)
             .background(isOpen || hovering ? Theme.amberFillLo : Theme.fill,
                         in: RoundedRectangle(cornerRadius: Theme.Radius.field))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.field)

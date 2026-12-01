@@ -22,7 +22,7 @@ struct ServerStatsView: View {
             Theme.windowBG.ignoresSafeArea()
             VStack(alignment: .leading, spacing: 0) {
                 pillStrip
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, Theme.Space.xl)
                     .padding(.top, 10)
                     .padding(.bottom, 10)
 
@@ -47,7 +47,7 @@ struct ServerStatsView: View {
 
     private var pillStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 ForEach(activeServers) { server in
                     ServerPill(
                         server: server,
@@ -66,7 +66,7 @@ struct ServerStatsView: View {
     }
 
     private var noServersState: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Theme.Space.m) {
             Image(systemName: "server.rack")
                 .font(.system(size: 28, weight: .light))
                 .foregroundStyle(Theme.textFaint)
@@ -167,7 +167,7 @@ private struct ServerStatsDashboardPanel: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: Theme.Space.xl) {
                 header
                 metricTiles
                 if rollup.requestCount > 0 {
@@ -178,7 +178,7 @@ private struct ServerStatsDashboardPanel: View {
                 modelsSection
             }
             .padding(.horizontal, 28)
-            .padding(.vertical, 24)
+            .padding(.vertical, Theme.Space.xl)
             .hideScrollIndicators()
         }
         .scrollIndicators(.hidden)
@@ -247,7 +247,7 @@ private struct ServerStatsDashboardPanel: View {
             }
         }
         .padding(.horizontal, 20)
-        .padding(.vertical, 16)
+        .padding(.vertical, Theme.Space.l)
         .background(Theme.fgTint.opacity(0.018), in: RoundedRectangle(cornerRadius: Theme.Radius.card))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(Theme.line))
     }
@@ -286,7 +286,7 @@ private struct ServerStatsDashboardPanel: View {
 
             Divider().overlay(Theme.line)
 
-            HStack(spacing: 24) {
+            HStack(spacing: Theme.Space.xl) {
                 miniStat("Requests",   value: "\(rollup.requestCount)")
                 if let p = rollup.lastPromptTokens    { miniStat("Prefill",    value: "\(p) t") }
                 if let c = rollup.lastCompletionTokens { miniStat("Completion", value: "\(c) t") }
@@ -298,7 +298,7 @@ private struct ServerStatsDashboardPanel: View {
         Text("No requests this session")
             .font(.mono(11))
             .foregroundStyle(Theme.textFaint)
-            .padding(.vertical, 4)
+            .padding(.vertical, Theme.Space.xs)
     }
 
     // MARK: Loaded models
@@ -347,7 +347,7 @@ private struct StatTile: View {
     let value: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Text(label)
                 .font(.mono(9)).tracking(0.8)
                 .foregroundStyle(Theme.textFaint)
