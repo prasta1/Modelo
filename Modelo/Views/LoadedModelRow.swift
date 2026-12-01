@@ -13,8 +13,8 @@ struct LoadedModelRow: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 0) {
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                HStack(spacing: Theme.Space.tight) {
                     Text(model.familyName)
                         .font(Theme.mono(13, weight: .semibold))
                         .foregroundStyle(hovering && onChat != nil ? Theme.amber : Theme.Palette.ink)
@@ -30,10 +30,10 @@ struct LoadedModelRow: View {
             }
             Spacer(minLength: 0)
             if hovering {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Space.s) {
                     if let onChat {
                         Button(action: onChat) {
-                            HStack(spacing: 4) {
+                            HStack(spacing: Theme.Space.xs) {
                                 Image(systemName: "bubble.left")
                                     .font(.system(size: 9, weight: .medium))
                                 Text("New Chat")
@@ -41,8 +41,8 @@ struct LoadedModelRow: View {
                                     .tracking(0.5)
                             }
                             .foregroundStyle(Theme.amber)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
+                            .padding(.horizontal, Theme.Space.s)
+                            .padding(.vertical, Theme.Space.xs)
                             .background(Theme.amberFillLo, in: RoundedRectangle(cornerRadius: 6))
                             .overlay(RoundedRectangle(cornerRadius: 6).stroke(Theme.amberBorder))
                         }
@@ -72,7 +72,7 @@ struct LoadedModelRow: View {
                 }
             }
         }
-        .padding(10)
+        .padding(Theme.Space.snug)
         .frame(maxWidth: .infinity, alignment: .leading)
         .panel(Theme.Palette.panelHigh, radius: 8)
         .contentShape(Rectangle())
@@ -85,7 +85,7 @@ struct LoadedModelRow: View {
 /// Shown when no model is loaded or the server hasn't been polled yet.
 struct NoModelRow: View {
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.s) {
             Image(systemName: "moon.zzz")
                 .font(.system(size: 11))
                 .foregroundStyle(Theme.Palette.inkFaint)
@@ -93,7 +93,7 @@ struct NoModelRow: View {
                 .font(Theme.metric(11))
                 .foregroundStyle(Theme.Palette.inkFaint)
         }
-        .padding(10)
+        .padding(Theme.Space.snug)
         .frame(maxWidth: .infinity, alignment: .leading)
         .panel(Theme.Palette.panelHigh, radius: 8)
     }

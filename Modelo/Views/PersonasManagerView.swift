@@ -20,9 +20,9 @@ struct PersonasManagerView: View {
                     .foregroundStyle(Theme.textFaint)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.bottom, 12)
+                    .padding(.bottom, Theme.Space.m)
                 ScrollView {
-                    VStack(spacing: 4) {
+                    VStack(spacing: Theme.Space.xs) {
                         ForEach(personas) { persona in
                             PersonaListRow(
                                 persona: persona,
@@ -43,9 +43,9 @@ struct PersonasManagerView: View {
                 .scrollIndicators(.hidden)
                 .frame(maxHeight: .infinity)
                 addPersonaButton
-                    .padding(.top, 10)
+                    .padding(.top, Theme.Space.snug)
             }
-            .padding(16)
+            .padding(Theme.Space.l)
             .frame(width: 240)
 
             Divider().overlay(Theme.line)
@@ -79,7 +79,7 @@ struct PersonasManagerView: View {
 
     private var addPersonaButton: some View {
         Button(action: addPersona) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 Image(systemName: "plus")
                     .font(.system(size: 11, weight: .semibold))
                 Text("Add Persona")
@@ -87,7 +87,7 @@ struct PersonasManagerView: View {
             }
             .foregroundStyle(Theme.amber)
             .padding(.horizontal, 14)
-            .padding(.vertical, 9)
+            .padding(.vertical, Theme.Space.s)
             .frame(maxWidth: .infinity)
             .panel(Theme.popoverBG, radius: 9, stroke: Theme.amber.opacity(0.3))
         }
@@ -114,12 +114,12 @@ private struct PersonaListRow: View {
     let onDelete: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Theme.Space.snug) {
             Image(systemName: validIcon)
                 .font(.system(size: 14))
                 .foregroundStyle(isSelected ? Theme.amber : Theme.textMute)
                 .frame(width: 18)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Space.hair) {
                 Text(persona.name.isEmpty ? "Unnamed" : persona.name)
                     .font(Theme.mono(12, weight: .semibold))
                     .foregroundStyle(Theme.textHi)
@@ -141,8 +141,8 @@ private struct PersonaListRow: View {
             .help("Delete persona")
             .opacity(isSelected ? 1 : 0)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Theme.Space.snug)
+        .padding(.vertical, Theme.Space.s)
         .background(
             isSelected ? Theme.amber.opacity(0.12) : Color.clear,
             in: RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -179,10 +179,10 @@ private struct IconPickerGrid: View {
         "cloud", "sun.max", "moon", "wind", "drop"
     ]
 
-    private let columns = Array(repeating: GridItem(.fixed(36), spacing: 4), count: 8)
+    private let columns = Array(repeating: GridItem(.fixed(36), spacing: Theme.Space.xs), count: 8)
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 4) {
+        LazyVGrid(columns: columns, spacing: Theme.Space.xs) {
             ForEach(Self.icons, id: \.self) { sym in
                 Button {
                     selected = sym
@@ -203,7 +203,7 @@ private struct IconPickerGrid: View {
                 .help(sym)
             }
         }
-        .padding(10)
+        .padding(Theme.Space.snug)
         .frame(width: 344)
     }
 }
@@ -219,7 +219,7 @@ private struct PersonaEditPane: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 12) {
+            HStack(spacing: Theme.Space.m) {
                 FieldGroup(caption: "Name") {
                     TextField("Name", text: $persona.name)
                         .textFieldStyle(.plain)
@@ -257,7 +257,7 @@ private struct PersonaEditPane: View {
                     .fieldChrome(focused: focus == .tagline)
             }
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: Theme.Space.tight) {
                 Eyebrow("System Prompt", size: 9)
                 TextEditor(text: $persona.systemPrompt)
                     .font(Theme.metric(12))
@@ -267,8 +267,8 @@ private struct PersonaEditPane: View {
                     .hideScrollIndicators()
                     .focused($focus, equals: .prompt)
                     .frame(maxHeight: .infinity)
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 8)
+                    .padding(.horizontal, Theme.Space.m)
+                    .padding(.vertical, Theme.Space.s)
                     .background(Theme.windowBG,
                                 in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     .overlay(

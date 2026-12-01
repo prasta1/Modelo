@@ -11,7 +11,7 @@ struct ModelCatalogHeader: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 12) {
+            HStack(spacing: Theme.Space.m) {
                 Text("Models")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Theme.textHi)
@@ -38,7 +38,7 @@ struct ModelCatalogHeader: View {
                 }
             }
             .padding(.horizontal, Theme.gutter)
-            .padding(.vertical, 12)
+            .padding(.vertical, Theme.Space.m)
 
             if searchFocused {
                 Text("Try ctx>200k · tools · speed>85 to filter by spec")
@@ -46,7 +46,7 @@ struct ModelCatalogHeader: View {
                     .foregroundStyle(Theme.textFaint.opacity(0.5))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, Theme.gutter)
-                    .padding(.bottom, 8)
+                    .padding(.bottom, Theme.Space.s)
                     .transition(.opacity)
             }
         }
@@ -56,7 +56,7 @@ struct ModelCatalogHeader: View {
     // MARK: – Search field
 
     private var searchField: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: Theme.Space.s) {
             Text("⌕")
                 .font(.system(size: 14))
                 .foregroundStyle(Theme.textFaint)
@@ -69,8 +69,8 @@ struct ModelCatalogHeader: View {
 
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 7)
+        .padding(.horizontal, Theme.Space.snug)
+        .padding(.vertical, Theme.Space.s)
         .background(Theme.sidebarBG, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)

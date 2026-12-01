@@ -19,7 +19,7 @@ struct BenchmarkView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.Space.l) {
             HStack {
                 Eyebrow("Benchmark")
                 Spacer()
@@ -33,7 +33,7 @@ struct BenchmarkView: View {
             stepperRow("Requests", value: $requests, range: 1...256, step: requests < 16 ? 1 : 8)
             stepperRow("Concurrency", value: $concurrency, range: 1...64, step: 1)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
                 Text("Prompt").font(Theme.metric(11)).foregroundStyle(Theme.textLo)
                 TextField("Prompt", text: $prompt, axis: .vertical)
                     .textFieldStyle(.plain).lineLimit(1...3).fieldChrome(focused: false)
@@ -53,7 +53,7 @@ struct BenchmarkView: View {
     }
 
     private var modelPicker: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Text("Model").font(Theme.metric(11)).foregroundStyle(Theme.textLo)
             if discovered.isEmpty {
                 Text("No models available — load one first.")
@@ -90,7 +90,7 @@ struct BenchmarkView: View {
             Text(runner.isRunning ? "Stop" : "Run benchmark")
                 .font(Theme.metric(12).weight(.semibold))
                 .foregroundStyle(Theme.windowBG)
-                .frame(maxWidth: .infinity).padding(.vertical, 9)
+                .frame(maxWidth: .infinity).padding(.vertical, Theme.Space.s)
                 .background(runner.isRunning ? AnyShapeStyle(Theme.Palette.alert) : AnyShapeStyle(Theme.sendGradient),
                             in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         }
@@ -100,7 +100,7 @@ struct BenchmarkView: View {
     }
 
     private func reportView(_ r: BenchmarkReport) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
             Divider().overlay(Theme.line)
             statRow("Succeeded", "\(r.succeeded) / \(r.total)" + (r.failed > 0 ? "  (\(r.failed) failed)" : ""))
             statRow("Wall time", String(format: "%.2f s", r.wallSeconds))

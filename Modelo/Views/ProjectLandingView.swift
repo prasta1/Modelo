@@ -37,8 +37,8 @@ struct ProjectLandingView: View {
                     Button("Done") { showMemoryManager = false }
                         .font(Theme.metric(11))
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
+                .padding(.horizontal, Theme.Space.l)
+                .padding(.vertical, Theme.Space.m)
                 Divider().overlay(Theme.line)
                 MemoryManagerView(scope: .project(path: project.path))
             }
@@ -53,7 +53,7 @@ struct ProjectLandingView: View {
             Spacer()
             VStack(spacing: 28) {
                 // Icon + header
-                VStack(spacing: 10) {
+                VStack(spacing: Theme.Space.snug) {
                     Image(systemName: "folder.fill")
                         .font(.system(size: 42, weight: .light))
                         .foregroundStyle(Theme.amber)
@@ -76,9 +76,9 @@ struct ProjectLandingView: View {
                 } else if !entries.isEmpty {
                     VStack(alignment: .leading, spacing: 0) {
                         Eyebrow("Contents", color: Theme.textDim)
-                            .padding(.bottom, 10)
+                            .padding(.bottom, Theme.Space.snug)
                         ForEach(entries.prefix(14), id: \.name) { entry in
-                            HStack(spacing: 8) {
+                            HStack(spacing: Theme.Space.s) {
                                 Image(systemName: entry.isDirectory ? "folder" : "doc")
                                     .font(.system(size: 11))
                                     .foregroundStyle(entry.isDirectory
@@ -89,16 +89,16 @@ struct ProjectLandingView: View {
                                     .font(.mono(12))
                                     .foregroundStyle(Theme.textSoft)
                             }
-                            .padding(.vertical, 4)
+                            .padding(.vertical, Theme.Space.xs)
                         }
                         if entries.count > 14 {
                             Text("… and \(entries.count - 14) more")
                                 .font(.mono(11))
                                 .foregroundStyle(Theme.textFaint)
-                                .padding(.top, 4)
+                                .padding(.top, Theme.Space.xs)
                         }
                     }
-                    .padding(16)
+                    .padding(Theme.Space.l)
                     .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))
                     .frame(maxWidth: 340)
                 }
@@ -115,7 +115,7 @@ struct ProjectLandingView: View {
                                 .font(Theme.metric(11))
                                 .foregroundStyle(Theme.amber)
                         }
-                        .padding(.bottom, 10)
+                        .padding(.bottom, Theme.Space.snug)
                         if memories.isEmpty {
                             Text(memoryEnabled
                                  ? "Nothing saved yet — the model saves project facts here with save_memory."
@@ -125,7 +125,7 @@ struct ProjectLandingView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         } else {
                             ForEach(memories.prefix(4)) { memory in
-                                HStack(spacing: 8) {
+                                HStack(spacing: Theme.Space.s) {
                                     Image(systemName: "brain")
                                         .font(.system(size: 11))
                                         .foregroundStyle(Theme.textDim)
@@ -135,24 +135,24 @@ struct ProjectLandingView: View {
                                         .foregroundStyle(Theme.textSoft)
                                         .lineLimit(1)
                                 }
-                                .padding(.vertical, 4)
+                                .padding(.vertical, Theme.Space.xs)
                             }
                             if memories.count > 4 {
                                 Text("… and \(memories.count - 4) more")
                                     .font(.mono(11))
                                     .foregroundStyle(Theme.textFaint)
-                                    .padding(.top, 4)
+                                    .padding(.top, Theme.Space.xs)
                             }
                         }
                     }
-                    .padding(16)
+                    .padding(Theme.Space.l)
                     .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))
                     .frame(maxWidth: 340)
                 }
 
                 // New Chat button
                 Button { onNewChat(project) } label: {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Theme.Space.s) {
                         Image(systemName: "square.and.pencil")
                             .font(.system(size: 12, weight: .medium))
                         Text("New Chat in \(project.name)")
@@ -160,7 +160,7 @@ struct ProjectLandingView: View {
                     }
                     .foregroundStyle(Theme.amber)
                     .padding(.horizontal, 20)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, Theme.Space.snug)
                     .background(Theme.amberFillLo,
                                 in: RoundedRectangle(cornerRadius: Theme.Radius.control))
                     .overlay(

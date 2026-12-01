@@ -20,8 +20,8 @@ struct ContextBar: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Space.tight) {
+            HStack(spacing: Theme.Space.s) {
                 Eyebrow("context", color: Theme.textDim)
                 Spacer()
                 Text("\(used.formatted()) / \(window.formatted())")

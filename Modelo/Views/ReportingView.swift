@@ -52,7 +52,7 @@ struct ReportingView: View {
         }
     }
 
-    private let tileColumns = Array(repeating: GridItem(.flexible(), spacing: 11), count: 5)
+    private let tileColumns = Array(repeating: GridItem(.flexible(), spacing: Theme.Space.m), count: 5)
 
     /// Bridges the `TimeRange` enum to the string-based `SegmentedPills`.
     private var rangeSelection: Binding<String> {
@@ -84,7 +84,7 @@ struct ReportingView: View {
                 } else if records.isEmpty {
                     noDataForRange
                 } else {
-                    LazyVGrid(columns: tileColumns, spacing: 11) {
+                    LazyVGrid(columns: tileColumns, spacing: Theme.Space.m) {
                         statTile("Requests",   "\(summary.totalRequests)")
                         statTile("Tokens",     tokenString(summary.totalTokens))
                         statTile("Avg tok/s",  summary.avgTokPerSec.map  { String(format: "%.0f", $0) } ?? "—")
@@ -101,7 +101,7 @@ struct ReportingView: View {
                 }
             }
             .padding(.horizontal, 28)
-            .padding(.vertical, 24)
+            .padding(.vertical, Theme.Space.xl)
             .hideScrollIndicators()
         }
         .scrollIndicators(.hidden)
@@ -128,7 +128,7 @@ struct ReportingView: View {
             retentionControl
             Divider()
                 .frame(width: 1)
-                .padding(.vertical, 8)
+                .padding(.vertical, Theme.Space.s)
             SegmentedPills(options: ReportCalculator.TimeRange.allCases.map(\.rawValue),
                            selection: rangeSelection,
                            boxed: true)
@@ -143,7 +143,7 @@ struct ReportingView: View {
     /// re-render — e.g. the prune mutating the `@Query` that backs this page — can't
     /// dismiss an open popover mid-selection.
     private var retentionControl: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: Theme.Space.s) {
             Text("KEEP")
                 .font(.mono(9.5)).tracking(1.2)
                 .foregroundStyle(Theme.amber)
@@ -185,10 +185,10 @@ struct ReportingView: View {
                 .font(.system(size: 23, weight: .semibold))
                 .foregroundStyle(Theme.textHi)
                 .monospacedDigit()
-                .padding(.top, 9)
+                .padding(.top, Theme.Space.s)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 16).padding(.vertical, 15)
+        .padding(.horizontal, Theme.Space.l).padding(.vertical, 15)
         .background(Theme.fgTint.opacity(0.018), in: RoundedRectangle(cornerRadius: 11))
         .overlay(RoundedRectangle(cornerRadius: 11).stroke(Theme.line))
     }
@@ -215,12 +215,12 @@ struct ReportingView: View {
 
     private var modelSection: some View {
         let total = max(1, summary.totalTokens)
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: Theme.Space.s) {
             Eyebrow("By model")
             card {
                 modelTableHeader
                 ForEach(sortedModels) { stat in
-                    HStack(spacing: 12) {
+                    HStack(spacing: Theme.Space.m) {
                         cell(stat.shortName, .leading, color: Theme.textHi)
                         cell("\(stat.requests)", .trailing)
                         cell(tokenString(stat.totalTokens), .trailing)
@@ -238,12 +238,12 @@ struct ReportingView: View {
     }
 
     private var serverSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
             Eyebrow("By server")
             card {
                 serverTableHeader
                 ForEach(sortedServers) { stat in
-                    HStack(spacing: 12) {
+                    HStack(spacing: Theme.Space.m) {
                         cell(stat.serverLabel, .leading, color: Theme.textHi)
                         cell("\(stat.requests)", .trailing)
                         cell(tokenString(stat.totalTokens), .trailing)
@@ -265,7 +265,7 @@ struct ReportingView: View {
         onTap: @escaping () -> Void
     ) -> some View {
         Button(action: onTap) {
-            HStack(spacing: 4) {
+            HStack(spacing: Theme.Space.xs) {
                 Text(title)
                     .font(.mono(9.5)).tracking(0.8)
                     .foregroundStyle(isActive ? Theme.amber : Theme.textFaint)
@@ -280,7 +280,7 @@ struct ReportingView: View {
     }
 
     private var modelTableHeader: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Theme.Space.m) {
             sortHeader("MODEL", isActive: modelSortKey == .model, isAscending: modelSortAscending, alignment: .leading) {
                 if modelSortKey == .model { modelSortAscending.toggle() }
                 else { modelSortKey = .model; modelSortAscending = true }
@@ -302,12 +302,12 @@ struct ReportingView: View {
                 .foregroundStyle(Theme.textFaint)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, Theme.Space.snug)
         .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
     }
 
     private var serverTableHeader: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Theme.Space.m) {
             sortHeader("SERVER", isActive: serverSortKey == .server, isAscending: serverSortAscending, alignment: .leading) {
                 if serverSortKey == .server { serverSortAscending.toggle() }
                 else { serverSortKey = .server; serverSortAscending = true }
@@ -321,7 +321,7 @@ struct ReportingView: View {
                 else { serverSortKey = .tokens; serverSortAscending = false }
             }
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, Theme.Space.snug)
         .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
     }
 
@@ -334,7 +334,7 @@ struct ReportingView: View {
     }
 
     private func shareBar(_ frac: Double) -> some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Theme.Space.s) {
             Capsule().fill(Theme.fgTint.opacity(0.07)).frame(height: 5)
                 .overlay(alignment: .leading) {
                     GeometryReader { g in
@@ -352,7 +352,7 @@ struct ReportingView: View {
 
     private func card<C: View>(@ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 0) { content() }
-            .padding(.horizontal, 18).padding(.vertical, 16)
+            .padding(.horizontal, 18).padding(.vertical, Theme.Space.l)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.fgTint.opacity(0.018), in: RoundedRectangle(cornerRadius: Theme.Radius.card))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(Theme.line))
@@ -361,7 +361,7 @@ struct ReportingView: View {
     // MARK: - Empty states
 
     private var emptyState: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Theme.Space.m) {
             Image(systemName: "chart.bar.xaxis")
                 .font(.system(size: 32, weight: .light))
                 .foregroundStyle(Theme.textFaint)
@@ -377,7 +377,7 @@ struct ReportingView: View {
     }
 
     private var noDataForRange: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Theme.Space.s) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 28, weight: .light))
                 .foregroundStyle(Theme.textFaint)

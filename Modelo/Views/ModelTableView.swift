@@ -142,7 +142,7 @@ struct ModelTableView: View {
 
                         // Empty state
                         if vm.flatVisible.isEmpty {
-                            VStack(spacing: 6) {
+                            VStack(spacing: Theme.Space.tight) {
                                 Text("Nothing matches")
                                     .font(Theme.metric(12))
                                     .foregroundStyle(Theme.textFaint)
@@ -217,8 +217,8 @@ private struct TableColumnHeader: View {
         // Asymmetric on purpose: the 1pt rule below is an overlay, so it draws
         // inside these bounds. A symmetric inset leaves the labels sitting almost
         // on the line while the group header underneath gets 11pt of air.
-        .padding(.top, 4)
-        .padding(.bottom, 8)
+        .padding(.top, Theme.Space.xs)
+        .padding(.bottom, Theme.Space.s)
         .background(Theme.windowBG)
         .overlay(alignment: .bottom) {
             Rectangle().fill(Theme.line).frame(height: 1)
@@ -258,7 +258,7 @@ private struct CatalogGroupHeader: View {
     var onToggle: (() -> Void)? = nil
 
     private var content: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: Theme.Space.tight) {
             // Reserve the gutter whether or not a chevron is drawn — the LOADED
             // section passes no chevron, and without this its label lands 13pt
             // left of every other endpoint header.
@@ -294,7 +294,7 @@ private struct CatalogGroupHeader: View {
                 .font(Theme.metric(10))
                 .foregroundStyle(Theme.textLo)
         }
-        .padding(.vertical, 7)
+        .padding(.vertical, Theme.Space.s)
         .padding(.top, showsRule ? 10 : 4)
         .background(Theme.windowBG)
         .overlay(alignment: .top) {
@@ -340,7 +340,7 @@ private struct VendorGroupHeader: View {
 
     var body: some View {
         Button(action: onToggle) {
-            HStack(spacing: 5) {
+            HStack(spacing: Theme.Space.xs) {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 7, weight: .bold))
                     .foregroundStyle(Theme.textFaint.opacity(0.7))
@@ -362,11 +362,11 @@ private struct VendorGroupHeader: View {
                 Rectangle()
                     .fill(Theme.line)
                     .frame(height: 1)
-                    .padding(.leading, 4)
+                    .padding(.leading, Theme.Space.xs)
             }
             // More air above than below, so the header binds to the rows it heads.
-            .padding(.top, 10)
-            .padding(.bottom, 4)
+            .padding(.top, Theme.Space.snug)
+            .padding(.bottom, Theme.Space.xs)
             .background(hovering ? Theme.fillHi : .clear)
             .contentShape(Rectangle())
         }
@@ -445,7 +445,7 @@ struct ModelTableRow: View {
             .accessibilityLabel(isFavorite ? "Remove from favorites" : "Add to favorites")
 
             // Name — flexible up to Col.nameMax
-            HStack(spacing: 5) {
+            HStack(spacing: Theme.Space.xs) {
                 Text(model.shortName)
                     .font(Theme.metric(13))
                     .foregroundStyle(isSelected ? Theme.amberName : Theme.textMid)
@@ -461,7 +461,7 @@ struct ModelTableRow: View {
             .frame(maxWidth: Col.nameMax, alignment: .leading)
 
             // Capabilities
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 if model.isFree           { capIcon("gift",                    "Free",      Theme.green) }
                 // Neutral, not accent: nearly every model has tools, and a column
                 // of accent glyphs read as 30 controls (One Signal Rule).
@@ -525,7 +525,7 @@ struct ModelTableRow: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 10)
+        .padding(.vertical, Theme.Space.snug)
         .background(rowBackground)
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { onLaunch() }

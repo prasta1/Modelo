@@ -45,7 +45,7 @@ struct ArtifactPanel: View {
     // MARK: Header
 
     private var header: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Theme.Space.snug) {
             Image(systemName: group.kind.icon)
                 .font(.system(size: 13))
                 .foregroundStyle(Theme.amber)
@@ -60,7 +60,7 @@ struct ArtifactPanel: View {
             .help("Close artifact")
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 11)
+        .padding(.vertical, Theme.Space.m)
     }
 
     private var titleBlock: some View {
@@ -84,7 +84,7 @@ struct ArtifactPanel: View {
                 }
             }
         } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: Theme.Space.tight) {
                 titleBlock
                 Image(systemName: "chevron.up.chevron.down")
                     .font(.system(size: 9, weight: .semibold))
@@ -103,7 +103,7 @@ struct ArtifactPanel: View {
             ScrollView {
                 MarkdownText(content: fencedSource, fontSize: 12.5 * textScale)
                     .textSelection(.enabled)
-                    .padding(12)
+                    .padding(Theme.Space.m)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .hideScrollIndicators()
             }
@@ -136,7 +136,7 @@ struct ArtifactPanel: View {
     // MARK: Footer (toggle · versions · actions)
 
     private var footer: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Theme.Space.snug) {
             if hasToggle {
                 Picker("", selection: $showingSource) {
                     Text(previewLabel).tag(false)
@@ -148,7 +148,7 @@ struct ArtifactPanel: View {
             }
             Spacer(minLength: 0)
             if group.versions.count > 1 {
-                HStack(spacing: 6) {
+                HStack(spacing: Theme.Space.tight) {
                     stepper("chevron.left", enabled: versionIndex > 0) { versionIndex -= 1 }
                     Text("v\(versionIndex + 1)/\(group.versions.count)")
                         .font(.mono(10)).foregroundStyle(Theme.textDim)
@@ -174,7 +174,7 @@ struct ArtifactPanel: View {
             }
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 9)
+        .padding(.vertical, Theme.Space.s)
     }
 
     private func stepper(_ icon: String, enabled: Bool, action: @escaping () -> Void) -> some View {
@@ -257,12 +257,12 @@ struct ArtifactCard: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 11) {
+            HStack(spacing: Theme.Space.m) {
                 Image(systemName: artifact.kind.icon)
                     .font(.system(size: 15))
                     .foregroundStyle(Theme.amber)
                     .frame(width: 22)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Theme.Space.hair) {
                     Text(artifact.title)
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(Theme.textHi)
@@ -276,7 +276,7 @@ struct ArtifactCard: View {
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.textMute)
             }
-            .padding(.horizontal, 12).padding(.vertical, 10)
+            .padding(.horizontal, Theme.Space.m).padding(.vertical, Theme.Space.snug)
             .background(isOpen || hovering ? Theme.amberFillLo : Theme.fill,
                         in: RoundedRectangle(cornerRadius: Theme.Radius.field))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.field)

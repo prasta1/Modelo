@@ -323,7 +323,7 @@ struct ChatView: View {
     // MARK: Header — model spec plate + live status
 
     private var header: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Theme.Space.s) {
             // Every action gets its own button when the row has room; on a narrow chat
             // column (artifact panel open, workspace chip showing) Benchmark and Screenshot
             // fold back into the ⋯ menu instead of squeezing the row.
@@ -342,8 +342,8 @@ struct ChatView: View {
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Theme.Space.l)
+        .padding(.vertical, Theme.Space.m)
         .frame(maxWidth: .infinity)
         .background(Theme.windowBG)
         .overlay(alignment: .bottom) {
@@ -354,7 +354,7 @@ struct ChatView: View {
     private func statusPill(for server: Server) -> some View {
         let status = registry.status(for: server)
         let live = status == .online
-        return HStack(spacing: 6) {
+        return HStack(spacing: Theme.Space.tight) {
             StatusLED(status: status, size: 6)
             Text(status.displayLabel)
                 .font(.mono(9)).tracking(1)
@@ -363,8 +363,8 @@ struct ChatView: View {
                 .font(.mono(10))
                 .foregroundStyle(Theme.textDim)
         }
-        .padding(.horizontal, 9)
-        .padding(.vertical, 5)
+        .padding(.horizontal, Theme.Space.s)
+        .padding(.vertical, Theme.Space.xs)
         .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).stroke(Theme.line))
         // The LED is colour-only; the label text carries the state for VoiceOver.
@@ -480,7 +480,7 @@ struct ChatView: View {
         .accessibilityLabel("Chat settings")
         .accessibilityValue(hasOverrides ? "Overrides active" : "Defaults")
         .popover(isPresented: $showSampling, arrowEdge: .bottom) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Theme.Space.l) {
                 samplingSection
                 if pickedModel?.model.supportsToolUse == true {
                     Divider().overlay(Theme.line)
@@ -491,7 +491,7 @@ struct ChatView: View {
                     workspaceSection
                 }
             }
-            .padding(16)
+            .padding(Theme.Space.l)
             .frame(width: 320)
         }
     }
@@ -499,7 +499,7 @@ struct ChatView: View {
     /// Offered only while no workspace is set; once set, the header chip shows it.
     private var workspaceSection: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Space.hair) {
                 Text("Workspace").font(Theme.metric(12)).foregroundStyle(Theme.textMid)
                 Text("A local folder the model can read and write on this Mac.")
                     .font(Theme.metric(10)).foregroundStyle(Theme.textDim)
@@ -514,7 +514,7 @@ struct ChatView: View {
 
     /// The header's control row. `compact` folds Benchmark and Screenshot into ⋯.
     @ViewBuilder private func headerRow(compact: Bool) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Theme.Space.m) {
             ModelPickerView(discovered: discovered, selection: pickedModelBinding, onModelSelect: onModelSelect, onModelEject: onModelEject, onNewChat: onNewChat,
                             pricesRefreshedAt: pricesRefreshedAt, onRefresh: onRefreshModels)
             if pickedModel?.model.supportsToolUse == true {
@@ -585,7 +585,7 @@ struct ChatView: View {
     }
     /// Sampling controls for the settings popover (§1.4b).
     private var samplingSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
             HStack {
                 Eyebrow("Sampling · this chat")
                 Spacer()
@@ -613,7 +613,7 @@ struct ChatView: View {
 
             Divider().overlay(Theme.line)
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Theme.Space.hair) {
                     Text("Auto-compact long chats").font(Theme.metric(12)).foregroundStyle(Theme.textMid)
                     Text("Summarize older turns near the context limit (§1.5).")
                         .font(Theme.metric(10)).foregroundStyle(Theme.textDim)
@@ -628,7 +628,7 @@ struct ChatView: View {
 
     /// Per-chat agent behavior: the tool-call limit override. (YOLO is the header chip.)
     private var agentSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
             HStack {
                 Eyebrow("Agent · this chat")
                 Spacer()
@@ -645,8 +645,8 @@ struct ChatView: View {
             Stepper(value: Binding(get: { conversation.maxToolRoundsOverride ?? maxToolRounds },
                                    set: { conversation.maxToolRoundsOverride = $0 == maxToolRounds ? nil : $0 }),
                     in: 1...20) {
-                HStack(spacing: 8) {
-                    VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: Theme.Space.s) {
+                    VStack(alignment: .leading, spacing: Theme.Space.hair) {
                         Text("Max tool calls per turn").font(Theme.metric(12)).foregroundStyle(Theme.textMid)
                         Text("Overrides the Settings default for this chat only.")
                             .font(Theme.metric(10)).foregroundStyle(Theme.textDim)
@@ -710,7 +710,7 @@ struct ChatView: View {
             let name = workspaceFolderName ?? path
             HStack(spacing: 0) {
                 Button(action: pickWorkspace) {
-                    HStack(spacing: 5) {
+                    HStack(spacing: Theme.Space.xs) {
                         Image(systemName: "folder.fill")
                             .font(.system(size: 10))
                             .foregroundStyle(Theme.amber)
@@ -721,9 +721,9 @@ struct ChatView: View {
                             .truncationMode(.middle)
                             .frame(maxWidth: 120, alignment: .leading)
                     }
-                    .padding(.leading, 9)
-                    .padding(.trailing, 4)
-                    .padding(.vertical, 5)
+                    .padding(.leading, Theme.Space.s)
+                    .padding(.trailing, Theme.Space.xs)
+                    .padding(.vertical, Theme.Space.xs)
                 }
                 .buttonStyle(.plain)
                 .help("Local workspace — click to change folder")
@@ -732,9 +732,9 @@ struct ChatView: View {
                     Image(systemName: "xmark")
                         .font(.system(size: 8, weight: .bold))
                         .foregroundStyle(isStreaming ? Theme.textFaint : Theme.textDim)
-                        .padding(.trailing, 9)
+                        .padding(.trailing, Theme.Space.s)
                         .padding(.leading, 3)
-                        .padding(.vertical, 5)
+                        .padding(.vertical, Theme.Space.xs)
                 }
                 .buttonStyle(.plain)
                 .disabled(isStreaming)
@@ -824,7 +824,7 @@ struct ChatView: View {
                                 .overlay(Circle().stroke(Theme.line))
                         }
                         .buttonStyle(.plain)
-                        .padding(16)
+                        .padding(Theme.Space.l)
                         .help("Jump to latest")
                         .accessibilityLabel("Jump to latest message")
                         .transition(.opacity)
@@ -858,8 +858,8 @@ struct ChatView: View {
             if let picked = pickedModel {
                 // What this chat will talk to, at a glance: model, server, live state, window.
                 let status = registry.status(for: picked.server)
-                VStack(spacing: 6) {
-                    HStack(spacing: 8) {
+                VStack(spacing: Theme.Space.tight) {
+                    HStack(spacing: Theme.Space.s) {
                         StatusLED(status: status, size: 6)
                         Text(picked.model.familyName)
                             .font(Theme.metric(15))
@@ -874,7 +874,7 @@ struct ChatView: View {
                 .accessibilityElement(children: .combine)
 
                 // Starters fill the composer; they never send on their own.
-                VStack(spacing: 6) {
+                VStack(spacing: Theme.Space.tight) {
                     starterRow("terminal", "Type / for commands", "/help, /model, /compact, /export…") {
                         draft = "/"
                     }
@@ -914,7 +914,7 @@ struct ChatView: View {
                     .multilineTextAlignment(.center)
             }
         }
-        .padding(24)
+        .padding(Theme.Space.xl)
     }
 
     /// One tappable suggestion in the empty state: icon, title, one line of detail.
@@ -924,7 +924,7 @@ struct ChatView: View {
             action()
             composerFocused = true
         } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: Theme.Space.snug) {
                 Image(systemName: icon)
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.amber)
@@ -935,8 +935,8 @@ struct ChatView: View {
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.vertical, Theme.Space.s)
             .frame(maxWidth: .infinity, alignment: .leading)
             .panel(Theme.Palette.panel, radius: 7)
         }
@@ -963,22 +963,22 @@ struct ChatView: View {
             // The picked server is down: say so before the user types, not after Send.
             if let server = boundServer, !isStreaming,
                let reason = unavailableReason(for: server) {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Space.s) {
                     StatusLED(status: registry.status(for: server), size: 6)
                     Text(reason)
                         .font(Theme.metric(11))
                         .foregroundStyle(Theme.Palette.alert)
                     Spacer(minLength: 0)
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Theme.Space.m)
+                .padding(.vertical, Theme.Space.s)
                 .frame(maxWidth: .infinity)
                 .background(Theme.Palette.alert.opacity(0.10))
                 .accessibilityElement(children: .combine)
             }
 
             if let error = session?.errorText {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Space.s) {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .font(.system(size: 11))
                         .foregroundStyle(Theme.Palette.alert)
@@ -1022,8 +1022,8 @@ struct ChatView: View {
                     .help("Dismiss")
                     .accessibilityLabel("Dismiss error")
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Theme.Space.m)
+                .padding(.vertical, Theme.Space.s)
                 .frame(maxWidth: .infinity)
                 .background(Theme.Palette.alert.opacity(0.10))
             }
@@ -1031,7 +1031,7 @@ struct ChatView: View {
             // Standing cue that this chat runs tools unattended (YOLO mode).
             // Guard on supportsToolUse so the banner doesn't show on non-tool models.
             if effectiveYolo && pickedModel?.model.supportsToolUse == true {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Space.s) {
                     Image(systemName: "bolt.fill")
                         .font(.system(size: 11))
                         .foregroundStyle(Theme.Palette.alert)
@@ -1040,15 +1040,15 @@ struct ChatView: View {
                         .foregroundStyle(Theme.Palette.alert)
                     Spacer(minLength: 0)
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Theme.Space.m)
+                .padding(.vertical, Theme.Space.s)
                 .frame(maxWidth: .infinity)
                 .background(Theme.Palette.alert.opacity(0.10))
             }
 
             // Transient slash-command confirmation (§3.1).
             if let commandFeedback {
-                HStack(spacing: 8) {
+                HStack(spacing: Theme.Space.s) {
                     Image(systemName: "terminal")
                         .font(.system(size: 11))
                         .foregroundStyle(Theme.amber)
@@ -1057,8 +1057,8 @@ struct ChatView: View {
                         .foregroundStyle(Theme.textMid)
                     Spacer(minLength: 0)
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Theme.Space.m)
+                .padding(.vertical, Theme.Space.s)
                 .frame(maxWidth: .infinity)
                 .background(Theme.amberFillLo)
             }
@@ -1069,8 +1069,8 @@ struct ChatView: View {
                 if let pending = session?.pendingApproval {
                     ToolApprovalCard(pending: pending,
                                      onDecision: { session?.respondToApproval($0) })
-                        .padding(.horizontal, 16)
-                        .padding(.top, 10)
+                        .padding(.horizontal, Theme.Space.l)
+                        .padding(.top, Theme.Space.snug)
                         .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                 }
             }
@@ -1090,8 +1090,8 @@ struct ChatView: View {
             // we don't show a meaningless "0 / 0" bar.
             if contextWindow > 0 {
                 ContextBar(used: estimatedContextUsed, window: contextWindow)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 10)
+                    .padding(.horizontal, Theme.Space.l)
+                    .padding(.top, Theme.Space.snug)
             }
 
             composer
@@ -1116,8 +1116,8 @@ struct ChatView: View {
                         .font(Theme.metric(11))
                         .foregroundStyle(Theme.textDim)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
+                        .padding(.horizontal, Theme.Space.m)
+                        .padding(.vertical, Theme.Space.tight)
                 }
                 // Up to ~8 rows tall; with dozens of skills the list scrolls and the
                 // keyboard highlight is kept in view.
@@ -1130,8 +1130,8 @@ struct ChatView: View {
                                         .font(Theme.metric(10))
                                         .foregroundStyle(Theme.textFaint)
                                         .frame(maxWidth: .infinity, alignment: .leading)
-                                        .padding(.horizontal, 12)
-                                        .padding(.top, 6)
+                                        .padding(.horizontal, Theme.Space.m)
+                                        .padding(.top, Theme.Space.tight)
                                 }
                                 SlashSuggestionRow(spec: spec,
                                                    isHighlighted: index == clampedSlashSelection) {
@@ -1150,11 +1150,11 @@ struct ChatView: View {
                     }
                 }
             }
-            .padding(.vertical, 4)
+            .padding(.vertical, Theme.Space.xs)
             .background(Theme.popoverBG, in: RoundedRectangle(cornerRadius: Theme.Radius.field))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.field).stroke(Theme.line))
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
+            .padding(.horizontal, Theme.Space.l)
+            .padding(.top, Theme.Space.s)
         }
     }
 
@@ -1170,8 +1170,8 @@ struct ChatView: View {
                 .font(Theme.metric(10))
                 .foregroundStyle(Theme.amber)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 4)
+        .padding(.horizontal, Theme.Space.m)
+        .padding(.vertical, Theme.Space.xs)
     }
 
     /// Slash suggestions for the current draft, and the clamped keyboard highlight.
@@ -1229,12 +1229,12 @@ struct ChatView: View {
     /// Pending-queue strip: one removable chip per message waiting to send (§3.3).
     private var queueStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
+            HStack(spacing: Theme.Space.tight) {
                 Image(systemName: "clock")
                     .font(.system(size: 10))
                     .foregroundStyle(Theme.textDim)
                 ForEach(Array(pendingQueue.enumerated()), id: \.offset) { index, text in
-                    HStack(spacing: 6) {
+                    HStack(spacing: Theme.Space.tight) {
                         Text(text)
                             .font(Theme.metric(11))
                             .foregroundStyle(Theme.textMid)
@@ -1251,14 +1251,14 @@ struct ChatView: View {
                         .help("Remove from queue")
                         .accessibilityLabel("Remove queued message")
                     }
-                    .padding(.leading, 9).padding(.trailing, 7).padding(.vertical, 4)
+                    .padding(.leading, Theme.Space.s).padding(.trailing, Theme.Space.s).padding(.vertical, Theme.Space.xs)
                     .background(Theme.amberFillLo, in: Capsule())
                     .overlay(Capsule().stroke(Theme.line))
                     .frame(maxWidth: 220, alignment: .leading)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
+            .padding(.horizontal, Theme.Space.l)
+            .padding(.top, Theme.Space.s)
             .hideScrollIndicators()
         }
     }
@@ -1304,9 +1304,9 @@ struct ChatView: View {
     /// and when turned off in Settings.
     @ViewBuilder private var personaBar: some View {
         if showPersonaBar && conversation.projectPath == nil {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 if chatHasHistory {
-                    HStack(spacing: 5) {
+                    HStack(spacing: Theme.Space.xs) {
                         Image(systemName: activePersonaIcon)
                             .font(.system(size: 10))
                         Text(conversation.personaName ?? "No persona")
@@ -1334,7 +1334,7 @@ struct ChatView: View {
                             }
                         }
                     } label: {
-                        HStack(spacing: 5) {
+                        HStack(spacing: Theme.Space.xs) {
                             Image(systemName: activePersonaIcon)
                                 .font(.system(size: 10))
                             Text(conversation.personaName ?? "Persona")
@@ -1343,8 +1343,8 @@ struct ChatView: View {
                                 .font(.system(size: 8, weight: .semibold))
                         }
                         .foregroundStyle(conversation.personaName != nil ? Theme.amber : Theme.textDim)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 5)
+                        .padding(.horizontal, Theme.Space.s)
+                        .padding(.vertical, Theme.Space.xs)
                         .panel(Theme.fill, radius: 7,
                                stroke: conversation.personaName != nil ? Theme.amber.opacity(0.4) : Theme.line)
                     }
@@ -1355,8 +1355,8 @@ struct ChatView: View {
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 10)
+            .padding(.horizontal, Theme.Space.l)
+            .padding(.top, Theme.Space.snug)
         }
     }
 
@@ -1374,7 +1374,7 @@ struct ChatView: View {
             if !pendingAttachments.isEmpty {
                 attachmentStrip
             }
-            HStack(alignment: .bottom, spacing: 10) {
+            HStack(alignment: .bottom, spacing: Theme.Space.snug) {
                 attachFileButton
                 if pickedModel?.model.supportsVision == true {
                     attachButton
@@ -1411,7 +1411,7 @@ struct ChatView: View {
                         .monospacedDigit()
                         .foregroundStyle(Theme.textDim)
                         .help("Estimated tokens in this message")
-                        .padding(.bottom, 9)
+                        .padding(.bottom, Theme.Space.s)
                 }
 
                 Button(action: isStreaming ? stop : send) {
@@ -1435,7 +1435,7 @@ struct ChatView: View {
                 .help(isStreaming ? "Stop generating (Esc)" : "Send message")
                 .accessibilityLabel(isStreaming ? "Stop generating" : "Send message")
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Theme.Space.l)
             .padding(.vertical, 14)
         }
         .onDrop(of: [UTType.image], isTargeted: $isDragTarget) { providers in
@@ -1454,7 +1454,7 @@ struct ChatView: View {
 
     private var attachmentStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 ForEach(pendingAttachments) { att in
                     ZStack(alignment: .topTrailing) {
                         if att.isImage {
@@ -1467,7 +1467,7 @@ struct ChatView: View {
                                     .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.Palette.stroke, lineWidth: 0.5))
                             }
                         } else {
-                            VStack(spacing: 4) {
+                            VStack(spacing: Theme.Space.xs) {
                                 Image(systemName: fileSystemImage(for: att.fileName))
                                     .font(.system(size: 16))
                                     .foregroundStyle(Theme.amber)
@@ -1498,9 +1498,9 @@ struct ChatView: View {
                     }
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 10)
-            .padding(.bottom, 4)
+            .padding(.horizontal, Theme.Space.l)
+            .padding(.top, Theme.Space.snug)
+            .padding(.bottom, Theme.Space.xs)
             .hideScrollIndicators()
         }
     }
@@ -2078,7 +2078,7 @@ private struct SlashSuggestionRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 Text("/\(spec.token)")
                     .font(Theme.code(12, weight: .medium))
                     .foregroundStyle(Theme.amber)
@@ -2093,8 +2093,8 @@ private struct SlashSuggestionRow: View {
                     .lineLimit(1)
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.vertical, Theme.Space.tight)
             .contentShape(Rectangle())
             .background(hovering || isHighlighted ? Theme.fillHi : Color.clear)
         }
@@ -2129,8 +2129,8 @@ private struct ToolApprovalCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
+            HStack(spacing: Theme.Space.s) {
                 Image(systemName: icon)
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.amber)
@@ -2148,7 +2148,7 @@ private struct ToolApprovalCard: View {
                     .foregroundStyle(Theme.textMid)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(8)
+                    .padding(Theme.Space.s)
                     .hideScrollIndicators()
             }
             .frame(maxHeight: 160)
@@ -2157,7 +2157,7 @@ private struct ToolApprovalCard: View {
 
             // macOS dialog order: the alternate choice on the leading edge, Cancel
             // directly left of the default button on the trailing edge.
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 // Hidden where ChatSession wouldn't honor it, rather than silently
                 // downgrading the click to a one-off approval.
                 if pending.preview.allowsSessionGrant {
@@ -2174,7 +2174,7 @@ private struct ToolApprovalCard: View {
                     .buttonStyle(ApprovalButtonStyle(kind: .primary))
             }
         }
-        .padding(11)
+        .padding(Theme.Space.m)
         .background(Theme.amberFillLo, in: RoundedRectangle(cornerRadius: Theme.Radius.card))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(Theme.amberBorder))
     }
@@ -2227,7 +2227,7 @@ private struct ApprovalButtonLabel: View {
             .font(kind == .primary ? Theme.metric(12).weight(.semibold) : Theme.metric(12))
             .foregroundStyle(foreground)
             .padding(.horizontal, kind == .primary ? 14 : 12)
-            .padding(.vertical, 5)
+            .padding(.vertical, Theme.Space.xs)
             .background(fill, in: shape)
             .overlay(shape.stroke(border))
             .brightness(hovering && !configuration.isPressed ? 0.06 : 0)
@@ -2271,9 +2271,9 @@ private struct TranscriptStack<Content: View>: View {
 
     var body: some View {
         if #available(macOS 15, *) {
-            VStack(alignment: .leading, spacing: 10) { content }
+            VStack(alignment: .leading, spacing: Theme.Space.snug) { content }
         } else {
-            LazyVStack(alignment: .leading, spacing: 10) { content }
+            LazyVStack(alignment: .leading, spacing: Theme.Space.snug) { content }
         }
     }
 }

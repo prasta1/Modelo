@@ -9,12 +9,12 @@ struct LoadedTilesView: View {
 
     var body: some View {
         if !vm.loadedModels.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Theme.Space.m) {
                 Eyebrow("Loaded", color: Theme.textFaint, size: 9)
                     .padding(.horizontal, Theme.gutter)
 
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 9) {
+                    HStack(spacing: Theme.Space.s) {
                         ForEach(vm.loadedModels) { item in
                             LoadedTile(item: item,
                                        isSelected: vm.selectedID == item.id,
@@ -28,8 +28,8 @@ struct LoadedTilesView: View {
                     .padding(.horizontal, Theme.gutter)
                 }
             }
-            .padding(.top, 24)
-            .padding(.bottom, 10)
+            .padding(.top, Theme.Space.xl)
+            .padding(.bottom, Theme.Space.snug)
         }
     }
 }
@@ -49,9 +49,9 @@ private struct LoadedTile: View {
     private var name: String { item.model.shortName }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 6) {
+        HStack(alignment: .top, spacing: Theme.Space.s) {
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
+                HStack(spacing: Theme.Space.tight) {
                     Circle()
                         .fill(Theme.green)
                         .frame(width: 5, height: 5)
@@ -71,7 +71,7 @@ private struct LoadedTile: View {
                     .font(Theme.metric(10))
                     .foregroundStyle(Theme.textFaint)
                     .lineLimit(1)
-                    .padding(.leading, 11)
+                    .padding(.leading, Theme.Space.m)
             }
             Spacer(minLength: 0)
             if let onEject, hovering || ejecting {
@@ -96,8 +96,8 @@ private struct LoadedTile: View {
                 .accessibilityLabel("Unload \(name)")
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 11)
+        .padding(.horizontal, Theme.Space.m)
+        .padding(.vertical, Theme.Space.m)
         .frame(width: 200, height: 60)
         .background(
             isSelected ? Theme.amberFill : Theme.fill,

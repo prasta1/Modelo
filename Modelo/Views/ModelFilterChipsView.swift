@@ -23,7 +23,7 @@ struct ModelFilterChipsView: View {
     ]
 
     var body: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: Theme.Space.xs) {
             ForEach(chips) { chip in
                 chipButton(chip)
             }
@@ -34,7 +34,7 @@ struct ModelFilterChipsView: View {
                 .foregroundStyle(Theme.textFaint)
         }
         .padding(.horizontal, Theme.gutter)
-        .padding(.bottom, 10)
+        .padding(.bottom, Theme.Space.snug)
     }
 
     @ViewBuilder
@@ -51,7 +51,7 @@ struct ModelFilterChipsView: View {
                 vm.activeFilters.insert(chip.id)
             }
         } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Theme.Space.xs) {
                 // Icon keeps its tint even when inactive — that's what makes the
                 // row readable as a legend for the table's colored glyphs.
                 if let symbol = chip.symbol {
@@ -64,7 +64,7 @@ struct ModelFilterChipsView: View {
                     .tracking(0.8)
                     .foregroundStyle(active ? chip.tint : Theme.textFaint)
             }
-                .padding(.horizontal, 9)
+                .padding(.horizontal, Theme.Space.s)
                 .padding(.vertical, 3)
                 .background(
                     active ? chip.tint.opacity(0.09) : Color.clear,

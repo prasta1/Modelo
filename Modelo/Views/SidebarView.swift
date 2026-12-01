@@ -48,9 +48,9 @@ struct SidebarView: View {
                 header
 
                 newChatButton
-                    .padding(.bottom, 8)
+                    .padding(.bottom, Theme.Space.s)
 
-                VStack(spacing: 2) {
+                VStack(spacing: Theme.Space.hair) {
                     navRow("Models",   icon: "square.grid.2x2",           to: .launcher)
                     if showPersonasInSidebar {
                         navRow("Personas", icon: "person.2",              to: .personas)
@@ -63,7 +63,7 @@ struct SidebarView: View {
                 projectsSection
                 conversationsSection
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Theme.Space.l)
             .padding(.vertical, 22)
             .hideScrollIndicators()
         }
@@ -99,7 +99,7 @@ struct SidebarView: View {
 
     private var header: some View {
         Button { route = .launcher } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: Theme.Space.snug) {
                 ModeloMark(size: 19).frame(width: 22, height: 22)
                 Text("MODELO")
                     .font(.system(size: 14, weight: .semibold))
@@ -110,15 +110,15 @@ struct SidebarView: View {
         }
         .buttonStyle(.plain)
         .help("Go to launcher")
-        .padding(.horizontal, 6)
-        .padding(.bottom, 24)
+        .padding(.horizontal, Theme.Space.tight)
+        .padding(.bottom, Theme.Space.xl)
     }
 
     // MARK: - New chat
 
     private var newChatButton: some View {
         Button(action: onNewChat) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 Image(systemName: "square.and.pencil")
                     .font(.system(size: 12, weight: .medium))
                 Text("New Chat")
@@ -126,8 +126,8 @@ struct SidebarView: View {
                 Spacer(minLength: 0)
             }
             .foregroundStyle(Theme.amber)
-            .padding(.horizontal, 11)
-            .padding(.vertical, 9)
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.vertical, Theme.Space.s)
             .frame(maxWidth: .infinity)
             .background(Theme.amber.opacity(0.1),
                         in: RoundedRectangle(cornerRadius: Theme.Radius.control))
@@ -142,15 +142,15 @@ struct SidebarView: View {
 
     private func navRow(_ title: String, icon: String, to dest: SidebarRoute) -> some View {
         let active = route == dest
-        return HStack(spacing: 11) {
+        return HStack(spacing: Theme.Space.m) {
             Image(systemName: icon)
                 .font(.system(size: 13 * textScale))
                 .frame(width: 15, height: 15)
             Text(title).font(.system(size: 13 * textScale, weight: .medium))
         }
         .foregroundStyle(active ? Theme.textHi : Theme.textMute)
-        .padding(.horizontal, 11)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Theme.Space.m)
+        .padding(.vertical, Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(active ? Theme.fillHi : .clear,
                     in: RoundedRectangle(cornerRadius: Theme.Radius.control))
@@ -169,7 +169,7 @@ struct SidebarView: View {
                 Button {
                     withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection("§projects") }
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: Theme.Space.tight) {
                         Image(systemName: expanded ? "chevron.down" : "chevron.right")
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(Theme.textMute)
@@ -189,9 +189,9 @@ struct SidebarView: View {
                 .buttonStyle(.plain)
                 .help("Add project directory")
             }
-            .padding(.horizontal, 8)
-            .padding(.top, 24)
-            .padding(.bottom, 10)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.top, Theme.Space.xl)
+            .padding(.bottom, Theme.Space.snug)
 
             if expanded {
                 if projectStore.projects.isEmpty {
@@ -215,7 +215,7 @@ struct SidebarView: View {
 
     private func projectRow(_ project: Project) -> some View {
         let active = route == .project(project.id)
-        return HStack(spacing: 10) {
+        return HStack(spacing: Theme.Space.snug) {
             Image(systemName: "folder")
                 .font(.system(size: 11))
                 .frame(width: 14)
@@ -226,8 +226,8 @@ struct SidebarView: View {
                 .lineLimit(1)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 7)
+        .padding(.horizontal, Theme.Space.s)
+        .padding(.vertical, Theme.Space.s)
         .background(active ? Theme.fill : .clear,
                     in: RoundedRectangle(cornerRadius: 7))
         .contentShape(Rectangle())
@@ -244,7 +244,7 @@ struct SidebarView: View {
                 Button {
                     withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection("§conversations") }
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: Theme.Space.tight) {
                         Image(systemName: expanded ? "chevron.down" : "chevron.right")
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(Theme.textMute)
@@ -268,9 +268,9 @@ struct SidebarView: View {
                 .buttonStyle(.plain)
                 .help("New folder")
             }
-            .padding(.horizontal, 8)
-            .padding(.top, 24)
-            .padding(.bottom, 10)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.top, Theme.Space.xl)
+            .padding(.bottom, Theme.Space.snug)
 
             if expanded {
                 searchField
@@ -328,7 +328,7 @@ struct SidebarView: View {
         Button {
             withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection(id) }
         } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: Theme.Space.tight) {
                 Image(systemName: sectionExpanded(id) ? "chevron.down" : "chevron.right")
                     .font(.system(size: 8, weight: .bold))
                     .foregroundStyle(Theme.textMute)
@@ -348,9 +348,9 @@ struct SidebarView: View {
         }
         .buttonStyle(.plain)
         .help(sectionExpanded(id) ? "Collapse section" : "Expand section")
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Theme.Space.s)
         .padding(.top, 14)
-        .padding(.bottom, 6)
+        .padding(.bottom, Theme.Space.tight)
     }
 
     /// Shared row rendering used by the pinned, folder, and date sections.
@@ -393,7 +393,7 @@ struct SidebarView: View {
         }
 
         var body: some View {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Space.snug) {
                 // Fixed-width container keeps the title position stable in all states.
                 ZStack { StatusLight(status: status) }
                     .frame(width: 9, height: 9)
@@ -413,8 +413,8 @@ struct SidebarView: View {
                     .font(.mono(9.5))
                     .foregroundStyle(Theme.textFaint)
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 7)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.vertical, Theme.Space.s)
             // The chat you're in: a clearly lighter solid fill (the theme's title colour,
             // so it reads in light and dark themes) with a bold title.
             .background(active ? Theme.textHi.opacity(0.12) : .clear,
@@ -470,7 +470,7 @@ struct SidebarView: View {
     }
 
     private var searchField: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Theme.Space.s) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 12))
                 .foregroundStyle(Theme.textDim)
@@ -488,8 +488,8 @@ struct SidebarView: View {
                 .help("Clear search")
             }
         }
-        .padding(.horizontal, 11)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Theme.Space.m)
+        .padding(.vertical, Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control)
@@ -500,8 +500,8 @@ struct SidebarView: View {
         Text(text)
             .font(.mono(11))
             .foregroundStyle(Theme.textFaint)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.vertical, Theme.Space.tight)
     }
 
     // MARK: - Row + folder context menus

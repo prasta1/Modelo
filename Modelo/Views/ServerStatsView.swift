@@ -22,9 +22,9 @@ struct ServerStatsView: View {
             Theme.windowBG.ignoresSafeArea()
             VStack(alignment: .leading, spacing: 0) {
                 pillStrip
-                    .padding(.horizontal, 24)
-                    .padding(.top, 10)
-                    .padding(.bottom, 10)
+                    .padding(.horizontal, Theme.Space.xl)
+                    .padding(.top, Theme.Space.snug)
+                    .padding(.bottom, Theme.Space.snug)
 
                 Divider().overlay(Theme.line)
 
@@ -47,7 +47,7 @@ struct ServerStatsView: View {
 
     private var pillStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: Theme.Space.s) {
                 ForEach(activeServers) { server in
                     ServerPill(
                         server: server,
@@ -66,7 +66,7 @@ struct ServerStatsView: View {
     }
 
     private var noServersState: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Theme.Space.m) {
             Image(systemName: "server.rack")
                 .font(.system(size: 28, weight: .light))
                 .foregroundStyle(Theme.textFaint)
@@ -90,7 +90,7 @@ private struct ServerPill: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 5) {
+            HStack(spacing: Theme.Space.xs) {
                 StatusLED(status: status, size: 5)
                 Text(server.label)
                     .font(Theme.label(9))
@@ -98,8 +98,8 @@ private struct ServerPill: View {
                     .textCase(.uppercase)
                     .foregroundStyle(isActive ? Theme.amber : Theme.textDim)
             }
-            .padding(.horizontal, 9)
-            .padding(.vertical, 5)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.vertical, Theme.Space.xs)
             .background(
                 isActive ? Theme.amberFill : (hovering ? Theme.fillHi : Color.clear),
                 in: Capsule()
@@ -167,7 +167,7 @@ private struct ServerStatsDashboardPanel: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: Theme.Space.xl) {
                 header
                 metricTiles
                 if rollup.requestCount > 0 {
@@ -178,7 +178,7 @@ private struct ServerStatsDashboardPanel: View {
                 modelsSection
             }
             .padding(.horizontal, 28)
-            .padding(.vertical, 24)
+            .padding(.vertical, Theme.Space.xl)
             .hideScrollIndicators()
         }
         .scrollIndicators(.hidden)
@@ -187,7 +187,7 @@ private struct ServerStatsDashboardPanel: View {
     // MARK: Header
 
     private var header: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Theme.Space.snug) {
             StatusLED(status: status, size: 8)
             VStack(alignment: .leading, spacing: 3) {
                 Text(server.label)
@@ -247,7 +247,7 @@ private struct ServerStatsDashboardPanel: View {
             }
         }
         .padding(.horizontal, 20)
-        .padding(.vertical, 16)
+        .padding(.vertical, Theme.Space.l)
         .background(Theme.fgTint.opacity(0.018), in: RoundedRectangle(cornerRadius: Theme.Radius.card))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(Theme.line))
     }
@@ -256,7 +256,7 @@ private struct ServerStatsDashboardPanel: View {
 
     private var inferenceStats: some View {
         VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: Theme.Space.snug) {
                 MetricStat(
                     label: "Decode Speed · tok/s",
                     last: rollup.lastTokPerSec.map { String(format: "%.0f", $0) },
@@ -271,7 +271,7 @@ private struct ServerStatsDashboardPanel: View {
 
             Divider().overlay(Theme.line)
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: Theme.Space.snug) {
                 MetricStat(
                     label: "Time to First Token · s",
                     last: rollup.lastTTFTms.map { String(format: "%.2f", Double($0) / 1000) },
@@ -286,7 +286,7 @@ private struct ServerStatsDashboardPanel: View {
 
             Divider().overlay(Theme.line)
 
-            HStack(spacing: 24) {
+            HStack(spacing: Theme.Space.xl) {
                 miniStat("Requests",   value: "\(rollup.requestCount)")
                 if let p = rollup.lastPromptTokens    { miniStat("Prefill",    value: "\(p) t") }
                 if let c = rollup.lastCompletionTokens { miniStat("Completion", value: "\(c) t") }
@@ -298,14 +298,14 @@ private struct ServerStatsDashboardPanel: View {
         Text("No requests this session")
             .font(.mono(11))
             .foregroundStyle(Theme.textFaint)
-            .padding(.vertical, 4)
+            .padding(.vertical, Theme.Space.xs)
     }
 
     // MARK: Loaded models
 
     @ViewBuilder
     private var modelsSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Theme.Space.snug) {
             Eyebrow("Loaded Models")
             if let models = snapshot?.models, !models.isEmpty {
                 ForEach(models, id: \.id) { model in
@@ -327,7 +327,7 @@ private struct ServerStatsDashboardPanel: View {
     }
 
     private func miniStat(_ heading: String, value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Space.hair) {
             Text(heading.uppercased())
                 .font(Theme.label(8))
                 .tracking(0.8)
@@ -347,7 +347,7 @@ private struct StatTile: View {
     let value: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Text(label)
                 .font(.mono(9)).tracking(0.8)
                 .foregroundStyle(Theme.textFaint)

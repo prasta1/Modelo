@@ -66,8 +66,8 @@ extension MarkdownUI.Theme {
                     // Let a cell grow vertically to fit wrapped text rather than
                     // forcing every row to one line.
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.vertical, 7)
-                    .padding(.horizontal, 11)
+                    .padding(.vertical, Theme.Space.s)
+                    .padding(.horizontal, Theme.Space.m)
             }
     }
 }
@@ -85,7 +85,7 @@ private struct ModeloCodeBlock: View {
             Divider().overlay(Theme.line)
             ScrollView(.horizontal, showsIndicators: false) {
                 configuration.label
-                    .padding(12)
+                    .padding(Theme.Space.m)
                     .textSelection(.enabled)
                     .hideScrollIndicators()
             }
@@ -96,7 +96,7 @@ private struct ModeloCodeBlock: View {
     }
 
     private var header: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Theme.Space.s) {
             if let lang = configuration.language, !lang.isEmpty {
                 Text(lang.lowercased())
                     .font(Theme.code(10))
@@ -113,8 +113,8 @@ private struct ModeloCodeBlock: View {
             .buttonStyle(.plain)
             .help("Copy code")
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 7)
+        .padding(.horizontal, Theme.Space.m)
+        .padding(.vertical, Theme.Space.s)
         .background(Theme.fillHi)
     }
 
@@ -166,7 +166,7 @@ private struct ModeloTable: View {
     @ViewBuilder
     private var toolbar: some View {
         if hovering {
-            HStack(spacing: 4) {
+            HStack(spacing: Theme.Space.xs) {
                 Button("Expand table", systemImage: "arrow.up.left.and.arrow.down.right") {
                     openWindow(id: ModeloApp.tableWindowID, value: TablePayload(markdown: source))
                 }
@@ -180,10 +180,10 @@ private struct ModeloTable: View {
             .font(Theme.code(10))
             .foregroundStyle(Theme.textDim)
             .buttonStyle(.plain)
-            .padding(5)
+            .padding(Theme.Space.xs)
             .background(Theme.fillHi, in: RoundedRectangle(cornerRadius: 5))
             .overlay(RoundedRectangle(cornerRadius: 5).stroke(Theme.line))
-            .padding(6)
+            .padding(Theme.Space.tight)
             .transition(.opacity)
         }
     }

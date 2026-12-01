@@ -72,7 +72,7 @@ struct ConsolePanel: View {
     private var displayModel: LMStudioModel? { activeModel ?? snapshot?.models.first }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Theme.Space.m) {
             Eyebrow(server.label, color: Theme.Palette.inkDim, size: 11)
 
             // Active model
@@ -112,7 +112,7 @@ struct ConsolePanel: View {
                 Text("No requests this session")
                     .font(Theme.metric(11))
                     .foregroundStyle(Theme.Palette.inkFaint)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, Theme.Space.xs)
                 Spacer()
             } else {
                 // Tok/s
@@ -151,13 +151,13 @@ struct ConsolePanel: View {
                 }
             }
         }
-        .padding(12)
+        .padding(Theme.Space.m)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Theme.Palette.panel)
     }
 
     private func miniStat(_ heading: String, value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Space.hair) {
             Text(heading.uppercased())
                 .font(Theme.label(8))
                 .tracking(0.8)

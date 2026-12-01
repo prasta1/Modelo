@@ -9,7 +9,7 @@ struct MetricStat: View {
     let peak: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
             if !label.isEmpty {
                 Eyebrow(label)
             }
@@ -22,7 +22,7 @@ struct MetricStat: View {
     }
 
     private func column(_ heading: String, value: String?) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Space.hair) {
             Text(heading)
                 .font(.mono(9))
                 .tracking(0.8)
