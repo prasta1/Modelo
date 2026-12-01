@@ -212,6 +212,18 @@ struct ChatView: View {
         ArtifactPanelSizing.clamp(artifactPanelWidth, detailWidth: Double(detailWidth))
     }
 
+    /// True when the detail pane can't hold the chat at its minimum width plus the panel.
+    private var artifactOverlaysChat: Bool {
+        detailWidth < ArtifactPanelSizing.minChatWidth + ArtifactPanelSizing.minWidth
+    }
+
+    private func artifactPanel(_ group: ArtifactGroup) -> some View {
+        ArtifactPanel(groups: artifactGroups,
+                      selectedID: group.id,
+                      onSelect: { openArtifactID = $0 },
+                      onClose: { openArtifactID = nil })
+    }
+
     var body: some View {
         HStack(spacing: 0) {
             VStack(spacing: 0) {
@@ -221,13 +233,22 @@ struct ChatView: View {
             }
             .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity)
 
-            if let group = openArtifactGroup {
+            if let group = openArtifactGroup, !artifactOverlaysChat {
                 artifactResizeHandle
-                ArtifactPanel(groups: artifactGroups,
-                              selectedID: group.id,
-                              onSelect: { openArtifactID = $0 },
-                              onClose: { openArtifactID = nil })
+                artifactPanel(group)
                     .frame(width: clampedArtifactWidth)
+                    .transition(reduceMotion ? .opacity : .move(edge: .trailing).combined(with: .opacity))
+            }
+        }
+        // Too narrow to fit chat + panel side by side: float the panel over the chat's
+        // trailing edge so the chat column (and its header) keeps its full width.
+        .overlay(alignment: .trailing) {
+            if let group = openArtifactGroup, artifactOverlaysChat {
+                artifactPanel(group)
+                    .frame(width: min(max(artifactPanelWidth, ArtifactPanelSizing.minWidth), detailWidth - 40))
+                    .background(Theme.windowBG)
+                    .overlay(alignment: .leading) { Rectangle().fill(Theme.line).frame(width: 1) }
+                    .shadow(color: .black.opacity(0.25), radius: 12, x: -4)
                     .transition(reduceMotion ? .opacity : .move(edge: .trailing).combined(with: .opacity))
             }
         }

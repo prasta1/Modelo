@@ -129,6 +129,9 @@ struct ModeloApp: App {
     var body: some Scene {
         WindowGroup(id: Self.mainWindowID) {
             ContentView()
+                // 200 (sidebar min) + 560 (ArtifactPanelSizing.minChatWidth) + margin; below
+                // this the chat header wraps and stretches tall.
+                .frame(minWidth: 820, minHeight: 500)
                 .environment(registry)
                 .environment(serverMonitor)
                 .environment(gpuMonitor)
