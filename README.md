@@ -36,10 +36,7 @@ Choose **Modelo → Check for Updates…**, or allow background checks when Mode
 - **In-app updates** via Sparkle — see [Updates](#updates)
 - **Menu bar mini chat**, finished-reply notifications, and nine themes (Dark, Light, Lager, Negra, One Dark Pro, Catppuccin ×4)
 
-<!-- SCREENSHOT PLACEHOLDER: model picker — endpoint sidebar with several local + cloud endpoints.
-     Save as docs/screenshots/picker.png, then uncomment:
-<img src="docs/screenshots/picker.png" alt="Model picker grouping local and cloud endpoints">
--->
+<img src="docs/screenshots/picker.jpg" alt="The Models catalog: every model grouped by endpoint, with capability filters, load state, and a per-model inspector">
 
 **Shortcuts:** <kbd>Esc</kbd> stops a streaming reply · <kbd>⌘L</kbd> focuses the composer · <kbd>⌘\\</kbd> toggles the artifacts panel.
 
