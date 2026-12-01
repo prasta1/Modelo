@@ -29,7 +29,7 @@ struct LoadedTilesView: View {
                 }
             }
             .padding(.top, Theme.Space.xl)
-            .padding(.bottom, 10)
+            .padding(.bottom, Theme.Space.snug)
         }
     }
 }
@@ -51,7 +51,7 @@ private struct LoadedTile: View {
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Space.s) {
             VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 6) {
+                HStack(spacing: Theme.Space.tight) {
                     Circle()
                         .fill(Theme.green)
                         .frame(width: 5, height: 5)

@@ -295,7 +295,7 @@ private struct QuickChatMessageList: View {
                     }
                     Color.clear.frame(height: 1).id("scroll-bottom")
                 }
-                .padding(.vertical, 6)
+                .padding(.vertical, Theme.Space.tight)
             }
             .scrollIndicators(.hidden)
             .onChange(of: streamingText) { proxy.scrollTo("scroll-bottom") }
@@ -310,7 +310,7 @@ private struct QuickChatEmptyState: View {
     let hasModel: Bool
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Theme.Space.snug) {
             Image(systemName: "bubble.left")
                 .font(.system(size: 22, weight: .light))
                 .foregroundStyle(Theme.Palette.inkFaint)
@@ -340,7 +340,7 @@ private struct QuickChatComposer: View {
                 .font(.system(size: 13 * textScale))
                 .foregroundStyle(Theme.Palette.ink)
                 .lineLimit(1...5)
-                .padding(.horizontal, 10)
+                .padding(.horizontal, Theme.Space.snug)
                 .padding(.vertical, Theme.Space.s)
                 .background(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -385,7 +385,7 @@ private struct QuickChatComposer: View {
             .help(isStreaming ? "Stop generating" : "Send message")
         }
         .padding(.horizontal, Theme.Space.m)
-        .padding(.vertical, 10)
+        .padding(.vertical, Theme.Space.snug)
         .background(Theme.Palette.panel)
     }
 }

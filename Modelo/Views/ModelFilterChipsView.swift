@@ -34,7 +34,7 @@ struct ModelFilterChipsView: View {
                 .foregroundStyle(Theme.textFaint)
         }
         .padding(.horizontal, Theme.gutter)
-        .padding(.bottom, 10)
+        .padding(.bottom, Theme.Space.snug)
     }
 
     @ViewBuilder

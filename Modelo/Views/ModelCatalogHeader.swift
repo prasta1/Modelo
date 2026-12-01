@@ -69,7 +69,7 @@ struct ModelCatalogHeader: View {
 
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, Theme.Space.snug)
         .padding(.vertical, 7)
         .background(Theme.sidebarBG, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
         .overlay(

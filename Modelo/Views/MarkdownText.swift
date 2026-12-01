@@ -183,7 +183,7 @@ private struct ModeloTable: View {
             .padding(5)
             .background(Theme.fillHi, in: RoundedRectangle(cornerRadius: 5))
             .overlay(RoundedRectangle(cornerRadius: 5).stroke(Theme.line))
-            .padding(6)
+            .padding(Theme.Space.tight)
             .transition(.opacity)
         }
     }

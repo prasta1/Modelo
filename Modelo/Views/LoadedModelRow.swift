@@ -14,7 +14,7 @@ struct LoadedModelRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: 0) {
             VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 6) {
+                HStack(spacing: Theme.Space.tight) {
                     Text(model.familyName)
                         .font(Theme.mono(13, weight: .semibold))
                         .foregroundStyle(hovering && onChat != nil ? Theme.amber : Theme.Palette.ink)
@@ -72,7 +72,7 @@ struct LoadedModelRow: View {
                 }
             }
         }
-        .padding(10)
+        .padding(Theme.Space.snug)
         .frame(maxWidth: .infinity, alignment: .leading)
         .panel(Theme.Palette.panelHigh, radius: 8)
         .contentShape(Rectangle())
@@ -93,7 +93,7 @@ struct NoModelRow: View {
                 .font(Theme.metric(11))
                 .foregroundStyle(Theme.Palette.inkFaint)
         }
-        .padding(10)
+        .padding(Theme.Space.snug)
         .frame(maxWidth: .infinity, alignment: .leading)
         .panel(Theme.Palette.panelHigh, radius: 8)
     }

@@ -23,8 +23,8 @@ struct ServerStatsView: View {
             VStack(alignment: .leading, spacing: 0) {
                 pillStrip
                     .padding(.horizontal, Theme.Space.xl)
-                    .padding(.top, 10)
-                    .padding(.bottom, 10)
+                    .padding(.top, Theme.Space.snug)
+                    .padding(.bottom, Theme.Space.snug)
 
                 Divider().overlay(Theme.line)
 
@@ -187,7 +187,7 @@ private struct ServerStatsDashboardPanel: View {
     // MARK: Header
 
     private var header: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Theme.Space.snug) {
             StatusLED(status: status, size: 8)
             VStack(alignment: .leading, spacing: 3) {
                 Text(server.label)
@@ -256,7 +256,7 @@ private struct ServerStatsDashboardPanel: View {
 
     private var inferenceStats: some View {
         VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: Theme.Space.snug) {
                 MetricStat(
                     label: "Decode Speed · tok/s",
                     last: rollup.lastTokPerSec.map { String(format: "%.0f", $0) },
@@ -271,7 +271,7 @@ private struct ServerStatsDashboardPanel: View {
 
             Divider().overlay(Theme.line)
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: Theme.Space.snug) {
                 MetricStat(
                     label: "Time to First Token · s",
                     last: rollup.lastTTFTms.map { String(format: "%.2f", Double($0) / 1000) },
@@ -305,7 +305,7 @@ private struct ServerStatsDashboardPanel: View {
 
     @ViewBuilder
     private var modelsSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Theme.Space.snug) {
             Eyebrow("Loaded Models")
             if let models = snapshot?.models, !models.isEmpty {
                 ForEach(models, id: \.id) { model in
@@ -327,7 +327,7 @@ private struct ServerStatsDashboardPanel: View {
     }
 
     private func miniStat(_ heading: String, value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Space.hair) {
             Text(heading.uppercased())
                 .font(Theme.label(8))
                 .tracking(0.8)

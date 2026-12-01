@@ -50,7 +50,7 @@ struct SidebarView: View {
                 newChatButton
                     .padding(.bottom, Theme.Space.s)
 
-                VStack(spacing: 2) {
+                VStack(spacing: Theme.Space.hair) {
                     navRow("Models",   icon: "square.grid.2x2",           to: .launcher)
                     if showPersonasInSidebar {
                         navRow("Personas", icon: "person.2",              to: .personas)
@@ -99,7 +99,7 @@ struct SidebarView: View {
 
     private var header: some View {
         Button { route = .launcher } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: Theme.Space.snug) {
                 ModeloMark(size: 19).frame(width: 22, height: 22)
                 Text("MODELO")
                     .font(.system(size: 14, weight: .semibold))
@@ -110,7 +110,7 @@ struct SidebarView: View {
         }
         .buttonStyle(.plain)
         .help("Go to launcher")
-        .padding(.horizontal, 6)
+        .padding(.horizontal, Theme.Space.tight)
         .padding(.bottom, Theme.Space.xl)
     }
 
@@ -169,7 +169,7 @@ struct SidebarView: View {
                 Button {
                     withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection("§projects") }
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: Theme.Space.tight) {
                         Image(systemName: expanded ? "chevron.down" : "chevron.right")
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(Theme.textMute)
@@ -191,7 +191,7 @@ struct SidebarView: View {
             }
             .padding(.horizontal, Theme.Space.s)
             .padding(.top, Theme.Space.xl)
-            .padding(.bottom, 10)
+            .padding(.bottom, Theme.Space.snug)
 
             if expanded {
                 if projectStore.projects.isEmpty {
@@ -215,7 +215,7 @@ struct SidebarView: View {
 
     private func projectRow(_ project: Project) -> some View {
         let active = route == .project(project.id)
-        return HStack(spacing: 10) {
+        return HStack(spacing: Theme.Space.snug) {
             Image(systemName: "folder")
                 .font(.system(size: 11))
                 .frame(width: 14)
@@ -244,7 +244,7 @@ struct SidebarView: View {
                 Button {
                     withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection("§conversations") }
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: Theme.Space.tight) {
                         Image(systemName: expanded ? "chevron.down" : "chevron.right")
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(Theme.textMute)
@@ -270,7 +270,7 @@ struct SidebarView: View {
             }
             .padding(.horizontal, Theme.Space.s)
             .padding(.top, Theme.Space.xl)
-            .padding(.bottom, 10)
+            .padding(.bottom, Theme.Space.snug)
 
             if expanded {
                 searchField
@@ -328,7 +328,7 @@ struct SidebarView: View {
         Button {
             withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection(id) }
         } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: Theme.Space.tight) {
                 Image(systemName: sectionExpanded(id) ? "chevron.down" : "chevron.right")
                     .font(.system(size: 8, weight: .bold))
                     .foregroundStyle(Theme.textMute)
@@ -350,7 +350,7 @@ struct SidebarView: View {
         .help(sectionExpanded(id) ? "Collapse section" : "Expand section")
         .padding(.horizontal, Theme.Space.s)
         .padding(.top, 14)
-        .padding(.bottom, 6)
+        .padding(.bottom, Theme.Space.tight)
     }
 
     /// Shared row rendering used by the pinned, folder, and date sections.
@@ -393,7 +393,7 @@ struct SidebarView: View {
         }
 
         var body: some View {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
+            HStack(alignment: .firstTextBaseline, spacing: Theme.Space.snug) {
                 // Fixed-width container keeps the title position stable in all states.
                 ZStack { StatusLight(status: status) }
                     .frame(width: 9, height: 9)
@@ -501,7 +501,7 @@ struct SidebarView: View {
             .font(.mono(11))
             .foregroundStyle(Theme.textFaint)
             .padding(.horizontal, Theme.Space.s)
-            .padding(.vertical, 6)
+            .padding(.vertical, Theme.Space.tight)
     }
 
     // MARK: - Row + folder context menus

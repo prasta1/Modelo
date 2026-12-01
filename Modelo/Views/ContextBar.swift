@@ -20,7 +20,7 @@ struct ContextBar: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Theme.Space.tight) {
             HStack(spacing: Theme.Space.s) {
                 Eyebrow("context", color: Theme.textDim)
                 Spacer()

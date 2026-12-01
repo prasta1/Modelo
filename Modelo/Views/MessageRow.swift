@@ -120,7 +120,7 @@ struct MessageRow: View {
             .padding(.bottom, 11)
 
             if !imageAtts.isEmpty {
-                attachmentThumbs(imageAtts).padding(.bottom, 10)
+                attachmentThumbs(imageAtts).padding(.bottom, Theme.Space.snug)
             }
 
             // Empty assistant content (pre-first-token) shows the blinking caret.
@@ -135,7 +135,7 @@ struct MessageRow: View {
             }
 
             if !calls.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: Theme.Space.tight) {
                     ForEach(Array(calls.enumerated()), id: \.offset) { _, call in
                         ToolCard(title: "🔧 \(call.name)(…)", detail: call.arguments, language: "json")
                     }
@@ -156,7 +156,7 @@ struct MessageRow: View {
         let segments: [StreamingSegment] = onOpenArtifact == nil
             ? [.text(message.content)]
             : ArtifactParser.streamingSegments(from: message.content)
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Theme.Space.snug) {
             ForEach(Array(segments.enumerated()), id: \.offset) { _, segment in
                 switch segment {
                 case .text(let text):
@@ -189,7 +189,7 @@ struct MessageRow: View {
             MarkdownText(content: message.content, fontSize: messageFontSize)
                 .fixedSize(horizontal: false, vertical: true)
         } else {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: Theme.Space.snug) {
                 ForEach(Array(segments.enumerated()), id: \.offset) { _, seg in
                     switch seg {
                     case .text(let t):
@@ -321,7 +321,7 @@ struct MessageRow: View {
             branchNav
             if !message.content.isEmpty { actionCluster }
         }
-        .padding(.horizontal, 2)
+        .padding(.horizontal, Theme.Space.hair)
     }
 
     /// "142 tok/s · 88 e2e · 13:05" — shown on hover only.
@@ -508,7 +508,7 @@ private struct ArtifactDraftBox: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .padding(10)
+        .padding(Theme.Space.snug)
         .background(Theme.fill.opacity(0.5), in: RoundedRectangle(cornerRadius: Theme.Radius.card))
         .overlay(
             RoundedRectangle(cornerRadius: Theme.Radius.card)

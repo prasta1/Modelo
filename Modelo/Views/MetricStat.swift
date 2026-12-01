@@ -22,7 +22,7 @@ struct MetricStat: View {
     }
 
     private func column(_ heading: String, value: String?) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Theme.Space.hair) {
             Text(heading)
                 .font(.mono(9))
                 .tracking(0.8)

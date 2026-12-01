@@ -43,7 +43,7 @@ struct PersonasManagerView: View {
                 .scrollIndicators(.hidden)
                 .frame(maxHeight: .infinity)
                 addPersonaButton
-                    .padding(.top, 10)
+                    .padding(.top, Theme.Space.snug)
             }
             .padding(Theme.Space.l)
             .frame(width: 240)
@@ -114,12 +114,12 @@ private struct PersonaListRow: View {
     let onDelete: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Theme.Space.snug) {
             Image(systemName: validIcon)
                 .font(.system(size: 14))
                 .foregroundStyle(isSelected ? Theme.amber : Theme.textMute)
                 .frame(width: 18)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Space.hair) {
                 Text(persona.name.isEmpty ? "Unnamed" : persona.name)
                     .font(Theme.mono(12, weight: .semibold))
                     .foregroundStyle(Theme.textHi)
@@ -141,7 +141,7 @@ private struct PersonaListRow: View {
             .help("Delete persona")
             .opacity(isSelected ? 1 : 0)
         }
-        .padding(.horizontal, 10)
+        .padding(.horizontal, Theme.Space.snug)
         .padding(.vertical, Theme.Space.s)
         .background(
             isSelected ? Theme.amber.opacity(0.12) : Color.clear,
@@ -203,7 +203,7 @@ private struct IconPickerGrid: View {
                 .help(sym)
             }
         }
-        .padding(10)
+        .padding(Theme.Space.snug)
         .frame(width: 344)
     }
 }
@@ -257,7 +257,7 @@ private struct PersonaEditPane: View {
                     .fieldChrome(focused: focus == .tagline)
             }
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: Theme.Space.tight) {
                 Eyebrow("System Prompt", size: 9)
                 TextEditor(text: $persona.systemPrompt)
                     .font(Theme.metric(12))

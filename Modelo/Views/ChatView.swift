@@ -354,7 +354,7 @@ struct ChatView: View {
     private func statusPill(for server: Server) -> some View {
         let status = registry.status(for: server)
         let live = status == .online
-        return HStack(spacing: 6) {
+        return HStack(spacing: Theme.Space.tight) {
             StatusLED(status: status, size: 6)
             Text(status.displayLabel)
                 .font(.mono(9)).tracking(1)
@@ -499,7 +499,7 @@ struct ChatView: View {
     /// Offered only while no workspace is set; once set, the header chip shows it.
     private var workspaceSection: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Space.hair) {
                 Text("Workspace").font(Theme.metric(12)).foregroundStyle(Theme.textMid)
                 Text("A local folder the model can read and write on this Mac.")
                     .font(Theme.metric(10)).foregroundStyle(Theme.textDim)
@@ -613,7 +613,7 @@ struct ChatView: View {
 
             Divider().overlay(Theme.line)
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Theme.Space.hair) {
                     Text("Auto-compact long chats").font(Theme.metric(12)).foregroundStyle(Theme.textMid)
                     Text("Summarize older turns near the context limit (§1.5).")
                         .font(Theme.metric(10)).foregroundStyle(Theme.textDim)
@@ -646,7 +646,7 @@ struct ChatView: View {
                                    set: { conversation.maxToolRoundsOverride = $0 == maxToolRounds ? nil : $0 }),
                     in: 1...20) {
                 HStack(spacing: Theme.Space.s) {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: Theme.Space.hair) {
                         Text("Max tool calls per turn").font(Theme.metric(12)).foregroundStyle(Theme.textMid)
                         Text("Overrides the Settings default for this chat only.")
                             .font(Theme.metric(10)).foregroundStyle(Theme.textDim)
@@ -858,7 +858,7 @@ struct ChatView: View {
             if let picked = pickedModel {
                 // What this chat will talk to, at a glance: model, server, live state, window.
                 let status = registry.status(for: picked.server)
-                VStack(spacing: 6) {
+                VStack(spacing: Theme.Space.tight) {
                     HStack(spacing: Theme.Space.s) {
                         StatusLED(status: status, size: 6)
                         Text(picked.model.familyName)
@@ -874,7 +874,7 @@ struct ChatView: View {
                 .accessibilityElement(children: .combine)
 
                 // Starters fill the composer; they never send on their own.
-                VStack(spacing: 6) {
+                VStack(spacing: Theme.Space.tight) {
                     starterRow("terminal", "Type / for commands", "/help, /model, /compact, /export…") {
                         draft = "/"
                     }
@@ -924,7 +924,7 @@ struct ChatView: View {
             action()
             composerFocused = true
         } label: {
-            HStack(spacing: 10) {
+            HStack(spacing: Theme.Space.snug) {
                 Image(systemName: icon)
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.amber)
@@ -1070,7 +1070,7 @@ struct ChatView: View {
                     ToolApprovalCard(pending: pending,
                                      onDecision: { session?.respondToApproval($0) })
                         .padding(.horizontal, Theme.Space.l)
-                        .padding(.top, 10)
+                        .padding(.top, Theme.Space.snug)
                         .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                 }
             }
@@ -1091,7 +1091,7 @@ struct ChatView: View {
             if contextWindow > 0 {
                 ContextBar(used: estimatedContextUsed, window: contextWindow)
                     .padding(.horizontal, Theme.Space.l)
-                    .padding(.top, 10)
+                    .padding(.top, Theme.Space.snug)
             }
 
             composer
@@ -1117,7 +1117,7 @@ struct ChatView: View {
                         .foregroundStyle(Theme.textDim)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, Theme.Space.m)
-                        .padding(.vertical, 6)
+                        .padding(.vertical, Theme.Space.tight)
                 }
                 // Up to ~8 rows tall; with dozens of skills the list scrolls and the
                 // keyboard highlight is kept in view.
@@ -1131,7 +1131,7 @@ struct ChatView: View {
                                         .foregroundStyle(Theme.textFaint)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         .padding(.horizontal, Theme.Space.m)
-                                        .padding(.top, 6)
+                                        .padding(.top, Theme.Space.tight)
                                 }
                                 SlashSuggestionRow(spec: spec,
                                                    isHighlighted: index == clampedSlashSelection) {
@@ -1229,12 +1229,12 @@ struct ChatView: View {
     /// Pending-queue strip: one removable chip per message waiting to send (§3.3).
     private var queueStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
+            HStack(spacing: Theme.Space.tight) {
                 Image(systemName: "clock")
                     .font(.system(size: 10))
                     .foregroundStyle(Theme.textDim)
                 ForEach(Array(pendingQueue.enumerated()), id: \.offset) { index, text in
-                    HStack(spacing: 6) {
+                    HStack(spacing: Theme.Space.tight) {
                         Text(text)
                             .font(Theme.metric(11))
                             .foregroundStyle(Theme.textMid)
@@ -1356,7 +1356,7 @@ struct ChatView: View {
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, Theme.Space.l)
-            .padding(.top, 10)
+            .padding(.top, Theme.Space.snug)
         }
     }
 
@@ -1374,7 +1374,7 @@ struct ChatView: View {
             if !pendingAttachments.isEmpty {
                 attachmentStrip
             }
-            HStack(alignment: .bottom, spacing: 10) {
+            HStack(alignment: .bottom, spacing: Theme.Space.snug) {
                 attachFileButton
                 if pickedModel?.model.supportsVision == true {
                     attachButton
@@ -1499,7 +1499,7 @@ struct ChatView: View {
                 }
             }
             .padding(.horizontal, Theme.Space.l)
-            .padding(.top, 10)
+            .padding(.top, Theme.Space.snug)
             .padding(.bottom, Theme.Space.xs)
             .hideScrollIndicators()
         }
@@ -2094,7 +2094,7 @@ private struct SlashSuggestionRow: View {
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, Theme.Space.m)
-            .padding(.vertical, 6)
+            .padding(.vertical, Theme.Space.tight)
             .contentShape(Rectangle())
             .background(hovering || isHighlighted ? Theme.fillHi : Color.clear)
         }
@@ -2271,9 +2271,9 @@ private struct TranscriptStack<Content: View>: View {
 
     var body: some View {
         if #available(macOS 15, *) {
-            VStack(alignment: .leading, spacing: 10) { content }
+            VStack(alignment: .leading, spacing: Theme.Space.snug) { content }
         } else {
-            LazyVStack(alignment: .leading, spacing: 10) { content }
+            LazyVStack(alignment: .leading, spacing: Theme.Space.snug) { content }
         }
     }
 }

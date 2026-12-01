@@ -365,13 +365,16 @@ extension Theme {
     }
 
     /// Spacing scale (pt). Use for padding and stack spacing; one-off optical values
-    /// (6, 10, …) are deliberately not here and stay literal until the scale grows to cover them.
+    /// (5, 14, 18, …) are deliberately not here and stay literal until the scale grows to cover them.
     enum Space {
-        static let xs: CGFloat = 4
-        static let s: CGFloat  = 8
-        static let m: CGFloat  = 12
-        static let l: CGFloat  = 16
-        static let xl: CGFloat = 24
+        static let hair: CGFloat  = 2
+        static let xs: CGFloat    = 4
+        static let tight: CGFloat = 6
+        static let s: CGFloat     = 8
+        static let snug: CGFloat  = 10
+        static let m: CGFloat     = 12
+        static let l: CGFloat     = 16
+        static let xl: CGFloat    = 24
     }
 
     enum Radius {

@@ -198,7 +198,7 @@ struct ModelPickerView: View {
                 .foregroundStyle(Theme.textMute)
         }
         .padding(.horizontal, 11)
-        .padding(.vertical, 6)
+        .padding(.vertical, Theme.Space.tight)
         .background(hovering ? Theme.fillHi : Theme.fill,
                     in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control)
@@ -250,7 +250,7 @@ private struct ModelPickerList: View {
     /// Favorites / All / one server are mutually exclusive views.
     private var sidebar: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Space.hair) {
                 EndpointRow(label: "Favorites", icon: "star.fill", count: nil,
                             isActive: favoritesOnly) {
                     favoritesOnly = true
@@ -300,7 +300,7 @@ private struct ModelPickerList: View {
                     }
                 }
             }
-            .padding(6)
+            .padding(Theme.Space.tight)
         }
         .scrollIndicators(.hidden)
         .frame(width: 150)
@@ -402,7 +402,7 @@ private struct ModelPickerList: View {
             if searchText.isEmpty {
                 Text("\(totalCount)")
                     .font(.mono(10)).foregroundStyle(Theme.textDim)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .padding(.horizontal, Theme.Space.tight).padding(.vertical, Theme.Space.hair)
                     .background(Theme.fillHi, in: RoundedRectangle(cornerRadius: 5))
             } else {
                 Button { searchText = "" } label: {
@@ -429,7 +429,7 @@ private struct ModelPickerList: View {
     }
 
     private func groupHeader(_ server: Server, count: Int) -> some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Theme.Space.snug) {
             Text(server.kind == .cloudAPI ? "\(server.label.uppercased()) · CLOUD"
                                          : server.label.uppercased())
                 // Small-caps section label (popover convention), quieter than the
@@ -512,7 +512,7 @@ private struct ModelPickerList: View {
                         .padding(.horizontal, Theme.Space.l).padding(.top, Theme.Space.m)
                     }
                 }
-                .padding(.horizontal, Theme.Space.s).padding(.top, 6).padding(.bottom, Theme.Space.s)
+                .padding(.horizontal, Theme.Space.s).padding(.top, Theme.Space.tight).padding(.bottom, Theme.Space.s)
                 .hideScrollIndicators()
             }
             .scrollIndicators(.hidden)
@@ -556,7 +556,7 @@ private struct ModelPickerList: View {
     }
 
     private var footer: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: Theme.Space.tight) {
             Button {
                 // Close the popover, then route to Settings ▸ Endpoints in-app
                 // (the Settings window no longer exists). Activating matters when
@@ -565,7 +565,7 @@ private struct ModelPickerList: View {
                 settingsNavigator.open(tab: "Endpoints")
                 NSApp.activate(ignoringOtherApps: true)
             } label: {
-                HStack(spacing: 10) {
+                HStack(spacing: Theme.Space.snug) {
                     Image(systemName: "gearshape")
                         .font(.system(size: 12))
                         .foregroundStyle(Theme.textMute)
@@ -581,7 +581,7 @@ private struct ModelPickerList: View {
             pricesFreshness
             ModelSortMenu(sort: $sortKey)
         }
-        .padding(.horizontal, 14).padding(.vertical, 10)
+        .padding(.horizontal, 14).padding(.vertical, Theme.Space.snug)
         .background(Theme.fgTint.opacity(0.012))
     }
 
@@ -656,7 +656,7 @@ private struct EndpointRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 6) {
+            HStack(spacing: Theme.Space.tight) {
                 if let icon {
                     Image(systemName: icon)
                         .font(.system(size: 9, weight: .medium))
@@ -673,7 +673,7 @@ private struct EndpointRow: View {
                 }
             }
             .foregroundStyle(isActive ? Theme.amberName : Theme.textSoft)
-            .padding(.horizontal, Theme.Space.s).padding(.vertical, 6)
+            .padding(.horizontal, Theme.Space.s).padding(.vertical, Theme.Space.tight)
             .background(isActive ? Theme.amberFillLo : (hovering ? Theme.fillHi : Color.clear),
                         in: RoundedRectangle(cornerRadius: Theme.Radius.field))
             .contentShape(Rectangle())
@@ -722,7 +722,7 @@ private struct EndpointRenameField: View {
             .textFieldStyle(.plain)
             .font(.system(size: 12))
             .foregroundStyle(Theme.textHi)
-            .padding(.horizontal, Theme.Space.s).padding(.vertical, 6)
+            .padding(.horizontal, Theme.Space.s).padding(.vertical, Theme.Space.tight)
             .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.field))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.field).stroke(Theme.amberBorder))
             .focused($focused)
@@ -781,7 +781,7 @@ private struct ModelRow: View {
         Text(text)
             .font(Theme.mono(9, weight: .semibold))
             .foregroundStyle(color)
-            .padding(.horizontal, 6).padding(.vertical, 1)
+            .padding(.horizontal, Theme.Space.tight).padding(.vertical, 1)
             .background(color.opacity(0.15), in: Capsule())
     }
     private var busy: Bool { isLoading || isEjecting }
@@ -792,7 +792,7 @@ private struct ModelRow: View {
 
             // Specs ride on a second line so the name gets the full row width
             // instead of competing with four fixed metric columns.
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: Theme.Space.hair) {
                 Text(model.familyName)
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(nameColor)
@@ -814,7 +814,7 @@ private struct ModelRow: View {
             Group { if hovering || isFavorite { starButton } }.frame(width: 20)
             Group { if hovering || busy { actionArea } }.frame(width: 52, alignment: .trailing)
         }
-        .padding(.horizontal, 10).padding(.vertical, 9)
+        .padding(.horizontal, Theme.Space.snug).padding(.vertical, 9)
         .background(rowFill, in: RoundedRectangle(cornerRadius: Theme.Radius.field))
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { if !busy { onSelect(); onNewChat?() } }

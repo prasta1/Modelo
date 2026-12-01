@@ -298,7 +298,7 @@ struct ReportingView: View {
                 .foregroundStyle(Theme.textFaint)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, Theme.Space.snug)
         .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
     }
 
@@ -317,7 +317,7 @@ struct ReportingView: View {
                 else { serverSortKey = .tokens; serverSortAscending = false }
             }
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, Theme.Space.snug)
         .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
     }
 

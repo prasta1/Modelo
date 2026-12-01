@@ -53,7 +53,7 @@ struct ProjectLandingView: View {
             Spacer()
             VStack(spacing: 28) {
                 // Icon + header
-                VStack(spacing: 10) {
+                VStack(spacing: Theme.Space.snug) {
                     Image(systemName: "folder.fill")
                         .font(.system(size: 42, weight: .light))
                         .foregroundStyle(Theme.amber)
@@ -76,7 +76,7 @@ struct ProjectLandingView: View {
                 } else if !entries.isEmpty {
                     VStack(alignment: .leading, spacing: 0) {
                         Eyebrow("Contents", color: Theme.textDim)
-                            .padding(.bottom, 10)
+                            .padding(.bottom, Theme.Space.snug)
                         ForEach(entries.prefix(14), id: \.name) { entry in
                             HStack(spacing: Theme.Space.s) {
                                 Image(systemName: entry.isDirectory ? "folder" : "doc")
@@ -115,7 +115,7 @@ struct ProjectLandingView: View {
                                 .font(Theme.metric(11))
                                 .foregroundStyle(Theme.amber)
                         }
-                        .padding(.bottom, 10)
+                        .padding(.bottom, Theme.Space.snug)
                         if memories.isEmpty {
                             Text(memoryEnabled
                                  ? "Nothing saved yet — the model saves project facts here with save_memory."
@@ -160,7 +160,7 @@ struct ProjectLandingView: View {
                     }
                     .foregroundStyle(Theme.amber)
                     .padding(.horizontal, 20)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, Theme.Space.snug)
                     .background(Theme.amberFillLo,
                                 in: RoundedRectangle(cornerRadius: Theme.Radius.control))
                     .overlay(

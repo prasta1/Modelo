@@ -87,7 +87,7 @@ private struct DetailPanel: View {
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(Theme.textHi)
                         .lineLimit(3)
-                        .padding(.bottom, 2)
+                        .padding(.bottom, Theme.Space.hair)
 
                     // Sub line
                     if !subLine.isEmpty {
@@ -108,7 +108,7 @@ private struct DetailPanel: View {
                         if m.supportsThinking { Chip(text: "reason", tint: Theme.purple) }
                         if m.isLoaded         { Chip(text: "local",  tint: Theme.amber) }
                     }
-                    .padding(.top, 10)
+                    .padding(.top, Theme.Space.snug)
                     .padding(.bottom, 14)
 
                     specRows.padding(.bottom, 14)
@@ -181,7 +181,7 @@ private struct DetailPanel: View {
 
     @ViewBuilder private var historyBlock: some View {
         VStack(alignment: .leading, spacing: Theme.Space.xs) {
-            Rectangle().fill(Theme.line).frame(height: 1).padding(.bottom, 10)
+            Rectangle().fill(Theme.line).frame(height: 1).padding(.bottom, Theme.Space.snug)
 
             let count = vm.usageCount(for: model.id) ?? 0
             Text("\(count)")
@@ -226,7 +226,7 @@ private struct DetailPanel: View {
                     .font(Theme.label(9))
                     .foregroundStyle(Theme.amber)
                     .padding(.horizontal, 7)
-                    .padding(.vertical, 2)
+                    .padding(.vertical, Theme.Space.hair)
                     .background(Theme.amberFill, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 5, style: .continuous)
@@ -247,7 +247,7 @@ private struct DetailPanel: View {
     private var inspectorFooter: some View {
         HStack(spacing: 7) {
             Button { onLaunch(model) } label: {
-                HStack(spacing: 6) {
+                HStack(spacing: Theme.Space.tight) {
                     Text("New chat")
                     Text("⏎").font(Theme.mono(11))
                 }
@@ -335,7 +335,7 @@ private struct SpecRow: View {
                 .frame(height: 3)
             }
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, Theme.Space.tight)
         .overlay(alignment: .bottom) {
             Rectangle().fill(Theme.line.opacity(0.5)).frame(height: 1)
         }
@@ -359,7 +359,7 @@ private struct ComparePanel: View {
         VStack(spacing: 0) {
             // Header
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Theme.Space.hair) {
                     Text(m1.shortName).font(Theme.metric(10)).foregroundStyle(Theme.textHi).lineLimit(1)
                     Text(m2.shortName).font(Theme.metric(10)).foregroundStyle(Theme.textMid).lineLimit(1)
                 }
@@ -423,7 +423,7 @@ private struct ComparePanel: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, Theme.Space.tight)
         .overlay(alignment: .bottom) { Rectangle().fill(Theme.line.opacity(0.5)).frame(height: 1) }
     }
 
