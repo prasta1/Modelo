@@ -257,7 +257,7 @@ struct MessageRow: View {
                     Image(systemName: "square.and.arrow.up")
                         .font(.system(size: 11))
                         .foregroundStyle(Theme.textMute)
-                        .frame(width: 22, height: 17)
+                        .frame(width: 24, height: 22)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -302,7 +302,7 @@ struct MessageRow: View {
             Image(systemName: symbol)
                 .font(.system(size: 9, weight: .semibold))
                 .foregroundStyle(enabled ? Theme.textMute : Theme.textFaint.opacity(0.4))
-                .frame(width: 14, height: 14)
+                .frame(width: 22, height: 22)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -357,7 +357,7 @@ struct MessageRow: View {
             Image(systemName: symbol)
                 .font(.system(size: 11))
                 .foregroundStyle(tint)
-                .frame(width: 22, height: 17)
+                .frame(width: 24, height: 22)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -370,7 +370,7 @@ struct MessageRow: View {
             Image(systemName: "square.and.arrow.up")
                 .font(.system(size: 11))
                 .foregroundStyle(Theme.textMute)
-                .frame(width: 22, height: 17)
+                .frame(width: 24, height: 22)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

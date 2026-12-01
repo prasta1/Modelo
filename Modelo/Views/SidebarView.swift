@@ -13,6 +13,7 @@ struct SidebarView: View {
     @Environment(ChatSessionStore.self) private var sessionStore
     @Environment(ProjectStore.self) private var projectStore
     @Environment(\.modelContext) private var context
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query(sort: \Conversation.createdAt, order: .reverse) private var conversations: [Conversation]
     @Query(sort: \Folder.sortOrder) private var folders: [Folder]
     @Binding var route: SidebarRoute?
@@ -166,7 +167,7 @@ struct SidebarView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 0) {
                 Button {
-                    withAnimation(.snappy(duration: 0.2)) { toggleSection("§projects") }
+                    withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection("§projects") }
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: expanded ? "chevron.down" : "chevron.right")
@@ -241,7 +242,7 @@ struct SidebarView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 0) {
                 Button {
-                    withAnimation(.snappy(duration: 0.2)) { toggleSection("§conversations") }
+                    withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection("§conversations") }
                 } label: {
                     HStack(spacing: 6) {
                         Image(systemName: expanded ? "chevron.down" : "chevron.right")
@@ -325,7 +326,7 @@ struct SidebarView: View {
     /// title, and a trailing count. Toggling persists via `collapsedRaw`.
     private func sectionHeader(id: String, title: String, icon: String? = nil, count: Int) -> some View {
         Button {
-            withAnimation(.snappy(duration: 0.2)) { toggleSection(id) }
+            withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection(id) }
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: sectionExpanded(id) ? "chevron.down" : "chevron.right")
