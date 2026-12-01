@@ -10,10 +10,7 @@
 
 **iOS app coming soon.** A native iPhone and iPad version is in development. For now, Modelo runs on macOS only.
 
-<!-- SCREENSHOT PLACEHOLDER: hero — main window mid-conversation, sidebar + chat + artifact panel open.
-     Save as docs/screenshots/hero.png (~2400px wide, retina), then uncomment:
-<img src="docs/screenshots/hero.png" alt="Modelo chatting with a local model, artifact panel open">
--->
+<img src="docs/screenshots/hero.jpg" alt="Modelo chatting with a local model, with the artifact panel open on a live HTML preview">
 
 ## Install
 
@@ -39,10 +36,7 @@ Choose **Modelo → Check for Updates…**, or allow background checks when Mode
 - **In-app updates** via Sparkle — see [Updates](#updates)
 - **Menu bar mini chat**, finished-reply notifications, and nine themes (Dark, Light, Lager, Negra, One Dark Pro, Catppuccin ×4)
 
-<!-- SCREENSHOT PLACEHOLDER: model picker — endpoint sidebar with several local + cloud endpoints.
-     Save as docs/screenshots/picker.png, then uncomment:
-<img src="docs/screenshots/picker.png" alt="Model picker grouping local and cloud endpoints">
--->
+<img src="docs/screenshots/picker.jpg" alt="The Models catalog: every model grouped by endpoint, with capability filters, load state, and a per-model inspector">
 
 **Shortcuts:** <kbd>Esc</kbd> stops a streaming reply · <kbd>⌘L</kbd> focuses the composer · <kbd>⌘\\</kbd> toggles the artifacts panel.
 
