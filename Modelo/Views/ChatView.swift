@@ -363,8 +363,8 @@ struct ChatView: View {
                 .font(.mono(10))
                 .foregroundStyle(Theme.textDim)
         }
-        .padding(.horizontal, 9)
-        .padding(.vertical, 5)
+        .padding(.horizontal, Theme.Space.s)
+        .padding(.vertical, Theme.Space.xs)
         .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).stroke(Theme.line))
         // The LED is colour-only; the label text carries the state for VoiceOver.
@@ -710,7 +710,7 @@ struct ChatView: View {
             let name = workspaceFolderName ?? path
             HStack(spacing: 0) {
                 Button(action: pickWorkspace) {
-                    HStack(spacing: 5) {
+                    HStack(spacing: Theme.Space.xs) {
                         Image(systemName: "folder.fill")
                             .font(.system(size: 10))
                             .foregroundStyle(Theme.amber)
@@ -721,9 +721,9 @@ struct ChatView: View {
                             .truncationMode(.middle)
                             .frame(maxWidth: 120, alignment: .leading)
                     }
-                    .padding(.leading, 9)
+                    .padding(.leading, Theme.Space.s)
                     .padding(.trailing, Theme.Space.xs)
-                    .padding(.vertical, 5)
+                    .padding(.vertical, Theme.Space.xs)
                 }
                 .buttonStyle(.plain)
                 .help("Local workspace — click to change folder")
@@ -732,9 +732,9 @@ struct ChatView: View {
                     Image(systemName: "xmark")
                         .font(.system(size: 8, weight: .bold))
                         .foregroundStyle(isStreaming ? Theme.textFaint : Theme.textDim)
-                        .padding(.trailing, 9)
+                        .padding(.trailing, Theme.Space.s)
                         .padding(.leading, 3)
-                        .padding(.vertical, 5)
+                        .padding(.vertical, Theme.Space.xs)
                 }
                 .buttonStyle(.plain)
                 .disabled(isStreaming)
@@ -1251,7 +1251,7 @@ struct ChatView: View {
                         .help("Remove from queue")
                         .accessibilityLabel("Remove queued message")
                     }
-                    .padding(.leading, 9).padding(.trailing, 7).padding(.vertical, Theme.Space.xs)
+                    .padding(.leading, Theme.Space.s).padding(.trailing, Theme.Space.s).padding(.vertical, Theme.Space.xs)
                     .background(Theme.amberFillLo, in: Capsule())
                     .overlay(Capsule().stroke(Theme.line))
                     .frame(maxWidth: 220, alignment: .leading)
@@ -1306,7 +1306,7 @@ struct ChatView: View {
         if showPersonaBar && conversation.projectPath == nil {
             HStack(spacing: Theme.Space.s) {
                 if chatHasHistory {
-                    HStack(spacing: 5) {
+                    HStack(spacing: Theme.Space.xs) {
                         Image(systemName: activePersonaIcon)
                             .font(.system(size: 10))
                         Text(conversation.personaName ?? "No persona")
@@ -1334,7 +1334,7 @@ struct ChatView: View {
                             }
                         }
                     } label: {
-                        HStack(spacing: 5) {
+                        HStack(spacing: Theme.Space.xs) {
                             Image(systemName: activePersonaIcon)
                                 .font(.system(size: 10))
                             Text(conversation.personaName ?? "Persona")
@@ -1343,8 +1343,8 @@ struct ChatView: View {
                                 .font(.system(size: 8, weight: .semibold))
                         }
                         .foregroundStyle(conversation.personaName != nil ? Theme.amber : Theme.textDim)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 5)
+                        .padding(.horizontal, Theme.Space.s)
+                        .padding(.vertical, Theme.Space.xs)
                         .panel(Theme.fill, radius: 7,
                                stroke: conversation.personaName != nil ? Theme.amber.opacity(0.4) : Theme.line)
                     }
@@ -1411,7 +1411,7 @@ struct ChatView: View {
                         .monospacedDigit()
                         .foregroundStyle(Theme.textDim)
                         .help("Estimated tokens in this message")
-                        .padding(.bottom, 9)
+                        .padding(.bottom, Theme.Space.s)
                 }
 
                 Button(action: isStreaming ? stop : send) {
@@ -2174,7 +2174,7 @@ private struct ToolApprovalCard: View {
                     .buttonStyle(ApprovalButtonStyle(kind: .primary))
             }
         }
-        .padding(11)
+        .padding(Theme.Space.m)
         .background(Theme.amberFillLo, in: RoundedRectangle(cornerRadius: Theme.Radius.card))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.card).stroke(Theme.amberBorder))
     }
@@ -2227,7 +2227,7 @@ private struct ApprovalButtonLabel: View {
             .font(kind == .primary ? Theme.metric(12).weight(.semibold) : Theme.metric(12))
             .foregroundStyle(foreground)
             .padding(.horizontal, kind == .primary ? 14 : 12)
-            .padding(.vertical, 5)
+            .padding(.vertical, Theme.Space.xs)
             .background(fill, in: shape)
             .overlay(shape.stroke(border))
             .brightness(hovering && !configuration.isPressed ? 0.06 : 0)

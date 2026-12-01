@@ -14,7 +14,7 @@ struct LoadedTilesView: View {
                     .padding(.horizontal, Theme.gutter)
 
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 9) {
+                    HStack(spacing: Theme.Space.s) {
                         ForEach(vm.loadedModels) { item in
                             LoadedTile(item: item,
                                        isSelected: vm.selectedID == item.id,
@@ -50,7 +50,7 @@ private struct LoadedTile: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: Theme.Space.s) {
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
                 HStack(spacing: Theme.Space.tight) {
                     Circle()
                         .fill(Theme.green)
@@ -71,7 +71,7 @@ private struct LoadedTile: View {
                     .font(Theme.metric(10))
                     .foregroundStyle(Theme.textFaint)
                     .lineLimit(1)
-                    .padding(.leading, 11)
+                    .padding(.leading, Theme.Space.m)
             }
             Spacer(minLength: 0)
             if let onEject, hovering || ejecting {
@@ -97,7 +97,7 @@ private struct LoadedTile: View {
             }
         }
         .padding(.horizontal, Theme.Space.m)
-        .padding(.vertical, 11)
+        .padding(.vertical, Theme.Space.m)
         .frame(width: 200, height: 60)
         .background(
             isSelected ? Theme.amberFill : Theme.fill,

@@ -126,8 +126,8 @@ struct SidebarView: View {
                 Spacer(minLength: 0)
             }
             .foregroundStyle(Theme.amber)
-            .padding(.horizontal, 11)
-            .padding(.vertical, 9)
+            .padding(.horizontal, Theme.Space.m)
+            .padding(.vertical, Theme.Space.s)
             .frame(maxWidth: .infinity)
             .background(Theme.amber.opacity(0.1),
                         in: RoundedRectangle(cornerRadius: Theme.Radius.control))
@@ -142,14 +142,14 @@ struct SidebarView: View {
 
     private func navRow(_ title: String, icon: String, to dest: SidebarRoute) -> some View {
         let active = route == dest
-        return HStack(spacing: 11) {
+        return HStack(spacing: Theme.Space.m) {
             Image(systemName: icon)
                 .font(.system(size: 13 * textScale))
                 .frame(width: 15, height: 15)
             Text(title).font(.system(size: 13 * textScale, weight: .medium))
         }
         .foregroundStyle(active ? Theme.textHi : Theme.textMute)
-        .padding(.horizontal, 11)
+        .padding(.horizontal, Theme.Space.m)
         .padding(.vertical, Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(active ? Theme.fillHi : .clear,
@@ -227,7 +227,7 @@ struct SidebarView: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, Theme.Space.s)
-        .padding(.vertical, 7)
+        .padding(.vertical, Theme.Space.s)
         .background(active ? Theme.fill : .clear,
                     in: RoundedRectangle(cornerRadius: 7))
         .contentShape(Rectangle())
@@ -414,7 +414,7 @@ struct SidebarView: View {
                     .foregroundStyle(Theme.textFaint)
             }
             .padding(.horizontal, Theme.Space.s)
-            .padding(.vertical, 7)
+            .padding(.vertical, Theme.Space.s)
             // The chat you're in: a clearly lighter solid fill (the theme's title colour,
             // so it reads in light and dark themes) with a bold title.
             .background(active ? Theme.textHi.opacity(0.12) : .clear,
@@ -470,7 +470,7 @@ struct SidebarView: View {
     }
 
     private var searchField: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Theme.Space.s) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 12))
                 .foregroundStyle(Theme.textDim)
@@ -488,7 +488,7 @@ struct SidebarView: View {
                 .help("Clear search")
             }
         }
-        .padding(.horizontal, 11)
+        .padding(.horizontal, Theme.Space.m)
         .padding(.vertical, Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))

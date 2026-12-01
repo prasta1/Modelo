@@ -87,7 +87,7 @@ struct PersonasManagerView: View {
             }
             .foregroundStyle(Theme.amber)
             .padding(.horizontal, 14)
-            .padding(.vertical, 9)
+            .padding(.vertical, Theme.Space.s)
             .frame(maxWidth: .infinity)
             .panel(Theme.popoverBG, radius: 9, stroke: Theme.amber.opacity(0.3))
         }
@@ -267,7 +267,7 @@ private struct PersonaEditPane: View {
                     .hideScrollIndicators()
                     .focused($focus, equals: .prompt)
                     .frame(maxHeight: .infinity)
-                    .padding(.horizontal, 11)
+                    .padding(.horizontal, Theme.Space.m)
                     .padding(.vertical, Theme.Space.s)
                     .background(Theme.windowBG,
                                 in: RoundedRectangle(cornerRadius: 8, style: .continuous))

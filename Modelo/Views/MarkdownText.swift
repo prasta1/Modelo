@@ -66,8 +66,8 @@ extension MarkdownUI.Theme {
                     // Let a cell grow vertically to fit wrapped text rather than
                     // forcing every row to one line.
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.vertical, 7)
-                    .padding(.horizontal, 11)
+                    .padding(.vertical, Theme.Space.s)
+                    .padding(.horizontal, Theme.Space.m)
             }
     }
 }
@@ -114,7 +114,7 @@ private struct ModeloCodeBlock: View {
             .help("Copy code")
         }
         .padding(.horizontal, Theme.Space.m)
-        .padding(.vertical, 7)
+        .padding(.vertical, Theme.Space.s)
         .background(Theme.fillHi)
     }
 
@@ -180,7 +180,7 @@ private struct ModeloTable: View {
             .font(Theme.code(10))
             .foregroundStyle(Theme.textDim)
             .buttonStyle(.plain)
-            .padding(5)
+            .padding(Theme.Space.xs)
             .background(Theme.fillHi, in: RoundedRectangle(cornerRadius: 5))
             .overlay(RoundedRectangle(cornerRadius: 5).stroke(Theme.line))
             .padding(Theme.Space.tight)

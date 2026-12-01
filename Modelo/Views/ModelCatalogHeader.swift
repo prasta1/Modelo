@@ -56,7 +56,7 @@ struct ModelCatalogHeader: View {
     // MARK: – Search field
 
     private var searchField: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: Theme.Space.s) {
             Text("⌕")
                 .font(.system(size: 14))
                 .foregroundStyle(Theme.textFaint)
@@ -70,7 +70,7 @@ struct ModelCatalogHeader: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, Theme.Space.snug)
-        .padding(.vertical, 7)
+        .padding(.vertical, Theme.Space.s)
         .background(Theme.sidebarBG, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)

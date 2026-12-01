@@ -71,7 +71,7 @@ private struct DetailPanel: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     // Placement
-                    HStack(spacing: 5) {
+                    HStack(spacing: Theme.Space.xs) {
                         Circle().fill(placementColor)
                             .frame(width: 5, height: 5)
                             .shadow(color: m.isLoaded && Theme.glows ? placementColor.opacity(0.9) : .clear, radius: 4)
@@ -80,7 +80,7 @@ private struct DetailPanel: View {
                             .tracking(0.8)
                             .foregroundStyle(placementColor)
                     }
-                    .padding(.bottom, 7)
+                    .padding(.bottom, Theme.Space.s)
 
                     // Name
                     Text(m.shortName)
@@ -225,7 +225,7 @@ private struct DetailPanel: View {
                 Text("Open")
                     .font(Theme.label(9))
                     .foregroundStyle(Theme.amber)
-                    .padding(.horizontal, 7)
+                    .padding(.horizontal, Theme.Space.s)
                     .padding(.vertical, Theme.Space.hair)
                     .background(Theme.amberFill, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                     .overlay(
@@ -235,7 +235,7 @@ private struct DetailPanel: View {
             }
         }
         .buttonStyle(.plain)
-        .padding(11)
+        .padding(Theme.Space.m)
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
                 .strokeBorder(Theme.line, style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
@@ -245,7 +245,7 @@ private struct DetailPanel: View {
     // MARK: Footer
 
     private var inspectorFooter: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: Theme.Space.s) {
             Button { onLaunch(model) } label: {
                 HStack(spacing: Theme.Space.tight) {
                     Text("New chat")

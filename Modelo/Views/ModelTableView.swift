@@ -294,7 +294,7 @@ private struct CatalogGroupHeader: View {
                 .font(Theme.metric(10))
                 .foregroundStyle(Theme.textLo)
         }
-        .padding(.vertical, 7)
+        .padding(.vertical, Theme.Space.s)
         .padding(.top, showsRule ? 10 : 4)
         .background(Theme.windowBG)
         .overlay(alignment: .top) {
@@ -340,7 +340,7 @@ private struct VendorGroupHeader: View {
 
     var body: some View {
         Button(action: onToggle) {
-            HStack(spacing: 5) {
+            HStack(spacing: Theme.Space.xs) {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 7, weight: .bold))
                     .foregroundStyle(Theme.textFaint.opacity(0.7))
@@ -445,7 +445,7 @@ struct ModelTableRow: View {
             .accessibilityLabel(isFavorite ? "Remove from favorites" : "Add to favorites")
 
             // Name — flexible up to Col.nameMax
-            HStack(spacing: 5) {
+            HStack(spacing: Theme.Space.xs) {
                 Text(model.shortName)
                     .font(Theme.metric(13))
                     .foregroundStyle(isSelected ? Theme.amberName : Theme.textMid)

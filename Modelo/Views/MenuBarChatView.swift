@@ -149,7 +149,7 @@ struct MenuBarChatView: View {
                     .font(Theme.metric(11))
                     .foregroundStyle(Theme.Palette.alert)
                     .padding(.horizontal, Theme.Space.m)
-                    .padding(.vertical, 5)
+                    .padding(.vertical, Theme.Space.xs)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Theme.Palette.panel)
             }
@@ -261,7 +261,7 @@ private struct QuickChatToolbar: View {
             .help("Open Modelo")
         }
         .padding(.horizontal, Theme.Space.m)
-        .padding(.vertical, 9)
+        .padding(.vertical, Theme.Space.s)
         .background(Theme.Palette.panel)
     }
 }
@@ -431,6 +431,6 @@ private struct QuickMessageRow: View {
             }
         }
         .padding(.horizontal, Theme.Space.m)
-        .padding(.vertical, 5)
+        .padding(.vertical, Theme.Space.xs)
     }
 }

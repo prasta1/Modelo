@@ -117,7 +117,7 @@ struct MessageRow: View {
                     .font(.mono(10))
                     .foregroundStyle(Theme.textDim)
             }
-            .padding(.bottom, 11)
+            .padding(.bottom, Theme.Space.m)
 
             if !imageAtts.isEmpty {
                 attachmentThumbs(imageAtts).padding(.bottom, Theme.Space.snug)

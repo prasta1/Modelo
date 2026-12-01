@@ -60,7 +60,7 @@ struct ArtifactPanel: View {
             .help("Close artifact")
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 11)
+        .padding(.vertical, Theme.Space.m)
     }
 
     private var titleBlock: some View {
@@ -174,7 +174,7 @@ struct ArtifactPanel: View {
             }
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 9)
+        .padding(.vertical, Theme.Space.s)
     }
 
     private func stepper(_ icon: String, enabled: Bool, action: @escaping () -> Void) -> some View {
@@ -257,7 +257,7 @@ struct ArtifactCard: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 11) {
+            HStack(spacing: Theme.Space.m) {
                 Image(systemName: artifact.kind.icon)
                     .font(.system(size: 15))
                     .foregroundStyle(Theme.amber)

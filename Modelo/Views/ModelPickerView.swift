@@ -182,7 +182,7 @@ struct ModelPickerView: View {
     /// Compact header chip: a green presence dot, the selected family (or
     /// "SELECT MODEL"), and a chevron affordance.
     private var trigger: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Theme.Space.s) {
             if let m = selection?.model {
                 Circle().fill(Theme.green).frame(width: 6, height: 6)
                 Text(m.familyName)
@@ -197,7 +197,7 @@ struct ModelPickerView: View {
                 .font(.system(size: 9, weight: .medium))
                 .foregroundStyle(Theme.textMute)
         }
-        .padding(.horizontal, 11)
+        .padding(.horizontal, Theme.Space.m)
         .padding(.vertical, Theme.Space.tight)
         .background(hovering ? Theme.fillHi : Theme.fill,
                     in: RoundedRectangle(cornerRadius: Theme.Radius.control))
@@ -391,7 +391,7 @@ private struct ModelPickerList: View {
     }
 
     private var searchField: some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Theme.Space.s) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 11))
                 .foregroundStyle(Theme.textDim)
@@ -440,7 +440,7 @@ private struct ModelPickerList: View {
             Text("\(count)")
                 .font(.mono(10)).foregroundStyle(Theme.textDim)
         }
-        .padding(.horizontal, Theme.Space.s).padding(.top, Theme.Space.s).padding(.bottom, 5)
+        .padding(.horizontal, Theme.Space.s).padding(.top, Theme.Space.s).padding(.bottom, Theme.Space.xs)
     }
 
     private var favoritesHeader: some View {
@@ -455,7 +455,7 @@ private struct ModelPickerList: View {
             Text("\(favoriteItems.count)")
                 .font(.mono(10)).foregroundStyle(Theme.textDim)
         }
-        .padding(.horizontal, Theme.Space.s).padding(.top, Theme.Space.s).padding(.bottom, 5)
+        .padding(.horizontal, Theme.Space.s).padding(.top, Theme.Space.s).padding(.bottom, Theme.Space.xs)
     }
 
     /// Favorited models matching the current search + filters, loaded models floated first.
@@ -765,7 +765,7 @@ private struct ModelRow: View {
             Text(ModelPricing.priceText(input: input, output: output))
                 .font(Theme.mono(11)).foregroundStyle(Theme.amber)
         case .free(let until, let normalInput, let normalOutput):
-            HStack(spacing: 5) {
+            HStack(spacing: Theme.Space.xs) {
                 pill("FREE", color: Theme.green)
                 if let until { pill(ModelPricing.endsText(until), color: Theme.amber) }
                 if let normalInput, let normalOutput {
@@ -814,7 +814,7 @@ private struct ModelRow: View {
             Group { if hovering || isFavorite { starButton } }.frame(width: 20)
             Group { if hovering || busy { actionArea } }.frame(width: 52, alignment: .trailing)
         }
-        .padding(.horizontal, Theme.Space.snug).padding(.vertical, 9)
+        .padding(.horizontal, Theme.Space.snug).padding(.vertical, Theme.Space.s)
         .background(rowFill, in: RoundedRectangle(cornerRadius: Theme.Radius.field))
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { if !busy { onSelect(); onNewChat?() } }
@@ -866,7 +866,7 @@ private struct ModelRow: View {
             Button(action: onSelect) {
                 Text(loadsOnSelect ? "Load" : "Use")
                     .font(.mono(10)).foregroundStyle(Theme.amber)
-                    .padding(.horizontal, 9).padding(.vertical, Theme.Space.xs)
+                    .padding(.horizontal, Theme.Space.s).padding(.vertical, Theme.Space.xs)
                     .background(Theme.amberFill, in: RoundedRectangle(cornerRadius: 6))
             }
             .buttonStyle(.plain)

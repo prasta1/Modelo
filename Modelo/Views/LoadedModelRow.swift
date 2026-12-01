@@ -13,7 +13,7 @@ struct LoadedModelRow: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 0) {
-            VStack(alignment: .leading, spacing: 5) {
+            VStack(alignment: .leading, spacing: Theme.Space.xs) {
                 HStack(spacing: Theme.Space.tight) {
                     Text(model.familyName)
                         .font(Theme.mono(13, weight: .semibold))

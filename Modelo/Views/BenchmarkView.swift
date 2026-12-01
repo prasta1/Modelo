@@ -90,7 +90,7 @@ struct BenchmarkView: View {
             Text(runner.isRunning ? "Stop" : "Run benchmark")
                 .font(Theme.metric(12).weight(.semibold))
                 .foregroundStyle(Theme.windowBG)
-                .frame(maxWidth: .infinity).padding(.vertical, 9)
+                .frame(maxWidth: .infinity).padding(.vertical, Theme.Space.s)
                 .background(runner.isRunning ? AnyShapeStyle(Theme.Palette.alert) : AnyShapeStyle(Theme.sendGradient),
                             in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         }

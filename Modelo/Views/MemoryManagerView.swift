@@ -61,7 +61,7 @@ struct MemoryManagerView: View {
                     }
                     .foregroundStyle(Theme.amber)
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 9)
+                    .padding(.vertical, Theme.Space.s)
                     .frame(maxWidth: .infinity)
                     .panel(Theme.popoverBG, radius: 9, stroke: Theme.amber.opacity(0.3))
                 }

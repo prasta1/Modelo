@@ -48,7 +48,7 @@ struct ReportingView: View {
         }
     }
 
-    private let tileColumns = Array(repeating: GridItem(.flexible(), spacing: 11), count: 5)
+    private let tileColumns = Array(repeating: GridItem(.flexible(), spacing: Theme.Space.m), count: 5)
 
     /// Bridges the `TimeRange` enum to the string-based `SegmentedPills`.
     private var rangeSelection: Binding<String> {
@@ -80,7 +80,7 @@ struct ReportingView: View {
                 } else if records.isEmpty {
                     noDataForRange
                 } else {
-                    LazyVGrid(columns: tileColumns, spacing: 11) {
+                    LazyVGrid(columns: tileColumns, spacing: Theme.Space.m) {
                         statTile("Requests",   "\(summary.totalRequests)")
                         statTile("Tokens",     tokenString(summary.totalTokens))
                         statTile("Avg tok/s",  summary.avgTokPerSec.map  { String(format: "%.0f", $0) } ?? "—")
@@ -139,7 +139,7 @@ struct ReportingView: View {
     /// re-render — e.g. the prune mutating the `@Query` that backs this page — can't
     /// dismiss an open popover mid-selection.
     private var retentionControl: some View {
-        HStack(spacing: 7) {
+        HStack(spacing: Theme.Space.s) {
             Text("KEEP")
                 .font(.mono(9.5)).tracking(1.2)
                 .foregroundStyle(Theme.amber)
@@ -181,7 +181,7 @@ struct ReportingView: View {
                 .font(.system(size: 23, weight: .semibold))
                 .foregroundStyle(Theme.textHi)
                 .monospacedDigit()
-                .padding(.top, 9)
+                .padding(.top, Theme.Space.s)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Theme.Space.l).padding(.vertical, 15)
@@ -330,7 +330,7 @@ struct ReportingView: View {
     }
 
     private func shareBar(_ frac: Double) -> some View {
-        HStack(spacing: 9) {
+        HStack(spacing: Theme.Space.s) {
             Capsule().fill(Theme.fgTint.opacity(0.07)).frame(height: 5)
                 .overlay(alignment: .leading) {
                     GeometryReader { g in

@@ -68,7 +68,7 @@ struct TableWindowView: View {
                 .buttonStyle(.plain)
         }
         .padding(.horizontal, Theme.Space.l)
-        .padding(.vertical, 9)
+        .padding(.vertical, Theme.Space.s)
         .background(Theme.fillHi)
     }
 

@@ -90,7 +90,7 @@ private struct ServerPill: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 5) {
+            HStack(spacing: Theme.Space.xs) {
                 StatusLED(status: status, size: 5)
                 Text(server.label)
                     .font(Theme.label(9))
@@ -98,8 +98,8 @@ private struct ServerPill: View {
                     .textCase(.uppercase)
                     .foregroundStyle(isActive ? Theme.amber : Theme.textDim)
             }
-            .padding(.horizontal, 9)
-            .padding(.vertical, 5)
+            .padding(.horizontal, Theme.Space.s)
+            .padding(.vertical, Theme.Space.xs)
             .background(
                 isActive ? Theme.amberFill : (hovering ? Theme.fillHi : Color.clear),
                 in: Capsule()

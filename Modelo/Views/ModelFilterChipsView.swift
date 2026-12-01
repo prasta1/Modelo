@@ -23,7 +23,7 @@ struct ModelFilterChipsView: View {
     ]
 
     var body: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: Theme.Space.xs) {
             ForEach(chips) { chip in
                 chipButton(chip)
             }
@@ -64,7 +64,7 @@ struct ModelFilterChipsView: View {
                     .tracking(0.8)
                     .foregroundStyle(active ? chip.tint : Theme.textFaint)
             }
-                .padding(.horizontal, 9)
+                .padding(.horizontal, Theme.Space.s)
                 .padding(.vertical, 3)
                 .background(
                     active ? chip.tint.opacity(0.09) : Color.clear,
