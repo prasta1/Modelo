@@ -10,10 +10,7 @@
 
 **iOS app coming soon.** A native iPhone and iPad version is in development. For now, Modelo runs on macOS only.
 
-<!-- SCREENSHOT PLACEHOLDER: hero — main window mid-conversation, sidebar + chat + artifact panel open.
-     Save as docs/screenshots/hero.png (~2400px wide, retina), then uncomment:
-<img src="docs/screenshots/hero.png" alt="Modelo chatting with a local model, artifact panel open">
--->
+<img src="docs/screenshots/hero.jpg" alt="Modelo chatting with a local model, with the artifact panel open on a live HTML preview">
 
 ## Install
 
