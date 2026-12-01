@@ -25,26 +25,30 @@ struct ReportingView: View {
     private enum ModelSortKey { case model, requests, tokens, tokPerSec }
     private enum ServerSortKey { case server, requests, tokens }
 
+    // Rows come out of a Dictionary, whose order changes between recomputes, so ties
+    // must be broken by ID or equal rows swap places on every redraw. Descending
+    // swaps the operands rather than negating: `!(a < b)` is true for equal rows,
+    // which breaks `sorted`'s strict-ordering contract.
     private var sortedModels: [ReportCalculator.ModelStat] {
-        models.sorted { a, b in
-            let result: Bool = switch modelSortKey {
-            case .model:     a.shortName < b.shortName
-            case .requests:  a.requests < b.requests
-            case .tokens:    a.totalTokens < b.totalTokens
-            case .tokPerSec: (a.avgTokPerSec ?? -1) < (b.avgTokPerSec ?? -1)
+        models.sorted { x, y in
+            let (a, b) = modelSortAscending ? (x, y) : (y, x)
+            switch modelSortKey {
+            case .model:     return (a.shortName, a.modelID) < (b.shortName, b.modelID)
+            case .requests:  return (a.requests, a.modelID) < (b.requests, b.modelID)
+            case .tokens:    return (a.totalTokens, a.modelID) < (b.totalTokens, b.modelID)
+            case .tokPerSec: return (a.avgTokPerSec ?? -1, a.modelID) < (b.avgTokPerSec ?? -1, b.modelID)
             }
-            return modelSortAscending ? result : !result
         }
     }
 
     private var sortedServers: [ReportCalculator.ServerStat] {
-        servers.sorted { a, b in
-            let result: Bool = switch serverSortKey {
-            case .server:   a.serverLabel < b.serverLabel
-            case .requests: a.requests < b.requests
-            case .tokens:   a.totalTokens < b.totalTokens
+        servers.sorted { x, y in
+            let (a, b) = serverSortAscending ? (x, y) : (y, x)
+            switch serverSortKey {
+            case .server:   return a.serverLabel < b.serverLabel
+            case .requests: return (a.requests, a.serverLabel) < (b.requests, b.serverLabel)
+            case .tokens:   return (a.totalTokens, a.serverLabel) < (b.totalTokens, b.serverLabel)
             }
-            return serverSortAscending ? result : !result
         }
     }
 
