@@ -38,6 +38,8 @@ struct ComposerField: NSViewRepresentable {
         tv.textColor = NSColor(Theme.textHi)
         tv.string = text
         tv.placeholder = placeholder
+        // The placeholder is drawn, not a real label, so VoiceOver needs a name.
+        tv.setAccessibilityLabel("Message")
         tv.onFocusChange = { focused in
             DispatchQueue.main.async { if isFocused != focused { isFocused = focused } }
         }
