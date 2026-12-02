@@ -13,6 +13,7 @@ struct ModelCatalogView: View {
     @Environment(RotationStore.self)         private var rotation
     @Environment(FavoritesStore.self)        private var favorites
     @Environment(CatalogCollapseStore.self)  private var collapse
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Query(sort: \UsageRecord.timestamp, order: .reverse)
     private var usageRecords: [UsageRecord]
@@ -107,7 +108,13 @@ struct ModelCatalogView: View {
             vm.usageRecords = new
         }
         .onChange(of: favorites.favoriteIDs, initial: true) { _, new in
-            vm.favoriteIDs = new
+            // Scoped, not blanket: recompute() also fires on search, sort, and
+            // filters, and animating those would re-flow the whole table on
+            // every keystroke. Only star toggles animate.
+            let txn = Transaction(animation: reduceMotion ? nil : .snappy(duration: 0.22))
+            withTransaction(txn) {
+                vm.favoriteIDs = new
+            }
         }
     }
 }

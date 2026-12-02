@@ -195,12 +195,38 @@ private struct TableColumnHeader: View {
                 .foregroundStyle(Theme.textFaint)
                 .frame(width: Col.caps, alignment: .leading)
 
-            // Single merged metrics column header
-            Text("Metrics")
+            // Merged metrics column. The cell holds size · ctx · speed · used×,
+            // so one menu sorts by whichever of those you care about instead of
+            // the pre-99f4b68 four separate header buttons. Picking the active
+            // key again toggles direction, same convention as the Name button.
+            Menu {
+                ForEach(metricsKeys, id: \.self) { key in
+                    Button {
+                        if vm.sortKey == key { vm.sortDescending.toggle() }
+                        else { vm.sortKey = key; vm.sortDescending = true }
+                    } label: {
+                        if vm.sortKey == key {
+                            Label(metricsKeyLabel(key), systemImage: "checkmark")
+                        } else {
+                            Text(metricsKeyLabel(key))
+                        }
+                    }
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(vm.isFlattened ? metricsKeyLabel(vm.sortKey) : "Metrics")
+                    Image(systemName: vm.sortDescending ? "chevron.down" : "chevron.up")
+                        .font(.system(size: 7, weight: .semibold))
+                }
                 .font(Theme.label(10))
                 .tracking(0.8)
-                .foregroundStyle(Theme.textFaint)
-                .frame(width: Col.metrics, alignment: .trailing)
+                .foregroundStyle(vm.isFlattened ? Theme.amber : Theme.textFaint)
+            }
+            .menuStyle(.button)
+            .menuIndicator(.hidden)
+            .buttonStyle(.plain)
+            .frame(width: Col.metrics, alignment: .trailing)
+            .help("Sort by size, context, speed, or usage")
 
             Text("Price")
                 .font(Theme.label(10))
@@ -239,6 +265,21 @@ private struct TableColumnHeader: View {
                 .foregroundStyle(isActive ? Theme.amber : Theme.textFaint)
         }
         .buttonStyle(.plain)
+    }
+
+    /// The metric sort keys behind the merged Metrics header, in cell order
+    /// (size-or-ctx · speed · used×). `.context` covers cloud models that
+    /// publish a context window but no parameter size.
+    private var metricsKeys: [CatalogSort] { [.size, .context, .speed, .used] }
+
+    private func metricsKeyLabel(_ key: CatalogSort) -> String {
+        switch key {
+        case .size:    "Size"
+        case .context: "Context"
+        case .speed:   "Speed"
+        case .used:    "Used"
+        case .name:    "Name"
+        }
     }
 }
 
