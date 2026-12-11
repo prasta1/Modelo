@@ -401,7 +401,7 @@ final class ModelCatalogViewModel {
             if activeFilters.contains("tools")  && !m.supportsToolUse                     { return false }
             if activeFilters.contains("vision") && !m.supportsVision                      { return false }
             if activeFilters.contains("reason") && !m.supportsThinking                    { return false }
-            if activeFilters.contains("favs")   && !favoriteIDs.contains(m.id)            { return false }
+            if activeFilters.contains("favs")   && !favoriteIDs.contains(item.id)         { return false }
 
             // Query terms
             for term in terms {
@@ -442,8 +442,8 @@ final class ModelCatalogViewModel {
             // Speed" lie. Same rule that keeps local endpoints from being
             // hoisted once the list flattens.
             if !isFlattened {
-                let aFav = favoriteIDs.contains(a.model.id)
-                let bFav = favoriteIDs.contains(b.model.id)
+                let aFav = favoriteIDs.contains(a.id)
+                let bFav = favoriteIDs.contains(b.id)
                 if aFav != bFav { return aFav }
             }
 

@@ -50,7 +50,7 @@ struct ModelTableView: View {
         ModelTableRow(
             item: item,
             isSelected: vm.selectedID == item.id,
-            isFavorite: favorites.isFavorite(item.model.id),
+            isFavorite: favorites.isFavorite(item),
             isPinned: rotation.isPinned(item.model.id),
             speedLabel: vm.speedLabel(for: item.id),
             usedCount: vm.usageCount(for: item.id),
@@ -58,7 +58,7 @@ struct ModelTableView: View {
             onSelect: { vm.selectedID = item.id },
             onLaunch: { vm.onLaunch?(item) },
             onEject: item.server.kind.canEject ? vm.onEject.map { eject in { await eject(item) } } : nil,
-            onToggleFav: { favorites.toggle(item.model.id) }
+            onToggleFav: { favorites.toggle(item) }
         )
         .id(item.id)
     }

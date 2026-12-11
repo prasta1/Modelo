@@ -1,10 +1,12 @@
 import Foundation
 
-/// Persists a set of favorited model IDs to UserDefaults.
+/// Persists favorited models to UserDefaults.
 ///
-/// A model is identified by its `LMStudioModel.id` string (e.g.
-/// "mlx-community/Qwen2.5-7B-Instruct"). The same model ID is treated as
-/// favorited across all servers that host it.
+/// A favorite is keyed by `DiscoveredModel.id` — `"<server UUID>|<model ID>"` —
+/// so the same model on different endpoints stars independently: starring
+/// `z-ai/glm-5.3-flash` on Nous does not star the OpenRouter copy. Legacy
+/// entries stored as bare model IDs (pre-scoping) don't contain `|` and are
+/// discarded on load.
 @Observable
 final class FavoritesStore {
     private let key = "favoriteModelIDs"
@@ -15,15 +17,14 @@ final class FavoritesStore {
 
     init() {
         let stored = UserDefaults.standard.stringArray(forKey: key) ?? []
-        favoriteIDs = Set(stored)
+        favoriteIDs = Set(stored.filter { $0.contains("|") })
     }
 
-    func toggle(_ modelID: String) {
-        if favoriteIDs.contains(modelID) { favoriteIDs.remove(modelID) }
-        else { favoriteIDs.insert(modelID) }
+    func toggle(_ item: DiscoveredModel) {
+        if favoriteIDs.contains(item.id) { favoriteIDs.remove(item.id) } else { favoriteIDs.insert(item.id) }
     }
 
-    func isFavorite(_ modelID: String) -> Bool {
-        favoriteIDs.contains(modelID)
+    func isFavorite(_ item: DiscoveredModel) -> Bool {
+        favoriteIDs.contains(item.id)
     }
 }

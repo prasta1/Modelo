@@ -462,7 +462,7 @@ private struct ModelPickerList: View {
     private var favoriteItems: [DiscoveredModel] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         let allModels = groups.flatMap { $0.models }
-        var favs = allModels.filter { favorites.isFavorite($0.model.id) }
+        var favs = allModels.filter { favorites.isFavorite($0) }
         if let srv = selectedServer { favs = favs.filter { $0.server.id == srv.id } }
         if loadedOnly { favs = favs.filter { $0.model.isLoaded } }
         let filtered = (query.isEmpty ? favs : favs.filter {
@@ -830,7 +830,7 @@ private struct ModelRow: View {
                 Button("Open in new chat") { if !busy { onSelect(); onNewChat() } }
             }
             Button(isFavorite ? "Remove from favorites" : "Add to favorites") {
-                favorites.toggle(model.id)
+                favorites.toggle(item)
             }
             if model.isLoaded, let onEject {
                 Button("Unload model", action: onEject)
@@ -877,12 +877,12 @@ private struct ModelRow: View {
         }
     }
 
-    private var isFavorite: Bool { favorites.isFavorite(model.id) }
+    private var isFavorite: Bool { favorites.isFavorite(item) }
 
     private var starButton: some View {
         let isFav = isFavorite
         return Button {
-            favorites.toggle(model.id)
+            favorites.toggle(item)
         } label: {
             Image(systemName: isFav ? "star.fill" : "star")
                 .font(.system(size: 10, weight: .medium))
