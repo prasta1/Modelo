@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in Modelo is broken or behaving unexpectedly
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open…
+        2. Click…
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Modelo version
+      description: From the app menu (Modelo → About) or the release tag, e.g. v0.6.0
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: e.g. 26.1 (Apple Silicon)
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Which provider(s) were involved?
+      description: If the bug relates to model inference
+      multiple: true
+      options:
+        - Local (Ollama / LM Studio / MLX)
+        - OpenAI
+        - Anthropic
+        - Google
+        - OpenRouter
+        - Other / not provider-related
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or console output
+      description: Paste any relevant output. Wrap in triple backticks.
