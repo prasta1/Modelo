@@ -410,7 +410,7 @@ struct SidebarView: View {
                 }
                 Spacer(minLength: 0)
                 Text(timestampLabel(for: convo.createdAt))
-                    .font(.mono(9.5))
+                    .font(.mono(10))
                     .foregroundStyle(Theme.textFaint)
             }
             .padding(.horizontal, Theme.Space.s)

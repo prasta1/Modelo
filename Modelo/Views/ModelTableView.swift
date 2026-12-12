@@ -140,8 +140,11 @@ struct ModelTableView: View {
                             }
                         }
 
-                        // Empty state
-                        if vm.flatVisible.isEmpty {
+                        // Empty state — keyed on what *matched the filters*, not
+                        // on rows currently visible: with all groups collapsed the
+                        // catalog still has matches, and showing "Nothing matches"
+                        // under "824 models" would be a lie.
+                        if vm.filteredCount == 0 {
                             VStack(spacing: Theme.Space.tight) {
                                 Text("Nothing matches")
                                     .font(Theme.metric(12))

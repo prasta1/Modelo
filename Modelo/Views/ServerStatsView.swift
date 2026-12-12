@@ -329,7 +329,7 @@ private struct ServerStatsDashboardPanel: View {
     private func miniStat(_ heading: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: Theme.Space.hair) {
             Text(heading.uppercased())
-                .font(Theme.label(8))
+                .font(Theme.label(9))
                 .tracking(0.8)
                 .foregroundStyle(Theme.textFaint)
             Text(value)
@@ -349,10 +349,10 @@ private struct StatTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.xs) {
             Text(label)
-                .font(.mono(9)).tracking(0.8)
+                .font(Theme.label(9)).tracking(0.8)
                 .foregroundStyle(Theme.textFaint)
             Text(value)
-                .font(.mono(13.5))
+                .font(.mono(13))
                 .foregroundStyle(Theme.textHi)
                 .monospacedDigit()
         }

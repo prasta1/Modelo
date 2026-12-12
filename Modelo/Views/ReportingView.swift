@@ -145,7 +145,7 @@ struct ReportingView: View {
     private var retentionControl: some View {
         HStack(spacing: Theme.Space.s) {
             Text("KEEP")
-                .font(.mono(9.5)).tracking(1.2)
+                .font(Theme.label(9)).tracking(0.8)
                 .foregroundStyle(Theme.amber)
             SegmentedPills(options: Self.retentionOptions.map(\.label),
                            selection: retentionSelection,
@@ -179,7 +179,7 @@ struct ReportingView: View {
     private func statTile(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(label)
-                .font(.mono(9.5)).tracking(0.8)
+                .font(Theme.label(9)).tracking(0.8)
                 .foregroundStyle(Theme.textFaint)
             Text(value)
                 .font(.system(size: 23, weight: .semibold))
@@ -267,10 +267,10 @@ struct ReportingView: View {
         Button(action: onTap) {
             HStack(spacing: Theme.Space.xs) {
                 Text(title)
-                    .font(.mono(9.5)).tracking(0.8)
+                    .font(Theme.label(9)).tracking(0.8)
                     .foregroundStyle(isActive ? Theme.amber : Theme.textFaint)
                 Text(isActive ? (isAscending ? "▲" : "▼") : "")
-                    .font(.mono(8))
+                    .font(.mono(9))
                     .foregroundStyle(isActive ? Theme.amber : .clear)
                     .frame(width: 8)
             }
@@ -298,7 +298,7 @@ struct ReportingView: View {
                 else { modelSortKey = .tokPerSec; modelSortAscending = false }
             }
             Text("SHARE")
-                .font(.mono(9.5)).tracking(0.8)
+                .font(Theme.label(9)).tracking(0.8)
                 .foregroundStyle(Theme.textFaint)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }
@@ -342,7 +342,7 @@ struct ReportingView: View {
                     }
                 }
             Text("\(Int((frac * 100).rounded()))%")
-                .font(.mono(10.5))
+                .font(.mono(11))
                 .foregroundStyle(Theme.textDim)
                 .frame(width: 34, alignment: .trailing)
         }
@@ -419,7 +419,7 @@ private struct RequestsChart: View {
             AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { v in
                 AxisGridLine()
                 AxisValueLabel {
-                    if let n = v.as(Int.self) { Text("\(n)").font(.mono(8)) }
+                    if let n = v.as(Int.self) { Text("\(n)").font(.mono(9)) }
                 }
             }
         }
@@ -455,7 +455,7 @@ private struct TokensChart: View {
                 AxisValueLabel {
                     if let n = v.as(Double.self) {
                         Text(n >= 1000 ? String(format: "%.0fK", n / 1000) : String(format: "%.0f", n))
-                            .font(.mono(8))
+                            .font(.mono(9))
                     }
                 }
             }
@@ -494,7 +494,7 @@ private struct TokPerSecChart: View {
                 AxisGridLine()
                 AxisValueLabel {
                     if let n = v.as(Double.self) {
-                        Text(String(format: "%.0f", n)).font(.mono(8))
+                        Text(String(format: "%.0f", n)).font(.mono(9))
                     }
                 }
             }

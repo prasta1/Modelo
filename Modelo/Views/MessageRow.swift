@@ -114,7 +114,7 @@ struct MessageRow: View {
                     .foregroundStyle(Theme.textHi)
                     .lineLimit(1)
                 Text(Theme.timeFormatter.string(from: message.createdAt))
-                    .font(.mono(10))
+                    .font(.mono(11))
                     .foregroundStyle(Theme.textDim)
             }
             .padding(.bottom, Theme.Space.m)
