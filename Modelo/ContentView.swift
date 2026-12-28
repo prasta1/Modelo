@@ -216,6 +216,8 @@ struct ContentView: View {
             }
         }
         .task(id: serverDiscoveryKey) {
+            // A server added at runtime: read its key off the main thread first (#24).
+            await keychain.preload(accounts: KeychainStore.appAccounts(servers: servers))
             let activeServers = servers.filter { !$0.isPaused }
             gpuMonitor.start(servers: activeServers)   // pick up agent-URL / macmon changes
             // Restart load-state polling too, so switching a server to exo (or adding one)
