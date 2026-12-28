@@ -777,9 +777,12 @@ struct ChatView: View {
                                         && msg.role == .assistant
                                         && msg.id == path.last?.id,
                                     onOpenArtifact: { openArtifactID = $0 },
-                                    openArtifactID: openArtifactID
+                                    openArtifactID: openArtifactID,
+                                    // Only the row being streamed into reads the live text,
+                                    // so a flush redraws that row alone (#81).
+                                    live: liveReply(for: msg)
                                 )
-                                // Skip unchanged rows on the ~20fps streaming re-render.
+                                // Skip rows whose inputs didn't change when the transcript re-renders.
                                 .equatable()
                                 .id(msg.id)
                             }
@@ -835,17 +838,19 @@ struct ChatView: View {
                 .onChange(of: conversation.messages.count) {
                     if isNearBottom && !userScrolling { scrollToBottom(proxy) }
                 }
-                // Timer-based scroll during streaming: fires at ~20fps instead of once
-                // per token, avoiding layout-pass spam from per-character onChange.
-                // Never while the user's own scroll gesture (or its momentum) is running.
-                .task(id: session?.isStreaming) {
-                    guard session?.isStreaming == true else { return }
-                    while !Task.isCancelled {
-                        try? await Task.sleep(for: .milliseconds(50))
-                        // Don't yank the view back down while the user reads scrollback.
-                        if isNearBottom && !userScrolling { scrollToBottom(proxy) }
+                // Follow a streaming reply as it grows: one scroll per flush of new text
+                // (~20fps at most), none while nothing arrives (#20). Never while the user
+                // reads scrollback or their own scroll gesture (or its momentum) is running.
+                .background {
+                    if let live = session?.liveReply {
+                        StreamFollower(live: live) {
+                            if isNearBottom && !userScrolling { scrollToBottom(proxy) }
+                        }
                     }
-                    if isNearBottom && !userScrolling { scrollToBottom(proxy) }
+                }
+                // The finished reply re-lays out as Markdown; settle on the bottom once more.
+                .onChange(of: session?.isStreaming) { _, streaming in
+                    if streaming == false, isNearBottom && !userScrolling { scrollToBottom(proxy) }
                 }
             }
         }
@@ -954,6 +959,12 @@ struct ChatView: View {
 
     private func scrollToBottom(_ proxy: ScrollViewProxy) {
         proxy.scrollTo(bottomAnchor, anchor: .bottom)
+    }
+
+    /// The session's live reply when it is streaming into `msg`, else nil.
+    private func liveReply(for msg: Message) -> LiveReply? {
+        guard let live = session?.liveReply, live.message === msg else { return nil }
+        return live
     }
 
     // MARK: Footer — error, context gauge, composer
@@ -2256,6 +2267,19 @@ enum ScrollFollow {
         if distanceFromBottom <= bottomSlack { return true }
         if movedUp { return false }
         return was
+    }
+}
+
+/// Calls `follow` each time the live reply grows. A separate view so only it observes
+/// the reply: reading the live text in `ChatView` would re-run the whole chat body
+/// on every flush.
+private struct StreamFollower: View {
+    let live: LiveReply
+    let follow: () -> Void
+
+    var body: some View {
+        Color.clear
+            .onChange(of: live.revision) { follow() }
     }
 }
 

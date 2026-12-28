@@ -26,10 +26,16 @@ struct MessageRow: View {
     var onOpenArtifact: ((String) -> Void)? = nil
     /// The artifact currently shown in the panel, so its card reads as active.
     var openArtifactID: String? = nil
+    /// The reply streaming into this message, if any. Its text isn't saved into the
+    /// message until the round ends (#81), so the row shows it from here meanwhile.
+    var live: LiveReply? = nil
     // Shared with the composer and the View menu; default kept in sync across sites.
     @AppStorage("messageFontSize") private var messageFontSize: Double = 15
     @State private var copied = false
     @State private var saved = false
+
+    /// What the row shows: the live text while this message streams, else the saved text.
+    private var shownText: String { live?.text ?? message.content }
 
     private var isUser: Bool { message.role == .user }
 
@@ -124,9 +130,9 @@ struct MessageRow: View {
             }
 
             // Empty assistant content (pre-first-token) shows the blinking caret.
-            if message.content.isEmpty && calls.isEmpty {
+            if shownText.isEmpty && calls.isEmpty {
                 BlinkingCursor()
-            } else if !message.content.isEmpty {
+            } else if !shownText.isEmpty {
                 if isLiveStreaming {
                     streamingBody
                 } else {
@@ -140,10 +146,10 @@ struct MessageRow: View {
                         ToolCard(title: "🔧 \(call.name)(…)", detail: call.arguments, language: "json")
                     }
                 }
-                .padding(.top, message.content.isEmpty ? 0 : 12)
+                .padding(.top, shownText.isEmpty ? 0 : 12)
             }
 
-            if !message.content.isEmpty {
+            if !shownText.isEmpty {
                 metricsRow.padding(.top, 14)
             }
         }
@@ -154,8 +160,8 @@ struct MessageRow: View {
     /// artifact being written shown as a collapsible draft box instead of raw markup.
     @ViewBuilder private var streamingBody: some View {
         let segments: [StreamingSegment] = onOpenArtifact == nil
-            ? [.text(message.content)]
-            : ArtifactParser.streamingSegments(from: message.content)
+            ? [.text(shownText)]
+            : ArtifactParser.streamingSegments(from: shownText)
         VStack(alignment: .leading, spacing: Theme.Space.snug) {
             ForEach(Array(segments.enumerated()), id: \.offset) { _, segment in
                 switch segment {
@@ -183,10 +189,10 @@ struct MessageRow: View {
     /// compact, tappable cards interleaved at their original position (§2.4).
     @ViewBuilder private var renderedContent: some View {
         let segments: [ArtifactSegment] = onOpenArtifact == nil
-            ? [.text(message.content)]
-            : ArtifactParser.segments(from: message.content)
+            ? [.text(shownText)]
+            : ArtifactParser.segments(from: shownText)
         if segments.count == 1, case .text = segments[0] {
-            MarkdownText(content: message.content, fontSize: messageFontSize)
+            MarkdownText(content: shownText, fontSize: messageFontSize)
                 .fixedSize(horizontal: false, vertical: true)
         } else {
             VStack(alignment: .leading, spacing: Theme.Space.snug) {
@@ -253,7 +259,7 @@ struct MessageRow: View {
                            help: "Save to Downloads as Markdown",
                            tint: saved ? Theme.green : Theme.textMute,
                            action: saveToDownloads)
-                ShareLink(item: message.content) {
+                ShareLink(item: shownText) {
                     Image(systemName: "square.and.arrow.up")
                         .font(.system(size: 11))
                         .foregroundStyle(Theme.textMute)
@@ -319,7 +325,7 @@ struct MessageRow: View {
                 .monospacedDigit()
                 .foregroundStyle(Theme.textDim)
             branchNav
-            if !message.content.isEmpty { actionCluster }
+            if !shownText.isEmpty { actionCluster }
         }
         .padding(.horizontal, Theme.Space.hair)
     }
@@ -366,7 +372,7 @@ struct MessageRow: View {
 
     /// Native macOS share menu, styled to match the other action icons.
     private var shareButton: some View {
-        ShareLink(item: message.content) {
+        ShareLink(item: shownText) {
             Image(systemName: "square.and.arrow.up")
                 .font(.system(size: 11))
                 .foregroundStyle(Theme.textMute)
@@ -379,7 +385,7 @@ struct MessageRow: View {
 
     private func copy() {
         NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(message.content, forType: .string)
+        NSPasteboard.general.setString(shownText, forType: .string)
         copied = true
         Task {
             try? await Task.sleep(for: .seconds(1.2))
@@ -396,7 +402,7 @@ struct MessageRow: View {
         f.dateFormat = "yyyy-MM-dd-HHmmss"
         let stamp = f.string(from: message.createdAt)
         let url = dir.appending(path: "message-\(stamp).md")
-        guard (try? message.content.write(to: url, atomically: true, encoding: .utf8)) != nil else { return }
+        guard (try? shownText.write(to: url, atomically: true, encoding: .utf8)) != nil else { return }
         saved = true
         NSWorkspace.shared.activateFileViewerSelecting([url])
         Task {
@@ -527,16 +533,18 @@ enum StreamingMarkdown {
     }
 }
 
-/// Lets the transcript skip rows that haven't changed. While a reply streams, the chat
-/// re-renders ~20×/s and rebuilds every row with fresh action closures, which made every
-/// finished message (long code blocks included) redraw too. Closures are ignored here;
+/// Lets the transcript skip rows that haven't changed. Each chat re-render rebuilds every
+/// row with fresh action closures, which made every finished message (long code blocks
+/// included) redraw too; while a reply streamed that happened ~20×/s, before streamed text
+/// moved into `LiveReply` (#81). Closures are ignored here;
 /// the message is compared by identity — edits to its own content still redraw the row
-/// through the model's observation tracking.
+/// through the model's observation tracking, as does a live reply's text.
 extension MessageRow: @MainActor Equatable {
     static func == (a: MessageRow, b: MessageRow) -> Bool {
         a.message === b.message
             && a.modelName == b.modelName
             && a.isLiveStreaming == b.isLiveStreaming
             && a.openArtifactID == b.openArtifactID
+            && a.live === b.live
     }
 }
