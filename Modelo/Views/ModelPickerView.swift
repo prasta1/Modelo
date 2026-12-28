@@ -479,7 +479,31 @@ private struct ModelPickerList: View {
             .filter { seen.insert($0.model.id).inserted }
     }
 
+    /// Every published offer, keyed by model id, for comparing one model across
+    /// providers (#79). Empty while prices are stale: day-old prices aren't compared.
+    private var offersByModel: [String: [ModelPricing.Offer]] {
+        guard pricesFresh else { return [:] }
+        let now = Date()
+        var index: [String: [ModelPricing.Offer]] = [:]
+        for item in groups.flatMap(\.models) {
+            guard let offer = ModelPricing.offer(for: item.model, kind: item.server.kind,
+                                                 provider: item.server.label, now: now) else { continue }
+            index[item.model.id.lowercased(), default: []].append(offer)
+        }
+        return index.filter { $0.value.count > 1 }
+    }
+
+    /// How `item`'s price compares with other providers listing the same model.
+    private func comparison(for item: DiscoveredModel,
+                            in offers: [String: [ModelPricing.Offer]]) -> ModelPricing.Comparison? {
+        guard let others = offers[item.model.id.lowercased()],
+              let mine = ModelPricing.offer(for: item.model, kind: item.server.kind,
+                                            provider: item.server.label, now: Date()) else { return nil }
+        return ModelPricing.compare(mine, with: others)
+    }
+
     @ViewBuilder private var content: some View {
+        let offers = offersByModel
         if isEmpty {
             emptyState(icon: "cube.transparent", text: "No models on any online server")
         } else if displayGroups.isEmpty && !cloudHintVisible && favoriteItems.isEmpty {
@@ -490,13 +514,13 @@ private struct ModelPickerList: View {
                     if !favoriteItems.isEmpty {
                         favoritesHeader
                         ForEach(favoriteItems) { item in
-                            modelRow(for: item)
+                            modelRow(for: item, offers: offers)
                         }
                     }
                     ForEach(displayGroups, id: \.server.id) { group in
                         groupHeader(group.server, count: group.models.count)
                         ForEach(group.models) { item in
-                            modelRow(for: item)
+                            modelRow(for: item, offers: offers)
                         }
                     }
                     if cloudHintVisible {
@@ -520,7 +544,8 @@ private struct ModelPickerList: View {
     }
 
     /// Builds a `ModelRow` wired to the shared loading/ejecting state.
-    private func modelRow(for item: DiscoveredModel) -> some View {
+    private func modelRow(for item: DiscoveredModel,
+                          offers: [String: [ModelPricing.Offer]]) -> some View {
         ModelRow(item: item,
                  isSelected: item.id == selection?.id,
                  isLoading: loadingID == item.id,
@@ -534,7 +559,8 @@ private struct ModelPickerList: View {
                     }
                  },
                  onNewChat: onNewChat,
-                 showPrices: pricesFresh) {
+                 showPrices: pricesFresh,
+                 comparison: comparison(for: item, in: offers)) {
             loadingID = item.id
             onSelect(item)
             Task { @MainActor in
@@ -743,6 +769,8 @@ private struct ModelRow: View {
     let onNewChat: (() -> Void)?
     /// False once the picker's prices are over a day old; they hide rather than mislead.
     let showPrices: Bool
+    /// How this model's price compares with other providers listing it (#79).
+    let comparison: ModelPricing.Comparison?
     let onSelect: () -> Void
     @State private var hovering = false
     @Environment(FavoritesStore.self) private var favorites
@@ -777,6 +805,24 @@ private struct ModelRow: View {
         }
     }
 
+    /// One quiet line under the price: whether another connected provider sells the
+    /// same model for less. Only providers' own published prices are compared.
+    @ViewBuilder private func comparisonLine(_ comparison: ModelPricing.Comparison) -> some View {
+        switch comparison {
+        case .cheapest:
+            pill("CHEAPEST", color: Theme.green)
+                .help("No other connected provider lists this model for less")
+        case .cheaperOn(let offer):
+            Text("cheaper on \(offer.provider): " + ModelPricing.priceText(input: offer.input, output: offer.output))
+                .font(Theme.mono(10)).foregroundStyle(Theme.textDim)
+                .lineLimit(1)
+        case .alsoOn(let offer):
+            Text("also on \(offer.provider): " + ModelPricing.priceText(input: offer.input, output: offer.output))
+                .font(Theme.mono(10)).foregroundStyle(Theme.textFaint)
+                .lineLimit(1)
+        }
+    }
+
     private func pill(_ text: String, color: Color) -> some View {
         Text(text)
             .font(Theme.mono(9, weight: .semibold))
@@ -805,6 +851,7 @@ private struct ModelRow: View {
                         .help(model.contextHelp ?? "")
                 }
                 if let priceLabel { priceLine(priceLabel) }
+                if let comparison { comparisonLine(comparison) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
