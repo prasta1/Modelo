@@ -49,6 +49,7 @@ enum OpenRouterCatalog {
         model.inputPricePerM = input
         model.outputPricePerM = output
         if free { model.freeUntil = e.expiration_date.flatMap(dayFormatter.date(from:)) }
+        model.createdAt = e.created.map { Date(timeIntervalSince1970: TimeInterval($0)) }
         return model
     }
 
@@ -68,6 +69,8 @@ enum OpenRouterCatalog {
         let architecture: Architecture?
         let supported_parameters: [String]?
         let expiration_date: String?
+        /// Unix seconds when the model was added to the list.
+        let created: Int?
     }
     private struct Pricing: Decodable { let prompt: String?; let completion: String? }
     private struct Architecture: Decodable {

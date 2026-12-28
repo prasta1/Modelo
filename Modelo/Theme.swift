@@ -166,6 +166,22 @@ struct Chip: View {
     }
 }
 
+/// NEW / POPULAR badges (#18), shared by the Models table and the inspector.
+struct ModelBadgeChips: View {
+    let model: LMStudioModel
+
+    var body: some View {
+        if ModelBadges.isNew(model, now: Date()) {
+            Chip(text: "new", tint: Theme.Palette.live)
+                .help("Added by the provider in the last 60 days")
+        }
+        if ModelBadges.isPopular(model) {
+            Chip(text: "popular", tint: Theme.amber)
+                .help("A model family people often start with (hand-picked list)")
+        }
+    }
+}
+
 /// Capability chips for a model. Shared by the picker trigger and the chat header
 /// so the two presentations never drift apart.
 struct CapabilityChips: View {

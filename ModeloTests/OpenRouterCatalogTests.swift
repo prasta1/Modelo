@@ -21,6 +21,13 @@ final class OpenRouterCatalogTests: XCTestCase {
         XCTAssertTrue(m.supportsVision)    // image in input_modalities -> type "vlm"
     }
 
+    func test_createdBecomesCreatedAt() throws {
+        let json = #"{"data":[{"id":"x/new","created":1798000000},{"id":"x/undated"}]}"#
+        let ms = try models(json)
+        XCTAssertEqual(ms.first?.createdAt, Date(timeIntervalSince1970: 1_798_000_000))
+        XCTAssertNil(ms.last?.createdAt)
+    }
+
     func test_freeByZeroPricing() throws {
         let json = #"{"data":[{"id":"x/y","context_length":8192,"pricing":{"prompt":"0","completion":"0"},"architecture":{"input_modalities":["text"]},"supported_parameters":[]}]}"#
         let m = try XCTUnwrap(models(json).first)

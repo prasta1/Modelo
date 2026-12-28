@@ -494,6 +494,7 @@ struct ModelTableRow: View {
                     .font(Theme.metric(13))
                     .foregroundStyle(isSelected ? Theme.amberName : Theme.textMid)
                     .lineLimit(1)
+                ModelBadgeChips(model: model)
                 if isPinned {
                     Image(systemName: "pin.fill")
                         .font(.system(size: 9))
