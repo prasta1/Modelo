@@ -82,13 +82,16 @@ private struct LoadedTile: View {
                         ejecting = false
                     }
                 } label: {
-                    if ejecting {
-                        ProgressView().controlSize(.mini).scaleEffect(0.7)
-                    } else {
-                        Image(systemName: "eject.fill")
-                            .font(.system(size: 9))
-                            .foregroundStyle(Theme.textMute)
+                    Group {
+                        if ejecting {
+                            ProgressView().controlSize(.mini).scaleEffect(0.7)
+                        } else {
+                            Image(systemName: "eject.fill")
+                                .font(.system(size: 9))
+                                .foregroundStyle(Theme.textMute)
+                        }
                     }
+                    .hitTarget()
                 }
                 .buttonStyle(.plain)
                 .disabled(ejecting)

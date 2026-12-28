@@ -166,6 +166,15 @@ struct Chip: View {
     }
 }
 
+extension View {
+    /// Grows a small control's clickable area to at least `side`×`side` points without
+    /// changing how it looks (#41). Apply to a plain button's label: a plain button
+    /// otherwise answers clicks only on the glyph itself, often 9–10pt.
+    func hitTarget(_ side: CGFloat = 24) -> some View {
+        frame(minWidth: side, minHeight: side).contentShape(Rectangle())
+    }
+}
+
 /// NEW / POPULAR badges (#18), shared by the Models table and the inspector.
 struct ModelBadgeChips: View {
     let model: LMStudioModel

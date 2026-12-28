@@ -811,7 +811,7 @@ private struct ModelRow: View {
             // Actions appear on hover only; a favorite's filled star and an in-flight
             // spinner stay visible because they're state, not controls. Fixed frames
             // keep the name column stable whether or not anything renders.
-            Group { if hovering || isFavorite { starButton } }.frame(width: 20)
+            Group { if hovering || isFavorite { starButton } }.frame(width: 24)
             Group { if hovering || busy { actionArea } }.frame(width: 52, alignment: .trailing)
         }
         .padding(.horizontal, Theme.Space.snug).padding(.vertical, Theme.Space.s)
@@ -855,6 +855,7 @@ private struct ModelRow: View {
                 Image(systemName: "eject.fill")
                     .font(.system(size: 9))
                     .foregroundStyle(Theme.textMute)
+                    .hitTarget()
             }
             .buttonStyle(.plain)
             .help("Unload model")
@@ -887,6 +888,7 @@ private struct ModelRow: View {
             Image(systemName: isFav ? "star.fill" : "star")
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(isFav ? Theme.amber : Theme.textDim)
+                .hitTarget()
         }
         .buttonStyle(.plain)
         .help(isFav ? "Remove from favorites" : "Add to favorites")
