@@ -308,6 +308,8 @@ struct ModeloApp: App {
 
     @MainActor private func startMonitoring() async {
         let all = (try? ModelContext(container).fetch(FetchDescriptor<Server>())) ?? []
+        // Read API keys off the main thread before anything builds an Endpoint (#24).
+        await KeychainStore().preload(accounts: KeychainStore.appAccounts(servers: all))
         let servers = all.filter { !$0.isPaused }
         reachabilityMonitor.start(servers: servers)
         serverMonitor.start(servers: servers, registry: registry)
