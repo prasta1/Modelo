@@ -55,6 +55,8 @@ struct LoadedModelRow: View {
                             Image(systemName: "pin.slash")
                                 .font(.system(size: 10, weight: .medium))
                                 .foregroundStyle(Theme.Palette.inkDim)
+                                // Next to New Chat: a missed pin mustn't start a chat (#41).
+                                .hitTarget()
                         }
                         .buttonStyle(.plain)
                         .help("Unpin model (allow eviction)")
@@ -64,6 +66,8 @@ struct LoadedModelRow: View {
                             Image(systemName: "pin")
                                 .font(.system(size: 10, weight: .medium))
                                 .foregroundStyle(Theme.Palette.inkDim)
+                                // Next to New Chat: a missed pin mustn't start a chat (#41).
+                                .hitTarget()
                         }
                         .buttonStyle(.plain)
                         .help("Pin model (prevent auto-eviction)")

@@ -395,6 +395,7 @@ final class ModelCatalogViewModel {
 
     private func applyFilters(_ models: [DiscoveredModel]) -> [DiscoveredModel] {
         let terms = parseQuery(searchQuery)
+        let now = Date()
         return models.filter { item in
             let m = item.model
             // Chip filters
@@ -402,6 +403,7 @@ final class ModelCatalogViewModel {
             if activeFilters.contains("tools")  && !m.supportsToolUse                     { return false }
             if activeFilters.contains("vision") && !m.supportsVision                      { return false }
             if activeFilters.contains("reason") && !m.supportsThinking                    { return false }
+            if activeFilters.contains("new")    && !ModelBadges.isNew(m, now: now)        { return false }
             if activeFilters.contains("favs")   && !favoriteIDs.contains(item.id)         { return false }
 
             // Query terms

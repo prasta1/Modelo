@@ -485,6 +485,7 @@ struct ModelTableRow: View {
                 Image(systemName: isFavorite ? "star.fill" : "star")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(isFavorite ? Theme.amber : Theme.textFaint)
+                    .hitTarget(Col.star)
             }
             .buttonStyle(.plain)
             .frame(width: Col.star)
@@ -496,6 +497,7 @@ struct ModelTableRow: View {
                     .font(Theme.metric(13))
                     .foregroundStyle(isSelected ? Theme.amberName : Theme.textMid)
                     .lineLimit(1)
+                ModelBadgeChips(model: model)
                 if isPinned {
                     Image(systemName: "pin.fill")
                         .font(.system(size: 9))
@@ -551,13 +553,16 @@ struct ModelTableRow: View {
                         ejecting = false
                     }
                 } label: {
-                    if ejecting {
-                        ProgressView().controlSize(.mini).scaleEffect(0.7)
-                    } else {
-                        Image(systemName: "eject.fill")
-                            .font(.system(size: 9))
-                            .foregroundStyle(Theme.textMute)
+                    Group {
+                        if ejecting {
+                            ProgressView().controlSize(.mini).scaleEffect(0.7)
+                        } else {
+                            Image(systemName: "eject.fill")
+                                .font(.system(size: 9))
+                                .foregroundStyle(Theme.textMute)
+                        }
                     }
+                    .hitTarget()
                 }
                 .buttonStyle(.plain)
                 .disabled(ejecting)

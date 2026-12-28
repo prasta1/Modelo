@@ -99,6 +99,7 @@ private struct DetailPanel: View {
 
                     // Capability chips
                     HStack(spacing: Theme.Space.xs) {
+                        ModelBadgeChips(model: m)
                         if m.isFree           { Chip(text: "free",   tint: Theme.green) }
                         if m.supportsToolUse {
                             Chip(text: m.toolUseVerified ? "tools" : "tools?", tint: Theme.amber)

@@ -103,6 +103,9 @@ struct LMStudioModel: Identifiable, Decodable, Hashable {
     /// For a `:free` variant, the paid version's prices when the same list has it.
     var normalInputPricePerM: Double? = nil
     var normalOutputPricePerM: Double? = nil
+    /// When the provider added the model to its list (OpenRouter's `created`). Drives the
+    /// NEW badge; nil for providers that don't say. Not part of the LM Studio wire format.
+    var createdAt: Date? = nil
 
     private enum CodingKeys: String, CodingKey {
         case id, object, type, arch, quantization, state, publisher
