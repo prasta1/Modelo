@@ -86,6 +86,7 @@ struct ContentView: View {
     @Environment(ServerMonitor.self) private var monitor
     @Environment(GPUMonitor.self) private var gpuMonitor
     @Environment(ReachabilityMonitor.self) private var reachability
+    @Environment(PrometheusMonitor.self) private var prometheusMonitor
     @Environment(\.modelContext) private var context
     @Environment(ProjectStore.self) private var projectStore
     @Environment(RotationStore.self) private var rotationStore
@@ -227,6 +228,9 @@ struct ContentView: View {
             // added, removed, or (un)paused at runtime kept the stale launch-time probe
             // set until relaunch — paused servers kept getting probed forever.
             reachability.start(servers: activeServers)
+            // Same for Prometheus scraping: pausing a server stops it, and a new
+            // Prometheus URL is picked up without a relaunch (#51).
+            prometheusMonitor.start(servers: activeServers)
             await refreshModels()
         }
         .background(WindowAccessor { hostWindow = $0 }.frame(width: 0, height: 0))
@@ -562,7 +566,7 @@ struct ContentView: View {
     /// Re-discover when a server is added/edited/removed (or comes online), not just
     /// when the online set changes — so a newly-configured server's models appear.
     private var serverDiscoveryKey: String {
-        servers.map { "\($0.id)|\($0.host)|\($0.port)|\($0.kindRaw)|\(registry.isOnline($0))|\($0.metricsAgentURL ?? "")|\($0.localGPU)|\($0.isPaused)" }
+        servers.map { "\($0.id)|\($0.host)|\($0.port)|\($0.kindRaw)|\(registry.isOnline($0))|\($0.metricsAgentURL ?? "")|\($0.prometheusURL ?? "")|\($0.localGPU)|\($0.isPaused)" }
             .joined(separator: ",")
     }
 
