@@ -20,6 +20,9 @@ final class ChatSession {
     /// Set while a mutating tool call is waiting on the user's approval; the chat view
     /// observes this and shows an approval card. `resume` continues the paused turn.
     var pendingApproval: PendingApproval?
+    /// The reply streaming in the current round, or nil between rounds. Its text reaches
+    /// `Message.content` only when the round ends (see `LiveReply`).
+    private(set) var liveReply: LiveReply?
 
     /// Default cap on agentic tool rounds per turn, used when a session doesn't
     /// specify one. Mirrors the `globalMaxToolRounds` UserDefaults default.
@@ -280,7 +283,7 @@ final class ChatSession {
                          firstAssistant: Message?,
                          titleOnFirstExchange: Bool) async {
         isStreaming = true
-        defer { isStreaming = false }
+        defer { isStreaming = false; liveReply = nil }
 
         // Summarize older turns first if the chat is near the window (§1.5).
         await compactIfNeeded(conversation, server: server, contextWindow: contextWindow)
@@ -327,6 +330,13 @@ final class ChatSession {
 
             var toolCalls: [ToolCall] = []
             var roundCompletion = 0
+            // Streamed text collects here, not in `assistant.content` (#81).
+            let live = LiveReply(message: assistant)
+            liveReply = live
+            // Buffer incoming tokens and flush to the observable reply at ~20fps rather
+            // than on every character. This prevents SwiftUI from scheduling a full
+            // layout pass for each token, which was the primary source of latency.
+            var pendingContent = ""
             do {
                 // Active root→leaf path with any compaction applied: the system prompt
                 // carries the summary, and only post-cutoff turns are sent (§1.5). The
@@ -342,10 +352,6 @@ final class ChatSession {
                     systemPrompt: system,
                     sampling: sampling,
                     tools: toolSpecs?.isEmpty == true ? nil : toolSpecs)
-                // Buffer incoming tokens and flush to the observable property at ~20fps
-                // rather than on every character. This prevents SwiftUI from scheduling a
-                // full layout pass for each token, which was the primary source of latency.
-                var pendingContent = ""
                 var lastFlushDate: Date? = nil
                 for try await event in stream {
                     // User-initiated stop (the wrapping Task was cancelled): keep what
@@ -362,7 +368,8 @@ final class ChatSession {
                         let shouldFlush = lastFlushDate == nil
                             || now.timeIntervalSince(lastFlushDate!) >= 0.05
                         if shouldFlush {
-                            assistant.content += pendingContent
+                            // A finished artifact is saved at once so the panel can open it.
+                            if live.append(pendingContent) { assistant.content = live.text }
                             pendingContent = ""
                             lastFlushDate = now
                         }
@@ -375,11 +382,12 @@ final class ChatSession {
                         errorText = text
                     }
                 }
-                // Flush any tokens buffered since the last 50ms window.
-                if !pendingContent.isEmpty {
-                    assistant.content += pendingContent
-                }
+                // Flush any tokens buffered since the last 50ms window, then save the
+                // round's text into the message once (also reached on a user stop).
+                commit(live, pending: pendingContent)
             } catch {
+                // Keep whatever streamed before the failure.
+                commit(live, pending: pendingContent)
                 // Name the server and model: the message alone can't be traced back
                 // to an endpoint, and provider wording ("User not found.") gives no
                 // hint which one answered.
@@ -545,6 +553,15 @@ final class ChatSession {
         // The reply landed — let the view surface a notification if the user has
         // moved on to another chat or app (reached only on normal completion).
         onTurnCompleted?()
+    }
+
+    /// Ends a round's live reply: appends the last buffered tokens and writes the text
+    /// into its message, the only mid-turn write of `Message.content` besides a closed
+    /// artifact (see `LiveReply`). Clearing `liveReply` hands the row back to the message.
+    private func commit(_ live: LiveReply, pending: String) {
+        live.append(pending)
+        if live.message.content != live.text { live.message.content = live.text }
+        if liveReply === live { liveReply = nil }
     }
 
     /// Cancels the in-flight title run, if any. Called when the owning view goes

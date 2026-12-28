@@ -1,10 +1,9 @@
 import XCTest
 @testable import Modelo
 
-/// While a reply streams, the transcript re-renders ~20×/s and rebuilds every row with
-/// fresh action closures. Rows compare equal unless something they display changed, so
-/// finished messages are skipped (their own content changes still redraw them, via the
-/// model's observation tracking).
+/// Each transcript re-render rebuilds every row with fresh action closures. Rows compare
+/// equal unless something they display changed, so finished messages are skipped (their
+/// own content changes still redraw them, via the model's observation tracking).
 @MainActor
 final class MessageRowEquatableTests: XCTestCase {
     private let msg = Message(role: .assistant, content: "Long finished reply")
@@ -22,5 +21,13 @@ final class MessageRowEquatableTests: XCTestCase {
         XCTAssertNotEqual(base, MessageRow(message: msg, modelName: "other"))
         XCTAssertNotEqual(base, MessageRow(message: Message(role: .assistant, content: "Long finished reply"),
                                            modelName: "m"))
+        XCTAssertNotEqual(base, MessageRow(message: msg, modelName: "m", live: LiveReply(message: msg)))
+    }
+
+    func test_liveReplyComparesByIdentity() {
+        let live = LiveReply(message: msg)
+        XCTAssertEqual(MessageRow(message: msg, live: live), MessageRow(message: msg, live: live))
+        XCTAssertNotEqual(MessageRow(message: msg, live: live),
+                          MessageRow(message: msg, live: LiveReply(message: msg)))
     }
 }
