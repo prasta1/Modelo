@@ -48,4 +48,41 @@ struct ConversationGroupingTests {
         #expect(buckets.count == 1)
         #expect(buckets.first?.title == "Today")
     }
+
+    // MARK: Project chats (#72)
+
+    private func projectChat(_ path: String?, title: String = "c") -> Conversation {
+        let c = Conversation(modelID: "m", serverID: nil)
+        c.title = title
+        c.projectPath = path
+        return c
+    }
+
+    @Test func projectChats_groupUnderTheirProject_restStayInTheList() {
+        let a1 = projectChat("/work/app", title: "a1")
+        let plain = projectChat(nil, title: "plain")
+        let a2 = projectChat("/work/app/", title: "a2")   // trailing slash, same project
+        let other = projectChat("/work/lib", title: "other")
+        let split = ConversationGrouping.projectChats([a1, plain, a2, other],
+                                                      projectPaths: ["/work/app", "/work/lib"])
+        #expect(split.byProject["/work/app"]?.map(\.title) == ["a1", "a2"])
+        #expect(split.byProject["/work/lib"]?.map(\.title) == ["other"])
+        #expect(split.rest.map(\.title) == ["plain"])
+    }
+
+    /// Removing a project from the sidebar puts its chats back in the main list.
+    @Test func projectChats_unknownProject_staysInTheList() {
+        let orphan = projectChat("/gone", title: "orphan")
+        let split = ConversationGrouping.projectChats([orphan], projectPaths: ["/work/app"])
+        #expect(split.byProject.isEmpty)
+        #expect(split.rest.map(\.title) == ["orphan"])
+    }
+
+    /// Pinned chats keep their Pinned spot rather than moving under the project.
+    @Test func projectChats_pinned_staysInTheList() {
+        let pinned = projectChat("/work/app", title: "pinned")
+        pinned.isPinned = true
+        let split = ConversationGrouping.projectChats([pinned], projectPaths: ["/work/app"])
+        #expect(split.rest.map(\.title) == ["pinned"])
+    }
 }
