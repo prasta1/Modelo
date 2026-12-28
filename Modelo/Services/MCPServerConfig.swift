@@ -12,15 +12,21 @@ struct MCPServerConfig: Codable, Identifiable, Sendable {
     /// Keys are env var names; empty-string values are stored but not passed to the process.
     var env: [String: String]
     var isEnabled: Bool
+    /// The bundled catalog or MCP Registry entry this server was added from (its
+    /// `MCPCatalogEntry.id`); nil for servers added by hand. Optional, so configs saved
+    /// before it existed still decode.
+    var catalogID: String?
 
     init(id: UUID = UUID(), name: String, command: String = "npx",
-         arguments: [String] = [], env: [String: String] = [:], isEnabled: Bool = true) {
+         arguments: [String] = [], env: [String: String] = [:], isEnabled: Bool = true,
+         catalogID: String? = nil) {
         self.id = id
         self.name = name
         self.command = command
         self.arguments = arguments
         self.env = env
         self.isEnabled = isEnabled
+        self.catalogID = catalogID
     }
 
     /// The full command line as a single string — displayed in the settings row.
@@ -46,13 +52,27 @@ extension MCPServerConfig {
 
 // MARK: - Discovery catalog
 
-/// What a catalog entry needs before it can actually connect — surfaced as a hint
-/// in the discovery UI. `MCPServerConfig` has no env-var field yet, so `.needsKey`
-/// servers are prefilled but the user must supply the secret another way.
+/// What a catalog entry needs before it can actually connect, shown as a hint in the
+/// discovery UI. For `.needsKey`, `makeConfig` pre-seeds the named env vars empty so
+/// their fields appear in the server's settings row, ready to fill in.
 enum MCPSetup: Equatable, Sendable {
     case none
     case needsPath                    // point it at a folder / db / repo
     case needsKey(envs: [String])     // requires API keys in the named env vars
+}
+
+/// The discovery catalog's categories, in the order their filter pills appear.
+enum MCPCategory: String, CaseIterable, Sendable {
+    case dev = "Dev"
+    case data = "Data"
+    case web = "Web"
+    case files = "Files"
+    case reasoning = "Reasoning"
+    case productivity = "Productivity"
+    case comms = "Comms"
+    case crm = "CRM"
+    case ai = "AI/ML"
+    case mac = "Mac"
 }
 
 /// One known MCP server in the bundled discovery catalog. Converts to a
@@ -61,7 +81,8 @@ struct MCPCatalogEntry: Identifiable, Sendable {
     let id: String                 // stable slug, e.g. "github"
     let name: String               // "GitHub"
     let summary: String            // one-line description
-    let category: String           // "Files" / "Web" / "Dev" …
+    /// nil for MCP Registry hits, which are listed in their own section.
+    let category: MCPCategory?
     let command: String            // "npx" / "uvx"
     let arguments: [String]
     let setup: MCPSetup
@@ -76,11 +97,11 @@ struct MCPCatalogEntry: Identifiable, Sendable {
             for envVar in envVars { envDict[envVar] = "" }
         }
         return MCPServerConfig(name: name, command: command, arguments: arguments,
-                               env: envDict, isEnabled: isEnabled)
+                               env: envDict, isEnabled: isEnabled, catalogID: id)
     }
 
     /// Lowercased haystack for substring search.
-    var searchText: String { "\(name) \(summary) \(category)".lowercased() }
+    var searchText: String { "\(name) \(summary) \(category?.rawValue ?? "")".lowercased() }
 }
 
 /// The built-in, hand-curated catalog of well-known MCP servers, each carrying the
@@ -91,82 +112,112 @@ struct BundledMCPCatalog: Sendable {
     static let entries: [MCPCatalogEntry] = [
         MCPCatalogEntry(id: "filesystem", name: "Filesystem",
             summary: "Sandboxed read/write access to a folder.",
-            category: "Files", command: "npx",
+            category: .files, command: "npx",
             arguments: ["-y", "@modelcontextprotocol/server-filesystem", NSHomeDirectory()],
             setup: .needsPath),
         MCPCatalogEntry(id: "markitdown", name: "MarkItDown",
             summary: "Convert PDF, Office, and other documents to markdown.",
-            category: "Files", command: "uvx",
+            category: .files, command: "uvx",
             arguments: ["markitdown-mcp"],
             setup: .none),
         MCPCatalogEntry(id: "memory", name: "Memory",
             summary: "Persistent knowledge-graph memory across chats.",
-            category: "Reasoning", command: "npx",
+            category: .reasoning, command: "npx",
             arguments: ["-y", "@modelcontextprotocol/server-memory"],
             setup: .none),
         MCPCatalogEntry(id: "sequential-thinking", name: "Sequential Thinking",
             summary: "A structured step-by-step reasoning scratchpad.",
-            category: "Reasoning", command: "npx",
+            category: .reasoning, command: "npx",
             arguments: ["-y", "@modelcontextprotocol/server-sequential-thinking"],
             setup: .none),
         MCPCatalogEntry(id: "fetch", name: "Fetch",
             summary: "Fetch a URL and convert it to clean markdown.",
-            category: "Web", command: "uvx",
+            category: .web, command: "uvx",
             arguments: ["mcp-server-fetch"],
             setup: .none),
         MCPCatalogEntry(id: "playwright", name: "Playwright",
             summary: "Drive a real browser via its accessibility tree — navigate, click, extract.",
-            category: "Web", command: "npx",
+            category: .web, command: "npx",
             arguments: ["-y", "@playwright/mcp@latest"],
             setup: .none),
         MCPCatalogEntry(id: "git", name: "Git",
             summary: "Inspect a local git repository — log, diff, show.",
-            category: "Dev", command: "uvx",
+            category: .dev, command: "uvx",
             arguments: ["mcp-server-git", "--repository", NSHomeDirectory()],
             setup: .needsPath),
         MCPCatalogEntry(id: "context7", name: "Context7",
             summary: "Up-to-date documentation for libraries and frameworks.",
-            category: "Dev", command: "npx",
+            category: .dev, command: "npx",
             arguments: ["-y", "@upstash/context7-mcp"],
             setup: .none),
         MCPCatalogEntry(id: "github", name: "GitHub",
             summary: "Official GitHub server — repos, issues, PRs. Install: brew install github-mcp-server.",
-            category: "Dev", command: "github-mcp-server",
+            category: .dev, command: "github-mcp-server",
             arguments: ["stdio"],
             setup: .needsKey(envs: ["GITHUB_PERSONAL_ACCESS_TOKEN"])),
+        MCPCatalogEntry(id: "postgres", name: "Postgres",
+            summary: "Query a PostgreSQL database, explain plans, and check index health. Read-only; change --access-mode to unrestricted to allow writes.",
+            category: .data, command: "uvx",
+            arguments: ["postgres-mcp", "--access-mode=restricted"],
+            setup: .needsKey(envs: ["DATABASE_URI"])),
+        MCPCatalogEntry(id: "sqlite", name: "SQLite",
+            summary: "Query and inspect a local SQLite database file.",
+            category: .data, command: "npx",
+            arguments: ["-y", "mcp-sqlite", NSHomeDirectory() + "/database.db"],
+            setup: .needsPath),
+        MCPCatalogEntry(id: "docker", name: "Docker",
+            summary: "List, run, and manage containers, images, volumes, and networks. Needs Docker running.",
+            category: .dev, command: "uvx",
+            arguments: ["mcp-server-docker"],
+            setup: .none),
+        MCPCatalogEntry(id: "sentry", name: "Sentry",
+            summary: "Look up Sentry issues, errors, and stack traces. Opens a browser for OAuth on first use.",
+            category: .dev, command: "npx",
+            arguments: ["-y", "mcp-remote", "https://mcp.sentry.dev/mcp"],
+            setup: .none),
+        MCPCatalogEntry(id: "chrome-devtools", name: "Chrome DevTools",
+            summary: "Debug pages in Chrome: console, network, performance traces, and screenshots.",
+            category: .dev, command: "npx",
+            arguments: ["-y", "chrome-devtools-mcp@latest"],
+            setup: .none),
+        MCPCatalogEntry(id: "brave-search", name: "Brave Search",
+            summary: "Web, news, and image search through the Brave Search API. Modelo's built-in web search (Firecrawl) needs no server.",
+            category: .web, command: "npx",
+            arguments: ["-y", "@brave/brave-search-mcp-server"],
+            setup: .needsKey(envs: ["BRAVE_API_KEY"])),
         MCPCatalogEntry(id: "apple-mcp", name: "Apple Apps",
             summary: "Notes, Reminders, Calendar, Messages, and Maps. Requires Bun; prompts for Automation access.",
-            category: "Mac", command: "bunx",
+            category: .mac, command: "bunx",
             arguments: ["apple-mcp"],
             setup: .none),
         MCPCatalogEntry(id: "notion", name: "Notion",
-            summary: "Read and write Notion pages, databases, and blocks via the official Notion API.",
-            category: "Dev", command: "npx",
+            summary: "Read and write Notion pages, databases, and blocks. Needs an internal integration token (ntn_…) from notion.so/profile/integrations.",
+            category: .productivity, command: "npx",
             arguments: ["-y", "@notionhq/notion-mcp-server"],
-            setup: .needsKey(envs: ["OPENAPI_MCP_HEADERS"])),
+            setup: .needsKey(envs: ["NOTION_TOKEN"])),
         MCPCatalogEntry(id: "linear", name: "Linear",
             summary: "Find, create, and update Linear issues, projects, and comments. Opens a browser for OAuth on first use.",
-            category: "Dev", command: "npx",
+            category: .productivity, command: "npx",
             arguments: ["-y", "mcp-remote", "https://mcp.linear.app/mcp"],
             setup: .none),
         MCPCatalogEntry(id: "slack", name: "Slack",
             summary: "Search channels, read threads, and send Slack messages. Opens a browser for OAuth on first use.",
-            category: "Dev", command: "npx",
+            category: .comms, command: "npx",
             arguments: ["-y", "mcp-remote", "https://mcp.slack.com/mcp"],
             setup: .none),
         MCPCatalogEntry(id: "hubspot", name: "HubSpot",
             summary: "Read and write HubSpot CRM contacts, deals, and engagements. Opens a browser for OAuth on first use.",
-            category: "Dev", command: "npx",
+            category: .crm, command: "npx",
             arguments: ["-y", "mcp-remote", "https://mcp.hubspot.com"],
             setup: .none),
         MCPCatalogEntry(id: "huggingface", name: "Hugging Face",
             summary: "Browse models, datasets, and Spaces on Hugging Face Hub. Opens a browser for OAuth on first use.",
-            category: "Dev", command: "npx",
+            category: .ai, command: "npx",
             arguments: ["-y", "mcp-remote", "https://huggingface.co/mcp"],
             setup: .none),
         MCPCatalogEntry(id: "gdrive", name: "Google Drive",
             summary: "Search and read Google Drive files (Docs → Markdown, Sheets → CSV). Requires a Google Cloud OAuth keys file; set GDRIVE_OAUTH_PATH to its path.",
-            category: "Files", command: "npx",
+            category: .files, command: "npx",
             arguments: ["-y", "@modelcontextprotocol/server-gdrive"],
             setup: .needsKey(envs: ["GDRIVE_OAUTH_PATH"])),
     ]
@@ -220,7 +271,7 @@ struct MCPRegistrySearch: Sendable {
             id: server.name,
             name: displayName,
             summary: server.description ?? "",
-            category: "Registry",
+            category: nil,
             command: command,
             arguments: arguments,
             setup: requiredEnvs.isEmpty ? .none : .needsKey(envs: requiredEnvs))
