@@ -216,14 +216,16 @@ private struct TableColumnHeader: View {
                     }
                 }
             } label: {
+                // Price sorts flatten the list too, but belong to the Price header.
+                let metricSort = metricsKeys.contains(vm.sortKey)
                 HStack(spacing: 4) {
-                    Text(vm.isFlattened ? metricsKeyLabel(vm.sortKey) : "Metrics")
+                    Text(metricSort ? metricsKeyLabel(vm.sortKey) : "Metrics")
                     Image(systemName: vm.sortDescending ? "chevron.down" : "chevron.up")
                         .font(.system(size: 7, weight: .semibold))
                 }
                 .font(Theme.label(10))
                 .tracking(0.8)
-                .foregroundStyle(vm.isFlattened ? Theme.amber : Theme.textFaint)
+                .foregroundStyle(metricSort ? Theme.amber : Theme.textFaint)
             }
             .menuStyle(.button)
             .menuIndicator(.hidden)
@@ -231,12 +233,10 @@ private struct TableColumnHeader: View {
             .frame(width: Col.metrics, alignment: .trailing)
             .help("Sort by size, context, speed, or usage")
 
-            Text("Price")
-                .font(Theme.label(10))
-                .tracking(0.8)
-                .foregroundStyle(Theme.textFaint)
+            sortBtn("Price", key: .price)
                 .frame(width: Col.price, alignment: .trailing)
-                .help("Per million tokens: input · output, from the provider's own list")
+                .help("Per million tokens: input · output, from the provider's own list. "
+                      + "Sorts by the output price; models with no current price sort last.")
 
             // All spare width pools after the metrics group so the content
             // cluster stays left rather than pushing metrics to the window edge.
@@ -260,7 +260,8 @@ private struct TableColumnHeader: View {
         let text = isActive ? (vm.sortDescending ? "\(label) ▾" : "\(label) ▴") : label
         Button {
             if vm.sortKey == key { vm.sortDescending.toggle() }
-            else { vm.sortKey = key; vm.sortDescending = true }
+            // Price starts cheapest-first; everything else starts at the top of its scale.
+            else { vm.sortKey = key; vm.sortDescending = key != .price }
         } label: {
             Text(text)
                 .font(Theme.label(10))
@@ -282,6 +283,7 @@ private struct TableColumnHeader: View {
         case .speed:   "Speed"
         case .used:    "Used"
         case .name:    "Name"
+        case .price:   "Price"
         }
     }
 }

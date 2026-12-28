@@ -89,6 +89,57 @@ enum ModelPricing {
         return f
     }()
 
+    // MARK: - Comparing providers (#79)
+
+    /// One provider's published price for a model, per million tokens. A live free
+    /// promo is an offer at $0.
+    struct Offer: Equatable {
+        let provider: String
+        let input: Double
+        let output: Double
+
+        /// No dearer on either price and cheaper on at least one.
+        func beats(_ other: Offer) -> Bool {
+            input <= other.input && output <= other.output
+                && (input < other.input || output < other.output)
+        }
+    }
+
+    /// How one provider's price for a model stands against the others listing it.
+    enum Comparison: Equatable {
+        /// Cheaper than every other provider.
+        case cheapest
+        /// Another provider is cheaper on both prices (the cheapest of those).
+        case cheaperOn(Offer)
+        /// Neither side wins on both prices: cheaper input on one, cheaper output on
+        /// the other. Shows the provider with the lowest output price.
+        case alsoOn(Offer)
+    }
+
+    /// This row's offer, or nil when it shows no price (local, unpublished, ended).
+    static func offer(for model: LMStudioModel, kind: ServerKind, provider: String, now: Date) -> Offer? {
+        switch label(for: model, kind: kind, now: now) {
+        case .price(let input, let output)?: return Offer(provider: provider, input: input, output: output)
+        case .free?:                         return Offer(provider: provider, input: 0, output: 0)
+        case .local?, nil:                   return nil
+        }
+    }
+
+    /// Compares `mine` with the same model's offers from other providers. Nil when no
+    /// other provider publishes a price for it, or when they all charge the same.
+    static func compare(_ mine: Offer, with others: [Offer]) -> Comparison? {
+        let others = others.filter { $0.provider != mine.provider }
+        guard !others.isEmpty else { return nil }
+        if others.allSatisfy({ mine.beats($0) }) { return .cheapest }
+        if let better = others.filter({ $0.beats(mine) }).min(by: { $0.output < $1.output }) {
+            return .cheaperOn(better)
+        }
+        // Mixed only: a provider this one beats outright, or one at the same prices, says nothing.
+        let mixed = others.filter { !mine.beats($0) && ($0.input != mine.input || $0.output != mine.output) }
+        guard let alt = mixed.min(by: { $0.output < $1.output }) else { return nil }
+        return .alsoOn(alt)
+    }
+
     static func needsRefresh(refreshedAt: Date?, now: Date) -> Bool {
         guard let refreshedAt else { return true }
         return now.timeIntervalSince(refreshedAt) > refreshAfter

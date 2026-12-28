@@ -197,25 +197,56 @@ struct SidebarView: View {
                 if projectStore.projects.isEmpty {
                     emptyLabel("No projects yet")
                 } else {
+                    let split = projectSplit
                     ForEach(projectStore.projects) { project in
-                        projectRow(project)
+                        let chats = split.byProject[ConversationGrouping.normalizedPath(project.path)] ?? []
+                        projectRow(project, chats: chats)
                             .contextMenu {
                                 Button(role: .destructive) {
                                     if case .project(let id) = route, id == project.id { route = nil }
                                     projectStore.remove(project)
                                 } label: {
+                                    // Its chats aren't deleted; they move back to Conversations.
                                     Label("Remove Project", systemImage: "trash")
                                 }
+                                .help("Removes the project from the sidebar. Its chats move to Conversations.")
                             }
+                        if !chats.isEmpty && sectionExpanded(projectSectionID(project)) {
+                            conversationList(chats)
+                                .padding(.leading, Theme.Space.l)
+                        }
                     }
                 }
             }
         }
     }
 
-    private func projectRow(_ project: Project) -> some View {
+    /// Collapse key for a project's chat list (shares `collapsedRaw`; absent ⇒ expanded).
+    private func projectSectionID(_ project: Project) -> String { "project:" + project.id.uuidString }
+
+    /// A project's row. With chats, a chevron shows or hides them beneath it and a
+    /// count sits on the right; the row itself still opens the project page.
+    private func projectRow(_ project: Project, chats: [Conversation]) -> some View {
         let active = route == .project(project.id)
+        let sectionID = projectSectionID(project)
         return HStack(spacing: Theme.Space.snug) {
+            if chats.isEmpty {
+                Color.clear.frame(width: 8, height: 8)
+            } else {
+                Button {
+                    withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { toggleSection(sectionID) }
+                } label: {
+                    Image(systemName: sectionExpanded(sectionID) ? "chevron.down" : "chevron.right")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(Theme.textMute)
+                        .frame(width: 8, height: 16)
+                        .contentShape(Rectangle().inset(by: -6))
+                }
+                .buttonStyle(.plain)
+                .help(sectionExpanded(sectionID) ? "Hide this project's chats" : "Show this project's chats")
+                .accessibilityLabel(sectionExpanded(sectionID) ? "Hide \(project.name) chats"
+                                                               : "Show \(project.name) chats")
+            }
             Image(systemName: "folder")
                 .font(.system(size: 11))
                 .frame(width: 14)
@@ -225,6 +256,11 @@ struct SidebarView: View {
                 .foregroundStyle(active ? Theme.textHi : Theme.textSoft)
                 .lineLimit(1)
             Spacer(minLength: 0)
+            if !chats.isEmpty {
+                Text("\(chats.count)")
+                    .font(.mono(9))
+                    .foregroundStyle(Theme.textFaint)
+            }
         }
         .padding(.horizontal, Theme.Space.s)
         .padding(.vertical, Theme.Space.s)
@@ -280,6 +316,9 @@ struct SidebarView: View {
                     emptyLabel("No conversations yet")
                 } else if filteredConversations.isEmpty {
                     emptyLabel("No matches")
+                } else if pinnedConversations.isEmpty && unfiledDateBuckets.isEmpty && visibleFolders.isEmpty {
+                    // Every chat sits under its project above.
+                    emptyLabel("All chats are in projects")
                 } else {
                     conversationSections
                 }
@@ -621,8 +660,16 @@ struct SidebarView: View {
         return folders.filter { !conversations(in: $0).isEmpty }
     }
 
+    /// Project chats split out of the main list (#72). Not while searching: results
+    /// stay together in the Conversations list, where the search field is.
+    private var projectSplit: ProjectChats {
+        guard !searchActive else { return ProjectChats(byProject: [:], rest: filteredConversations) }
+        return ConversationGrouping.projectChats(filteredConversations,
+                                                 projectPaths: projectStore.projects.map(\.path))
+    }
+
     private var unfiledDateBuckets: [ConversationBucket] {
-        let unfiled = unpinnedConversations.filter { $0.folder == nil }
+        let unfiled = projectSplit.rest.filter { !$0.isPinned && $0.folder == nil }
         return ConversationGrouping.dateBuckets(unfiled, now: Date())
     }
 
