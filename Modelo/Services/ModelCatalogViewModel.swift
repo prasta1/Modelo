@@ -3,7 +3,7 @@ import SwiftData
 
 /// Sort keys for the model catalog table.
 enum CatalogSort: String, CaseIterable, Identifiable {
-    case speed, name, context, used, size
+    case speed, name, context, used, size, price
     var id: String { rawValue }
 
     var label: String {
@@ -13,6 +13,7 @@ enum CatalogSort: String, CaseIterable, Identifiable {
         case .context: "Context"
         case .used:    "Used"
         case .size:    "Size"
+        case .price:   "Price"
         }
     }
 }
@@ -434,8 +435,24 @@ final class ModelCatalogViewModel {
         }
     }
 
+    /// What a row sorts by under `.price`: the output price in USD per million tokens
+    /// (usually the larger of the two, and what a long reply costs). Free promos and
+    /// local models sort as 0. Nil when the row shows no price: none published, a promo
+    /// that has ended, or prices over a day old. Unpriced rows sort last in both
+    /// directions, never as $0 (#80).
+    static func sortPrice(_ item: DiscoveredModel, pricesFresh: Bool, now: Date) -> Double? {
+        switch ModelPricing.label(for: item.model, kind: item.server.kind, now: now) {
+        case .local?:                     return 0
+        case .free?:                      return pricesFresh ? 0 : nil
+        case .price(_, let output)?:      return pricesFresh ? output : nil
+        case nil:                         return nil
+        }
+    }
+
     private func applySort(_ models: [DiscoveredModel]) -> [DiscoveredModel] {
-        models.sorted { a, b in
+        // Read once, not per comparison.
+        let fresh = pricesFresh, now = Date()
+        return models.sorted { a, b in
             // Starred models float to the top of whichever list they land in —
             // but only while grouped. A metric sort is a ranking, and a slow
             // favourite sitting above a fast non-favourite would make "sort by
@@ -447,8 +464,19 @@ final class ModelCatalogViewModel {
                 if aFav != bFav { return aFav }
             }
 
+            if sortKey == .price {
+                let pa = Self.sortPrice(a, pricesFresh: fresh, now: now)
+                let pb = Self.sortPrice(b, pricesFresh: fresh, now: now)
+                if (pa == nil) != (pb == nil) { return pa != nil }
+                if let pa, let pb, pa != pb { return sortDescending ? pa > pb : pa < pb }
+                // Same price, or both unpriced: alphabetical, whichever the direction.
+                return a.model.shortName.localizedCaseInsensitiveCompare(b.model.shortName) == .orderedAscending
+            }
+
             let result: Bool
             switch sortKey {
+            case .price:
+                result = false   // handled above
             case .name:
                 result = a.model.shortName.localizedCaseInsensitiveCompare(b.model.shortName) == .orderedAscending
             case .speed:
