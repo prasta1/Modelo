@@ -17,6 +17,8 @@ final class LiveReply {
     /// The assistant message this text belongs to.
     let message: Message
     private(set) var text: String
+    /// Reasoning streamed apart from the reply (#55); saved to `Message.reasoning` with the text.
+    private(set) var reasoning: String
     /// Bumped on every append; a cheap value for views to follow growth by (#20) without
     /// reading `text` itself.
     private(set) var revision = 0
@@ -26,6 +28,14 @@ final class LiveReply {
     init(message: Message) {
         self.message = message
         self.text = message.content
+        self.reasoning = message.reasoning ?? ""
+    }
+
+    /// Appends a piece of streamed reasoning.
+    func appendReasoning(_ chunk: String) {
+        guard !chunk.isEmpty else { return }
+        reasoning += chunk
+        revision += 1
     }
 
     /// Appends a chunk. Returns true when it completed an `</artifact>` tag, including

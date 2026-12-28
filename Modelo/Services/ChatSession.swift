@@ -337,6 +337,7 @@ final class ChatSession {
             // than on every character. This prevents SwiftUI from scheduling a full
             // layout pass for each token, which was the primary source of latency.
             var pendingContent = ""
+            var pendingReasoning = ""
             do {
                 // Active root→leaf path with any compaction applied: the system prompt
                 // carries the summary, and only post-cutoff turns are sent (§1.5). The
@@ -368,9 +369,23 @@ final class ChatSession {
                         let shouldFlush = lastFlushDate == nil
                             || now.timeIntervalSince(lastFlushDate!) >= 0.05
                         if shouldFlush {
+                            live.appendReasoning(pendingReasoning)
+                            pendingReasoning = ""
                             // A finished artifact is saved at once so the panel can open it.
                             if live.append(pendingContent) { assistant.content = live.text }
                             pendingContent = ""
+                            lastFlushDate = now
+                        }
+                    case .reasoning(let t):
+                        // Reasoning tokens are generated tokens, counted in the server's
+                        // completion total: they start the decode clock (#55). Before,
+                        // a thinking model's tok/s left the thinking time out.
+                        if firstTokenAt == nil { firstTokenAt = Date() }
+                        pendingReasoning += t
+                        let now = Date()
+                        if lastFlushDate == nil || now.timeIntervalSince(lastFlushDate!) >= 0.05 {
+                            live.appendReasoning(pendingReasoning)
+                            pendingReasoning = ""
                             lastFlushDate = now
                         }
                     case .usage(let p, let c):
@@ -384,10 +399,10 @@ final class ChatSession {
                 }
                 // Flush any tokens buffered since the last 50ms window, then save the
                 // round's text into the message once (also reached on a user stop).
-                commit(live, pending: pendingContent)
+                commit(live, pending: pendingContent, pendingReasoning: pendingReasoning)
             } catch {
                 // Keep whatever streamed before the failure.
-                commit(live, pending: pendingContent)
+                commit(live, pending: pendingContent, pendingReasoning: pendingReasoning)
                 // Name the server and model: the message alone can't be traced back
                 // to an endpoint, and provider wording ("User not found.") gives no
                 // hint which one answered.
@@ -398,7 +413,7 @@ final class ChatSession {
                     """)
                 errorText = (error as? ClientError)?.errorDescription ?? error.localizedDescription
                 lastTurnFailed = true
-                if assistant.content.isEmpty && assistant.toolCallsJSON == nil {
+                if assistant.content.isEmpty && assistant.reasoning == nil && assistant.toolCallsJSON == nil {
                     conversation.dropLeaf(assistant)
                     context.delete(assistant)
                 }
@@ -492,7 +507,7 @@ final class ChatSession {
         // bubble) and skip telemetry/titling — a partial turn has no meaningful
         // usage frame.
         if Task.isCancelled {
-            if let last = lastAssistant, last.content.isEmpty, last.toolCallsJSON == nil {
+            if let last = lastAssistant, last.content.isEmpty, last.reasoning == nil, last.toolCallsJSON == nil {
                 conversation.dropLeaf(last)
                 context.delete(last)
             }
@@ -500,10 +515,10 @@ final class ChatSession {
             return
         }
 
-        // An empty final reply reads as a hang; say it ended. Thinking-only output is
-        // dropped (SSELineParser), so a model can spend its whole reply reasoning.
+        // An empty final reply reads as a hang; say it ended. A model can spend its whole
+        // reply reasoning: that reasoning is kept and shown, but there's no answer.
         if errorText == nil, let last = lastAssistant, last.toolCallsJSON == nil,
-           last.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+           ReasoningText.split(last.content).answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             errorText = "The model ended its turn without replying (it may have spent the whole reply thinking). "
                 + "Say \"continue\" to nudge it; if it keeps happening, start a new chat so it has more room."
             lastTurnFailed = true
@@ -558,9 +573,12 @@ final class ChatSession {
     /// Ends a round's live reply: appends the last buffered tokens and writes the text
     /// into its message, the only mid-turn write of `Message.content` besides a closed
     /// artifact (see `LiveReply`). Clearing `liveReply` hands the row back to the message.
-    private func commit(_ live: LiveReply, pending: String) {
+    private func commit(_ live: LiveReply, pending: String, pendingReasoning: String = "") {
+        live.appendReasoning(pendingReasoning)
         live.append(pending)
         if live.message.content != live.text { live.message.content = live.text }
+        let reasoning = live.reasoning.isEmpty ? nil : live.reasoning
+        if live.message.reasoning != reasoning { live.message.reasoning = reasoning }
         if liveReply === live { liveReply = nil }
     }
 

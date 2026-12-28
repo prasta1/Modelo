@@ -34,8 +34,22 @@ struct MessageRow: View {
     @State private var copied = false
     @State private var saved = false
 
-    /// What the row shows: the live text while this message streams, else the saved text.
-    private var shownText: String { live?.text ?? message.content }
+    /// The reply as streamed or saved: the live text while this message streams.
+    private var rawText: String { live?.text ?? message.content }
+    /// The reply with any leading `<think>` block split off (#55). Assistant only.
+    private var replyParts: ReasoningText.Parts {
+        message.role == .assistant
+            ? ReasoningText.split(rawText)
+            : ReasoningText.Parts(reasoning: nil, answer: rawText, isOpen: false)
+    }
+    /// What the row shows, copies and shares: the answer, without the reasoning.
+    private var shownText: String { replyParts.answer }
+    /// The reasoning to show above the answer: streamed apart from the reply (live or
+    /// saved), else a `<think>` block written into it.
+    private var reasoningText: String? {
+        let streamed = live?.reasoning ?? message.reasoning ?? ""
+        return streamed.isEmpty ? replyParts.reasoning : streamed
+    }
 
     private var isUser: Bool { message.role == .user }
 
@@ -129,8 +143,15 @@ struct MessageRow: View {
                 attachmentThumbs(imageAtts).padding(.bottom, Theme.Space.snug)
             }
 
+            let reasoning = reasoningText
+            if let reasoning {
+                ReasoningBlock(text: reasoning,
+                               isThinking: isLiveStreaming && shownText.isEmpty && calls.isEmpty)
+                    .padding(.bottom, Theme.Space.m)
+            }
+
             // Empty assistant content (pre-first-token) shows the blinking caret.
-            if shownText.isEmpty && calls.isEmpty {
+            if shownText.isEmpty && calls.isEmpty && reasoning == nil {
                 BlinkingCursor()
             } else if !shownText.isEmpty {
                 if isLiveStreaming {
@@ -459,6 +480,75 @@ private struct ToolCard: View {
         .padding(Theme.Space.s)
         .background(Theme.fill, in: RoundedRectangle(cornerRadius: Theme.Radius.control))
         .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control).stroke(Theme.line))
+    }
+}
+
+/// A model's reasoning, collapsed above its answer (#55). The header says "Thinking…"
+/// until the answer starts; expanded, the text sits in a capped, scrolling box so a long
+/// chain of thought never fills the chat.
+private struct ReasoningBlock: View {
+    let text: String
+    let isThinking: Bool
+    @State private var expanded = false
+    @AppStorage("messageFontSize") private var messageFontSize: Double = 15
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
+            Button {
+                withAnimation(reduceMotion ? nil : .snappy(duration: 0.18)) { expanded.toggle() }
+            } label: {
+                HStack(spacing: Theme.Space.tight) {
+                    Image(systemName: expanded ? "chevron.down" : "chevron.right")
+                        .font(.system(size: 8, weight: .bold))
+                        .frame(width: 8)
+                    Image(systemName: "brain")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Theme.Palette.think)
+                    Text(isThinking ? "Thinking…" : "Reasoning")
+                    Text("· \(Self.wordCount(text)) words")
+                        .foregroundStyle(Theme.textFaint)
+                        .monospacedDigit()
+                }
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(Theme.textDim)
+                .frame(minHeight: 24)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(expanded ? "Hide the model's reasoning" : "Show the model's reasoning")
+            .accessibilityLabel(isThinking ? "Thinking" : "Reasoning")
+            .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+
+            if expanded {
+                ScrollView {
+                    Text(text)
+                        .font(.system(size: messageFontSize * 0.87))
+                        .lineSpacing(messageFontSize * 0.2)
+                        .foregroundStyle(Theme.textDim)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(maxHeight: 280)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.leading, Theme.Space.m)
+                .overlay(alignment: .leading) {
+                    Rectangle().fill(Theme.Palette.think.opacity(0.45)).frame(width: 2)
+                }
+            }
+        }
+    }
+
+    /// Words in `s`, counted without building an array (this runs on every flush
+    /// while the model thinks).
+    static func wordCount(_ s: String) -> Int {
+        var count = 0, inWord = false
+        for ch in s.unicodeScalars {
+            let space = CharacterSet.whitespacesAndNewlines.contains(ch)
+            if !space && !inWord { count += 1 }
+            inWord = !space
+        }
+        return count
     }
 }
 

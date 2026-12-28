@@ -59,6 +59,10 @@ final class Message {
     /// end, so prefill + TTFT included). Assistant only; nil on replies saved before
     /// it was recorded. Optional, so SwiftData migrates it without a schema version.
     var endToEndTokensPerSecond: Double?
+    /// The model's reasoning for this turn, when the server streamed it apart from the
+    /// reply (#55). Assistant only; shown collapsed, never sent back to the model.
+    /// Optional, so SwiftData migrates it without a schema version.
+    var reasoning: String?
     /// On an assistant message that requested tools: JSON array of the calls
     /// (`[ToolCall]`), so the turn re-sends correctly and renders as cards.
     var toolCallsJSON: String?
