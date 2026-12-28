@@ -111,6 +111,15 @@ See **[CONTRIBUTING.md](CONTRIBUTING.md)** for build, test, and PR workflow. Sho
 
 For a locally signed install, copy `Developer.xcconfig.example` to `Developer.xcconfig`, set your Apple team and bundle ID, then run `./scripts/install.sh`. Keep the same identity across local builds to retain keychain access. Free-team profiles expire after seven days; Sparkle does not renew them.
 
+## Other projects
+
+More from the same author:
+
+- **[BottomlessHole](https://github.com/prasta1/bottomless-hole)**: Pi-hole-style DNS ad and tracker blocking for every app on your Mac, with a native dashboard.
+- **[Swell](https://github.com/prasta1/swell)**: a menu bar app for Santa Cruz surf conditions, with on-device crowd counts from live surf cams.
+- **[TacoScout](https://github.com/prasta1/taco-scout)**: find nearby tacos on a live map. Free on the [App Store](https://apps.apple.com/us/app/tacoscout/id6758869978).
+- **[HIDEOUT](https://github.com/prasta1/hideout)**: ranks the best places to disappear in the Northeast US from real terrain data. [Try it in your browser](https://prasta1.github.io/hideout/).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
