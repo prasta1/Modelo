@@ -75,7 +75,8 @@ final class QuickChatSession {
                     case .delta(let token): streamingText += token
                     // e.g. Apple Intelligence trimmed old turns to fit its context.
                     case .notice(let text): errorText = text
-                    case .usage, .toolCalls: break
+                    // The quick chat shows only the reply.
+                    case .usage, .toolCalls, .reasoning: break
                     }
                 }
             } catch is CancellationError {

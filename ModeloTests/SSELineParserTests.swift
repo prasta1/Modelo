@@ -16,6 +16,24 @@ final class SSELineParserTests: XCTestCase {
         XCTAssertEqual(try SSELineParser.parse(line), .event(.delta("Hi")))
     }
 
+    // MARK: Reasoning (#55)
+
+    func test_parsesReasoningContent() throws {
+        let line = #"data: {"choices":[{"delta":{"content":null,"reasoning_content":"Let me think"}}]}"#
+        XCTAssertEqual(try SSELineParser.parse(line), .event(.reasoning("Let me think")))
+    }
+
+    /// OpenRouter names the field `reasoning`.
+    func test_parsesOpenRouterReasoning() throws {
+        let line = #"data: {"choices":[{"delta":{"content":"","reasoning":"Hmm"}}]}"#
+        XCTAssertEqual(try SSELineParser.parse(line), .event(.reasoning("Hmm")))
+    }
+
+    func test_contentWinsOverReasoningInOneFrame() throws {
+        let line = #"data: {"choices":[{"delta":{"content":"Hi","reasoning_content":"x"}}]}"#
+        XCTAssertEqual(try SSELineParser.parse(line), .event(.delta("Hi")))
+    }
+
     func test_parsesUsageFrame() throws {
         let line = #"data: {"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":34}}"#
         XCTAssertEqual(try SSELineParser.parse(line), .event(.usage(promptTokens: 12, completionTokens: 34)))

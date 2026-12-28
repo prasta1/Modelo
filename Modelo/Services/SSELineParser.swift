@@ -39,6 +39,11 @@ enum SSELineParser {
             if let text = choice?.delta.content, !text.isEmpty {
                 return .event(.delta(text))
             }
+            // Thinking models stream their reasoning apart from the reply: llama.cpp,
+            // LM Studio, vLLM and DeepSeek as `reasoning_content`, OpenRouter as `reasoning`.
+            if let thought = choice?.delta.reasoning_content ?? choice?.delta.reasoning, !thought.isEmpty {
+                return .event(.reasoning(thought))
+            }
             if let calls = choice?.delta.tool_calls, !calls.isEmpty {
                 return .toolCallDelta(calls.map {
                     ToolCallFragment(index: $0.index, id: $0.id,
@@ -48,8 +53,6 @@ enum SSELineParser {
             if let reason = choice?.finish_reason {
                 return .finish(reason)
             }
-            // Frames with only `reasoning_content` (thinking models) carry no content
-            // and are intentionally dropped — there is no thinking UI yet.
             return .ignore
         }
         // Not a normal chunk — surface server error frames; ignore anything else.
@@ -67,6 +70,8 @@ enum SSELineParser {
         struct Choice: Decodable { let delta: Delta; let finish_reason: String? }
         struct Delta: Decodable {
             let content: String?
+            let reasoning_content: String?
+            let reasoning: String?
             let tool_calls: [ToolCallDelta]?
         }
         struct ToolCallDelta: Decodable {

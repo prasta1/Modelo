@@ -125,7 +125,8 @@ final class BenchmarkRunner {
                                            sampling: SamplingParams(), tools: nil)
             for try await event in stream {
                 switch event {
-                case .delta: if firstToken == nil { firstToken = Date() }
+                // Reasoning tokens are generated tokens: they start the decode clock too.
+                case .delta, .reasoning: if firstToken == nil { firstToken = Date() }
                 case .usage(_, let c): completion = c
                 case .toolCalls, .notice: break
                 }

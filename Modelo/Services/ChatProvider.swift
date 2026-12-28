@@ -3,6 +3,9 @@ import Foundation
 /// Events yielded by a streaming chat completion.
 enum StreamEvent: Equatable {
     case delta(String)
+    /// A piece of the model's reasoning, sent apart from the reply (`reasoning_content`
+    /// or `reasoning` in the stream). Shown collapsed above the answer, never re-sent (#55).
+    case reasoning(String)
     case usage(promptTokens: Int, completionTokens: Int)
     case toolCalls([ToolCall])
     /// A non-fatal, user-visible note about this turn (e.g. old messages trimmed
