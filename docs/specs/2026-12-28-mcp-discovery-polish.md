@@ -1,7 +1,7 @@
 # MCP Discovery & Input Polish — Design Spec
 
 **Date:** 2026-12-28
-**Status:** Draft, for review
+**Status:** Approved 2026-12-28; PR A implemented
 **Issue:** #52
 **Author:** Patrick + Claude
 
@@ -67,10 +67,9 @@ enum MCPCategory: String, CaseIterable, Sendable {
 }
 ```
 
-`MCPCatalogEntry.category` becomes `MCPCategory`. Registry hits currently use
-the made-up category "Registry"; they never appear under the category pills
-(they have their own section), so they get `.dev` and a separate `source`
-flag (below) instead of a fake category.
+`MCPCatalogEntry.category` becomes `MCPCategory?`. Registry hits used the
+made-up category "Registry"; they never appear under the category pills (they
+have their own section), so they get `nil` instead of a fake category.
 
 Re-filing the current 16:
 
@@ -85,20 +84,19 @@ Re-filing the current 16:
 
 ### New entries
 
-The commands below are the expected ones; **each is verified at
-implementation time by adding it and running Test connection** (PR C), or by
-launching it by hand if A lands first. The official Postgres, SQLite, and
-Brave reference servers were archived upstream, so these use maintained
-successors.
+Picked on 2026-12-28 from npm/PyPI metadata and each project's documented
+usage. The official Postgres, SQLite, and Brave reference servers were
+archived upstream, so these use maintained successors. **Not yet launched:**
+each is connected once in the running app before the PR merges.
 
-| Entry | Category | Command (to verify) | Setup |
-|---|---|---|---|
-| Postgres | Data | `uvx postgres-mcp --access-mode=restricted` (Postgres MCP Pro) | needsKey `DATABASE_URI` |
-| SQLite | Data | `uvx mcp-server-sqlite --db-path <path>` | needsPath |
-| Docker | Dev | Docker's MCP Toolkit gateway (`docker mcp gateway run`) or a maintained `uvx`/`npx` server, whichever launches without Docker Desktop extras | none; summary says "Needs Docker running" |
-| Sentry | Dev | `npx -y mcp-remote https://mcp.sentry.dev/mcp` | none (OAuth in browser) |
-| Chrome DevTools | Dev | `npx -y chrome-devtools-mcp@latest` | none |
-| Brave Search | Web | `npx -y @brave/brave-search-mcp-server` | needsKey `BRAVE_API_KEY` |
+| Entry | Category | Command | Setup | Package (latest release) |
+|---|---|---|---|---|
+| Postgres | Data | `uvx postgres-mcp --access-mode=restricted` | needsKey `DATABASE_URI` | Crystal DBA's Postgres MCP Pro (0.4.0, 2026-12) |
+| SQLite | Data | `npx -y mcp-sqlite <path>` | needsPath | `mcp-sqlite` on npm (1.0.9, 2026-04) |
+| Docker | Dev | `uvx mcp-server-docker` | none; summary says "Needs Docker running" | `mcp-server-docker` (0.3.0, 2026-08). Docker's own `docker mcp` gateway needs a CLI plugin most installs lack |
+| Sentry | Dev | `npx -y mcp-remote https://mcp.sentry.dev/mcp` | none (OAuth in browser) | Sentry's hosted server |
+| Chrome DevTools | Dev | `npx -y chrome-devtools-mcp@latest` | none | Google's official package (1.17.0, 2026-12) |
+| Brave Search | Web | `npx -y @brave/brave-search-mcp-server` | needsKey `BRAVE_API_KEY` | Brave's official package (2.2.0, 2026-11) |
 
 Postgres defaults to restricted (read-only) mode: a model with write access to
 a production database is one tool call away from a bad day. The summary says
@@ -107,10 +105,9 @@ how to switch it.
 Brave's summary notes that Modelo already has built-in web search (Firecrawl),
 so nobody adds it by accident thinking it's the only option.
 
-Also re-check while here: Notion. `@notionhq/notion-mcp-server` now accepts
-`NOTION_TOKEN`, which is friendlier than the raw `OPENAPI_MCP_HEADERS` JSON the
-entry asks for today, and Notion runs a hosted OAuth server that could use
-`mcp-remote` like Linear does. Pick whichever verifies.
+**Notion** switches from the raw `OPENAPI_MCP_HEADERS` JSON to `NOTION_TOKEN`,
+which its README now recommends. Configs already saved keep whatever they
+have.
 
 ### `catalogID` on configs
 

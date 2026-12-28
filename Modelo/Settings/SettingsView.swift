@@ -2103,11 +2103,11 @@ private struct MCPDiscoverySection: View {
 
     private var trimmedQuery: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    /// "All" plus each catalog category in first-seen order.
+    /// "All" plus each category that has an entry, in `MCPCategory` order.
     private var categories: [String] {
-        var seen = Set<String>()
-        let ordered = entries.map(\.category).filter { seen.insert($0).inserted }
-        return ["All"] + ordered
+        ["All"] + MCPCategory.allCases
+            .filter { cat in entries.contains { $0.category == cat } }
+            .map(\.rawValue)
     }
 
     /// Apply the category filter and search query, and hide already-installed
@@ -2115,7 +2115,7 @@ private struct MCPDiscoverySection: View {
     private var visible: [MCPCatalogEntry] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         return entries.filter { entry in
-            (category == "All" || entry.category == category)
+            (category == "All" || entry.category?.rawValue == category)
             && (q.isEmpty || entry.searchText.contains(q))
             && !installed.contains { $0.command == entry.command && $0.arguments == entry.arguments }
         }
